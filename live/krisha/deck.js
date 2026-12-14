@@ -46,7 +46,7 @@ const personSlide = (p, i) => ({
     <div class="scene" data-s="1"><span class="s1">${p.scene[0]}</span><span class="s2">${p.scene[1]}</span><span class="s3">${p.scene[2]}</span><em>${p.tag}</em></div>
   </div>` });
 
-const T = (img, name, cls = "", s = 0) => `<div class="tn ${cls}" data-s="${s}"><img src="img/${img}.jpg" alt=""><span>${name}</span></div>`;
+const T = (img, name, cls = "", s = 0, sp = "") => `<div class="tn ${cls}" data-s="${s}"><img src="img/${img}.jpg" alt=""><span>${name}</span>${sp ? `<em class="sp">💍 ${sp}</em>` : ""}</div>`;
 
 const dom = [
   ["💥", "פציעה", "דופן כלי הדם נקרעת"],
@@ -135,26 +135,43 @@ export const SLIDES = [
   { title: "השושלת", steps: 4, cls: "tree-s", html: `
     <h2>🌳 השושלת <small>מי חלה ומי העבירה</small></h2>
     <div class="tree">
-      <div class="gen">${T("victoria-s", "ויקטוריה", "car", 1)}</div>
+      <div class="gen">${T("victoria-s", "ויקטוריה", "car", 1, "אלברט 🇩🇪")}</div>
       <div class="gen g3">
-        <div class="br">${T("alice", "אליס", "car", 2)}</div>
-        <div class="br">${T("leopold", "לאופולד", "sick", 2)}</div>
-        <div class="br">${T("beatrice", "ביאטריס", "car", 2)}</div>
+        <div class="br">${T("alice", "אליס", "car", 2, "לודוויג מהסן 🇩🇪")}</div>
+        <div class="br">${T("leopold", "לאופולד", "sick", 2, "הלנה מוולדק 🇩🇪")}</div>
+        <div class="br">${T("beatrice", "ביאטריס", "car", 2, "הנרי מבטנברג 🇩🇪")}</div>
       </div>
       <div class="gen g3">
-        <div class="br">${T("irene", "אירנה", "car", 3)}${T("frittie", "פריטי", "sick", 3)}${T("alix", "אלכסנדרה", "car", 3)}</div>
-        <div class="br">${T("alice-albany", "אליס", "car", 3)}</div>
-        <div class="br">${T("ena", "ויקטוריה אז׳ני", "car", 3)}${T("leopold-b", "לאופולד", "sick", 3)}</div>
+        <div class="br">${T("irene", "אירנה", "car", 3, "היינריך מפרוסיה 🇩🇪")}${T("frittie", "פריטי", "sick", 3)}${T("alix", "אלכסנדרה", "car", 3, "הצאר ניקולאי ה-2 🇷🇺")}</div>
+        <div class="br">${T("alice-albany", "אליס", "car", 3, "אלכסנדר מטק 🇬🇧")}</div>
+        <div class="br">${T("ena", "ויקטוריה אז׳ני", "car", 3, "אלפונסו ה-13, מלך ספרד 🇪🇸")}${T("leopold-b", "לאופולד", "sick", 3)}</div>
       </div>
       <div class="gen g3">
-        <div class="br">${T("waldemar", "ולדמר", "sick", 4)}${T("heinrich", "היינריך", "sick", 4)}${T("alexei", "אלכסיי", "sick", 4)}</div>
+        <div class="br">${T("waldemar", "ולדמר", "sick", 4)}${T("heinrich", "היינריך", "sick", 4)}${T("alexei", "אלכסיי 🇷🇺", "sick", 4)}</div>
         <div class="br">${T("rupert", "רופרט", "sick", 4)}</div>
-        <div class="br">${T("alfonso", "אלפונסו", "sick", 4)}${T("gonzalo", "גונסלו", "sick", 4)}</div>
+        <div class="br">${T("alfonso", "אלפונסו 🇪🇸", "sick", 4)}${T("gonzalo", "גונסלו 🇪🇸", "sick", 4)}</div>
       </div>
     </div>
-    <p class="legend"><span class="lg sick"></span> חלה במחלה המלכותית &nbsp; <span class="lg car"></span> לא חלתה, ולה נולד בן חולה &nbsp; <span class="mut">מוצגים רק הענפים שבהם הופיעה המחלה</span></p>` },
+    <p class="legend"><span class="lg sick"></span> חלה במחלה המלכותית &nbsp; <span class="lg car"></span> נשאית: לא חלתה, ולה נולד בן חולה &nbsp; <span class="mut">מוצגים רק הענפים שבהם הופיעה המחלה</span></p>` },
 
   { title: "מה רואים בשושלת?", q: "tree" },
+
+  { title: "איך המחלה התפשטה?", steps: 4, html: `
+    <h2>💍 איך ״המחלה המלכותית״ הגיעה לכל אירופה?</h2>
+    <div class="spread">
+      <div class="st" data-s="0"><i>🇬🇧</i><b>בריטניה</b><span>ויקטוריה, ״הסבתא של אירופה״</span></div>
+      <em data-s="1">⟵ 💍 אליס, ואחר כך הבת אירנה</em>
+      <div class="st" data-s="1"><i>🇩🇪</i><b>הסן ופרוסיה</b><span>פריטי, ולדמר, היינריך</span></div>
+      <em data-s="2">⟵ 💍 אלכסנדרה והצאר</em>
+      <div class="st" data-s="2"><i>🇷🇺</i><b>רוסיה</b><span>אלכסיי, יורש העצר</span></div>
+      <em data-s="3">⟵ 💍 ויקטוריה אז׳ני ומלך ספרד</em>
+      <div class="st" data-s="3"><i>🇪🇸</i><b>ספרד</b><span>אלפונסו וגונסלו</span></div>
+    </div>
+    <div class="two" data-s="4" style="margin-top:20px">
+      <div class="box sm"><i>👩</i><b>הבנות: נשאיות</b><p>הבנות לא חלו, אבל העבירו את המחלה לבנים שלהן. כל חתונה של בת נשאית עם נסיך זר העבירה את המחלה לבית מלוכה חדש.</p></div>
+      <div class="box sm"><i>🧔</i><b>הבנים: חולים</b><p>הבנים חלו. לאופולד החולה העביר את המחלה לבתו אליס, והיא העבירה אותה לבנה רופרט.</p></div>
+    </div>
+    <p class="mut" style="font-size:20px" data-s="4">🎬 על הצאר ניקולאי השני, אלכסנדרה ובנם אלכסיי יש סרט: ״ניקולאי ואלכסנדרה״ (1971). למה זה קורה דווקא כך? נלמד בפרק התורשה.</p>` },
 
   { title: "מה חסר בדם שלהם?", html: `
     <div class="center">
