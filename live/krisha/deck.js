@@ -1,5 +1,5 @@
 // השקפים של המצגת החיה "המחלה המלכותית: קרישת הדם"
-// מבוסס על מצגת של עינה סמט. כל שקף: title, html, steps (מספר לחיצות בתוך השקף), q (שאלה חיה).
+// כל שקף: title, html, steps (מספר לחיצות בתוך השקף), q (שאלה חיה).
 // אלמנט עם data-s="k" מופיע בלחיצה ה-k בתוך השקף.
 
 // סיפור לכל אחד מתשעת הצאצאים (מקורות: ויקיפדיה האנגלית לכל דמות, Unofficial Royalty)
@@ -51,14 +51,14 @@ const T = (img, name, cls = "", s = 0) => `<div class="tn ${cls}" data-s="${s}">
 const dom = [
   ["💥", "פציעה", "דופן כלי הדם נקרעת"],
   ["III", "גורם רקמה", "נחשף מהרקמה הפגועה"],
-  ["VII", "פקטור VII", "מופעל"],
-  ["IX", "פקטור IX", "+ VIII", "ix"],
-  ["X", "פקטור X", "+ V"],
-  ["II", "פרותרומבין ← תרומבין", "תרומבין הוא אנזים"],
+  ["VII", "פקטור VII", "מופעל", "", "ca k"],
+  ["IX", "פקטור IX", "+ VIII", "ix", "ca k"],
+  ["X", "פקטור X", "+ V", "", "ca k"],
+  ["II", "פרותרומבין ← תרומבין", "תרומבין הוא אנזים", "", "ca k"],
   ["I", "פיברינוגן ← פיברין", "סיבים שאינם מסיסים", "core"],
-  ["XIII", "רשת יציבה", "הסיבים נקשרים זה לזה"],
+  ["XIII", "רשת יציבה", "הסיבים נקשרים זה לזה", "", "ca"],
   ["🩸", "קריש!", "הדימום נעצר"],
-].map(([n, t, s, c = ""], i) => `<div class="dm ${c}" data-i="${i}"><div class="tile"><b>${n}</b><span>${t}</span></div><small>${s}</small></div>`).join("");
+].map(([n, t, s, c = "", h = ""], i) => `<div class="dm ${c}" data-i="${i}"><div class="hlp">${h.includes("ca") ? '<em class="bca">Ca²⁺</em>' : ""}${h.includes("k") ? '<em class="bk">K</em>' : ""}</div><div class="tile"><b>${n}</b><span>${t}</span></div><small>${s}</small></div>`).join("");
 
 export const SLIDES = [
   { title: "פתיחה", kind: "lobby", html: `
@@ -67,7 +67,6 @@ export const SLIDES = [
         <span class="kicker">ביולוגיה · כיתה י · רקמת הדם</span>
         <h1>המחלה<br><em>המלכותית</em></h1>
         <p class="sub">👑 + 🩸 = ? &nbsp;סיפור על מלכה, דם, ואבני דומינו</p>
-        <p class="credit">מבוסס על מצגת של עינה סמט</p>
       </div>
       <div class="cv-join card">
         <p>📱 פותחים בטלפון ומקלידים את הקוד</p>
@@ -220,6 +219,7 @@ export const SLIDES = [
 
   { title: "🁢 אפקט הדומינו", kind: "domino", html: `
     <h2>🁢 אפקט הדומינו: שרשרת הקרישה <small>כל אבן מפעילה את הבאה</small></h2>
+    <p class="dleg"><b class="bca">Ca²⁺</b> יוני סידן נדרשים בשלב &nbsp;·&nbsp; <b class="bk">K</b> הפקטור נוצר בכבד בעזרת ויטמין K</p>
     <div class="dstage" id="dstage">${dom}</div>
     <div class="dcap" id="dcap">לחצו ▶ ותראו מה קורה כשדופן כלי הדם נפצעת</div>
     <div class="dbtns">
@@ -227,6 +227,8 @@ export const SLIDES = [
       <button class="btn alt" data-d="reset">↺ מחדש</button>
       <button class="btn alt" data-d="noIX">🚫 בלי פקטור IX</button>
       <button class="btn alt" data-d="noVIII">🚫 בלי פקטור VIII</button>
+      <button class="btn alt" data-d="noCa">🚫 בלי יוני סידן</button>
+      <button class="btn alt" data-d="noK">🚫 בלי ויטמין K</button>
       <button class="btn alt" data-d="all">📋 כל הפקטורים</button>
     </div>
     <div class="facts hide" id="dfacts">
@@ -235,20 +237,47 @@ export const SLIDES = [
       <em>אין פקטור VI (השם בוטל). פקטורים XII ו-XI יכולים גם הם להפעיל את IX. תרומבין מפעיל גם פקטורים קודמים בשרשרת, ולכן השרשרת מתגברת.</em>
     </div>` },
 
+  { title: "סידן וויטמין K", steps: 2, html: `
+    <h2>🔑 שני חומרים שבלעדיהם הדומינו לא נופל</h2>
+    <div class="two">
+      <div class="box ca" data-s="0"><i><b class="bca" style="font-size:44px;padding:6px 18px">Ca²⁺</b></i><b>יוני סידן</b>
+        <p>נדרשים בכמה משלבי השרשרת, למשל בהפיכת <b>פרותרומבין לתרומבין</b>. יוני הסידן קושרים את הפקטורים אל פני הטסיות.</p>
+        <p class="ex" data-s="1">🩸 <b>בבנק הדם</b> מוסיפים לשקית הדם חומר (ציטרט) שקושר את יוני הסידן, ולכן הדם בשקית לא נקרש.</p></div>
+      <div class="box k" data-s="0"><i><b class="bk" style="font-size:44px;padding:6px 18px">K</b></i><b>ויטמין K</b>
+        <p>הכבד משתמש בו בייצור פקטורים <b>II, VII, IX, X</b>. בלי ויטמין K נוצרים פקטורים שאינם תקינים, ולכן הדם לא נקרש כראוי.</p>
+        <p class="ex" data-s="2">👶 <b>כל תינוק</b> מקבל זריקת ויטמין K אחרי הלידה, כי לתינוקות יש מעט ממנו. 🥬 מקורות: ירקות עלים ירוקים וחיידקי המעי.</p></div>
+    </div>` },
+  { title: "שקית הדם", q: "citrate" },
+
   { title: "🎥 כמה זה מורכב?", html: `
     <h2>🎥 ועכשיו בגרסה המלאה: כמה זה מורכב! <small>Thrombosis Adviser, באנגלית</small></h2>
     <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/cy3a__OOa2M?rel=0&start=0" title="🎥 כמה זה מורכב?" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <p class="vnote">לא צריך לזכור את כל זה 😅 רק לראות כמה שלבים יש. מה שחשוב לבגרות, בשקף הבא ⬅️</p>` },
-  { title: "רגע WOW", steps: 3, html: `
-    <h2>🤯 רגע WOW: למה צריך כל כך הרבה אבני דומינו?</h2>
-    <div class="wow">
-      <div class="w1"><b>1</b><span>מולקולה של פקטור X פעיל</span></div>
-      <i data-s="1">⟵</i>
-      <div class="w2" data-s="1"><b>1,000</b><span>מולקולות של תרומבין</span></div>
-      <i data-s="2">⟵</i>
-      <div class="w3" data-s="2"><b>🕸️</b><span>רשת של סיבי פיברין</span></div>
+  { title: "רגע WOW: הגברה", steps: 5, html: `
+    <h2>🤯 רגע WOW: למה השרשרת דווקא <span style="color:var(--red)">מהירה</span>?</h2>
+    <div class="amp">
+      <div class="amp-l">
+        <div class="lv" data-s="0"><b>1</b><span>פקטור פעיל אחד</span><div class="dots">${"●"}</div></div>
+        <div class="lv" data-s="1"><b>10</b><span>מולקולות פעילות בשלב הבא</span><div class="dots">${"●".repeat(10)}</div></div>
+        <div class="lv" data-s="2"><b>100</b><span>בשלב שאחריו</span><div class="dots">${"●".repeat(50)}<i>…</i></div></div>
+        <div class="lv" data-s="3"><b>1,000</b><span>מולקולות תרומבין</span><div class="dots big">${"●".repeat(80)}<i>…</i></div></div>
+        <div class="lv fin" data-s="4"><b>🕸️ מיליוני</b><span>סיבי פיברין: קריש תוך דקות</span></div>
+      </div>
+      <div class="amp-r">
+        <div class="box" data-s="1"><i>📱</i><b>כמו הודעה בוואטסאפ</b><p>אדם אחד שולח ל-10 חברים, וכל אחד מהם מעביר ל-10 נוספים. כל סבב לוקח שניות, ואחרי 5 סבבים <b>100,000</b> איש כבר קיבלו את ההודעה.</p></div>
+        <div class="box" data-s="5"><i>🔑</i><b>למה זה קורה?</b><p>פקטור פעיל הוא <b>אנזים</b>. אנזים לא מתכלה בתגובה, ולכן מולקולה אחת שלו מפעילה <b>הרבה</b> מולקולות של הפקטור הבא, בזו אחר זו. כך מכמות קטנה נוצר קריש תוך דקות. וכשאבן אחת חסרה, ההגברה כמעט נעלמת.</p></div>
+      </div>
     </div>
-    <p class="answer" data-s="3">🔁 כל שלב בשרשרת <b>מגביר</b> את השלב הבא, ותרומבין מפעיל גם פקטורים קודמים בשרשרת, ולכן השרשרת מאיצה את עצמה. כך מכמות קטנה של פקטורים נוצר קריש תוך דקות. וכשאבן אחת חסרה, ההגברה כמעט נעלמת.</p>` },
+    <p class="mut" style="font-size:18px;margin-top:6px">המספרים להמחשה</p>` },
+
+  { title: "לא קורה סתם", steps: 4, html: `
+    <h2>🔒 אז למה הדם לא נקרש סתם, בתוך כלי דם שלם?</h2>
+    <div class="locks">
+      <div class="box" data-s="1"><i>😴</i><b>מנעול 1: הפקטורים ״רדומים״</b><p>הפקטורים נמצאים בפלסמה כל הזמן, אבל <b>במצב לא פעיל</b></p></div>
+      <div class="box" data-s="2"><i>💥</i><b>מנעול 2: רק פציעה מפילה את האבן הראשונה</b><p>גורם הרקמה (III) נמצא מחוץ לכלי הדם. רק כשהדופן נקרעת הדם פוגש אותו, ורק אז השרשרת מתחילה</p></div>
+      <div class="box" data-s="3"><i>📍</i><b>מנעול 3: רק במקום הפצע</b><p>השלבים מתרחשים על פני הטסיות שנצמדו לפצע, ולכן הקריש נוצר רק שם</p></div>
+      <div class="box" data-s="4"><i>🛑</i><b>מנעול 4: בלמים בדם</b><p>בפלסמה יש חומרים שמעכבים פקטורים פעילים שהתרחקו מהפצע, ולכן הקרישה לא מתפשטת לכל הגוף</p></div>
+    </div>` },
 
   { title: "מה חובה לבגרות", html: `
     <div class="split">
@@ -308,14 +337,26 @@ export const SLIDES = [
     </ul>` },
   { title: "שרון: מה קרה?", q: "sharon" },
 
-  { title: "תרגול מהבגרות", html: `
+  { title: "תרגול", html: `
     <div class="center">
-      <h1 class="huge">📝 תרגול מהבגרות</h1>
+      <h1 class="huge">📝 תרגול</h1>
       <p class="sub">2 שאלות אמריקאיות ושאלה אחת פתוחה. עונים בטלפון, ואחר כך בודקים יחד</p>
     </div>` },
-  { title: "בגרות 1", q: "b1" },
-  { title: "בגרות 2", q: "b2" },
-  { title: "בגרות 3", q: "b3" },
+  { title: "תרגול 1", q: "b1" },
+  { title: "תרגול 2", q: "b2" },
+  { title: "תרגול 3", q: "b3" },
+
+  { title: "🎬 חוזרים לסרטון", html: `
+    <h2>🎬 חוזרים ל״היה היה... החיים״ <small>עכשיו אתם המומחים</small></h2>
+    <div class="clipbar" data-yt="pRqQSrJKNlk">
+      <button class="btn" data-clip="intro">🎵 שיר הפתיחה</button>
+      <button class="btn red" data-clip="main">🩸 הקטע של הקרישה</button>
+      <button class="btn alt" data-clip="all">▶ כל הפרק</button>
+      <label class="tonly">⏱️ הקטע מתחיל ב: <input class="cl-from" placeholder="דד:שש" size="5"> עד <input class="cl-to" placeholder="דד:שש" size="5"></label>
+    </div>
+    <div class="vid" style="max-height:430px"><iframe src="https://www.youtube-nocookie.com/embed/pRqQSrJKNlk?rel=0&start=0" title="🎬 היה היה... החיים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <p class="vnote">🔎 צפו שוב, ושימו לב: מי בסרטון מייצג את הטסיות? מה מייצג את הפיברין? איפה רואים את הפצע? ומה הסרטון מפשט?</p>` },
+  { title: "מה מייצג מה?", q: "videomap" },
 
   { title: "סיכום", kind: "end", html: `
     <h2>🏁 סיכום: מהמלכה ועד הדומינו</h2>
