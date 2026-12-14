@@ -232,6 +232,17 @@ export const SLIDES = [
     <h2>🎥 ועכשיו בגרסה המלאה: כמה זה מורכב! <small>Thrombosis Adviser, באנגלית</small></h2>
     <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/cy3a__OOa2M?rel=0&start=0" title="🎥 כמה זה מורכב?" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <p class="vnote">לא צריך לזכור את כל זה 😅 רק לראות כמה שלבים יש. מה שחשוב לבגרות, בשקף הבא ⬅️</p>` },
+  { title: "רגע WOW", steps: 3, html: `
+    <h2>🤯 רגע WOW: למה צריך כל כך הרבה אבני דומינו?</h2>
+    <div class="wow">
+      <div class="w1"><b>1</b><span>מולקולה של פקטור X פעיל</span></div>
+      <i data-s="1">⟵</i>
+      <div class="w2" data-s="1"><b>1,000</b><span>מולקולות של תרומבין</span></div>
+      <i data-s="2">⟵</i>
+      <div class="w3" data-s="2"><b>🕸️</b><span>רשת של סיבי פיברין</span></div>
+    </div>
+    <p class="answer" data-s="3">🔁 כל שלב בשרשרת <b>מגביר</b> את הקודם, ותרומבין מפעיל גם פקטורים קודמים (משוב חיובי). לכן מכמות קטנה של פקטורים נוצר קריש תוך דקות. וכשאבן אחת חסרה, ההגברה כמעט נעלמת.</p>` },
+
   { title: "מה חובה לבגרות", html: `
     <div class="split">
       <div>

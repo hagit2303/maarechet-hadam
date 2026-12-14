@@ -184,3 +184,8 @@ ul.big,ol.big{display:flex;flex-direction:column;gap:20px;padding-inline-start:1
 
 .vid{flex:1;min-height:0;display:flex;justify-content:center}.vid iframe{height:100%;aspect-ratio:16/9;border:0;border-radius:20px;box-shadow:0 20px 60px rgba(42,10,18,.3);background:#000}
 .vnote{text-align:center;font-size:34px;font-weight:800;color:var(--deep)}
+
+.wow{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:30px}
+.wow>div{background:#fff;border-radius:30px;padding:30px 40px;text-align:center;box-shadow:0 10px 40px rgba(42,10,18,.12);display:flex;flex-direction:column}
+.wow b{font-size:130px;line-height:1;font-weight:800;color:var(--deep)}.wow .w2 b{color:var(--red)}.wow .w3 b{color:var(--gold)}
+.wow span{font-size:32px;font-weight:700}.wow i{font-style:normal;font-size:80px;color:var(--red)}
