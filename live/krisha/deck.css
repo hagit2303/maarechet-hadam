@@ -262,3 +262,5 @@ ul.big,ol.big{display:flex;flex-direction:column;gap:20px;padding-inline-start:1
 .casc .down{text-align:center;font-size:22px;font-weight:800;color:var(--red)}
 .casc .loop{background:var(--deep);color:#fff;border-radius:16px;padding:12px 20px;font-size:24px;margin:0}
 .casc .bca,.casc .bk{font-size:15px}
+.locks.stop{gap:12px}.locks.stop .box{padding:12px 20px}.locks.stop .box p{font-size:22px}
+.locks.stop+.answer{font-size:26px;padding:16px 26px}
