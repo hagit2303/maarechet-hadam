@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המחלה המלכותית · טלפון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../live.css">
+<style>
+:root{--rich:#B3122E}
+body{padding-inline:16px;background:#FFF8F1}
+.wrap{max-width:640px;margin:auto;padding-block:16px 40px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font-family:"Secular One",Assistant;font-weight:400;font-size:1.2em;color:#2A0A12}
+.me{background:#fff;border:1px solid var(--line);border-radius:30px;padding:2px 12px;font-weight:700;font-size:.9em;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+form{display:flex;flex-direction:column;gap:12px}
+.err{color:var(--no);font-weight:700}
+.wait{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;padding-block:30px}
+.wait .e{font-size:56px;line-height:1}
+.status{text-align:center;font-weight:800;border-radius:14px;padding:12px;margin-top:12px}
+.status.ok{background:var(--okbg);color:var(--ok)}.status.no{background:var(--nobg);color:var(--no)}.status.sent{background:var(--soft)}
+.opt{font-size:1em;min-height:56px}
+textarea{width:100%;min-height:150px;border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fff;resize:vertical}
+.src{display:inline-block;background:#2A0A12;color:#fff;border-radius:20px;padding:1px 12px;font-size:.8em;font-weight:700}
+.model{background:var(--okbg);border-radius:14px;padding:12px 16px;margin-top:12px}
+.model ul{padding-inline-start:1.2em}
+.qimg{max-height:240px;width:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>👑 המחלה המלכותית</b><span id="me" class="me hide"></span></div>
+  <section id="vJoin" class="card">
+    <form id="fJoin">
+      <h1 style="font-size:1.4em">הצטרפות למצגת החיה</h1>
+      <label>קוד המשחק (מהלוח)<input id="gcode" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+      <label>שם מלא<input id="pname" type="text" maxlength="40" autocomplete="name" required></label>
+      <button class="btn red" type="submit">הצטרפות ←</button>
+      <p id="jErr" class="err" role="alert"></p>
+    </form>
+  </section>
+  <section id="vWait" class="card wait hide">
+    <div class="e" id="wE">👀</div>
+    <b id="wT">עיניים ללוח</b>
+    <p class="mut" id="wS"></p>
+  </section>
+  <section id="vQ" class="card hide">
+    <span id="qsrc" class="src hide"></span>
+    <p id="qtext" class="qtext"></p>
+    <img id="qimg" class="qimg hide" alt="">
+    <div id="qopts" class="opts"></div>
+    <div id="qopen" class="hide" style="margin-top:12px">
+      <textarea id="txt" maxlength="600" placeholder="כתבו כאן את התשובה"></textarea>
+      <button id="bSend" class="btn red" type="button" style="margin-top:10px;width:100%">שליחה</button>
+    </div>
+    <div id="qstat" class="status hide" role="status"></div>
+    <div id="qrev"></div>
+  </section>
+</div>
+<script src="q.js"></script>
+<script type="module">
+import { connect } from "../fb.js";
+import { $, el, store } from "../common.js";
+const KQ = window.KQ, LET = ["א", "ב", "ג", "ד"];
+const params = new URLSearchParams(location.search);
+let api = null, G = null, st = null, mine = {}, reveal = {}, drafts = {};
+const show = (id) => ["vJoin", "vWait", "vQ"].forEach((v) => $("#" + v).classList.toggle("hide", v !== id));
+const saved = store.get("krisha-player");
+$("#gcode").value = params.get("g") || (saved && saved.g) || "";
+if (saved && saved.name) $("#pname").value = saved.name;
+
+$("#fJoin").onsubmit = async (e) => {
+  e.preventDefault();
+  const g = $("#gcode").value.trim(), n = $("#pname").value.trim().replace(/\s+/g, " ");
+  $("#jErr").textContent = "";
+  if (!/^\d{4}$/.test(g)) return ($("#jErr").textContent = "קוד המשחק הוא 4 ספרות.");
+  if (n.length < 2) return ($("#jErr").textContent = "כתבו שם מלא.");
+  try {
+    api = await connect();
+    if (!(await api.get(`games/${g}/host`))) return ($("#jErr").textContent = "לא מצאנו משחק עם הקוד הזה. בדקו את הקוד שעל הלוח.");
+    if ((await api.get(`games/${g}/kind`)) !== "krisha") return ($("#jErr").textContent = "הקוד הזה שייך למשחק אחר. פתחו את הקישור שעל הלוח.");
+    G = g;
+    await api.set(`games/${G}/players/${api.uid}`, { name: n, t: api.stamp() });
+    store.set("krisha-player", { g, name: n });
+    $("#me").textContent = n; $("#me").classList.remove("hide");
+    api.on(`games/${G}/state`, (v) => { st = v; render(); });
+    api.on(`games/${G}/reveal`, (v) => { reveal = v || {}; render(); });
+    api.on(`games/${G}/answers`, (v) => { mine = {}; Object.entries(v || {}).forEach(([q, A]) => { if (A && A[api.uid]) mine[q] = A[api.uid]; }); render(); });
+    render();
+  } catch (err) { console.error(err); $("#jErr").textContent = "אין חיבור. בדקו את האינטרנט ונסו שוב."; }
+};
+
+function render() {
+  if (!st) { show("vWait"); $("#wE").textContent = "⏳"; $("#wT").textContent = "נרשמת! מחכים שהמצגת תתחיל"; $("#wS").textContent = ""; return; }
+  if (!st.qid) {
+    show("vWait");
+    $("#wE").textContent = st.end ? "🏁" : "👀";
+    $("#wT").textContent = st.end ? "סיימנו! תודה רבה" : "עיניים ללוח";
+    $("#wS").textContent = st.end ? "" : st.title || "";
+    return;
+  }
+  show("vQ");
+  const id = st.qid, q = KQ[id], my = mine[id], R = reveal[id];
+  const box = $("#vQ");
+  if (box.dataset.q !== id) {
+    box.dataset.q = id;
+    $("#qtext").textContent = q.q;
+    $("#qsrc").textContent = q.src ? "📝 " + q.src : ""; $("#qsrc").classList.toggle("hide", !q.src);
+    $("#qimg").classList.toggle("hide", !q.img); if (q.img) $("#qimg").src = q.img;
+    $("#txt").value = drafts[id] || "";
+  }
+  const stat = $("#qstat");
+  if (q.kind === "mc") {
+    $("#qopen").classList.add("hide");
+    $("#qopts").replaceChildren(...q.opts.map((t, j) => {
+      let c = "opt o" + j;
+      if (my && my.a === j) c += " picked";
+      if (R && R.c === j) c += " right"; else if (R && my && my.a === j) c += " wrong";
+      return el("button", { class: c, type: "button", ...(my || R ? { disabled: "" } : {}), onclick: () => pick(j) }, el("span", { class: "L" }, LET[j]), el("span", {}, t));
+    }));
+    stat.classList.toggle("hide", !my && !R);
+    if (R) { stat.className = "status " + (my && my.a === R.c ? "ok" : "no"); stat.textContent = !my ? "לא ענית על השאלה הזו" : my.a === R.c ? "✅ נכון!" : `❌ התשובה הנכונה: ${LET[R.c]}`; }
+    else if (my) { stat.className = "status sent"; stat.textContent = "נשלח! מחכים לחשיפה על הלוח"; }
+  } else {
+    $("#qopts").replaceChildren();
+    $("#qopen").classList.toggle("hide", !!my || !!R);
+    stat.classList.toggle("hide", !my);
+    if (my) { stat.className = "status sent"; stat.textContent = "נשלח! התשובה שלך: " + my.txt; }
+  }
+  const rv = $("#qrev");
+  if (!R) rv.replaceChildren();
+  else rv.replaceChildren(
+    ...(R.model ? [el("div", { class: "model" }, el("b", {}, "✍️ מה כדאי שיופיע בתשובה:"), el("ul", {}, R.model.map((m) => el("li", {}, m))))] : []),
+    ...(R.e ? [el("div", { class: "exp" }, R.e)] : [])
+  );
+}
+$("#txt").addEventListener("input", (e) => (drafts[st && st.qid] = e.target.value));
+async function pick(j) {
+  const id = st.qid; if (mine[id]) return;
+  mine[id] = { a: j }; render();
+  try { await api.set(`games/${G}/answers/${id}/${api.uid}`, { a: j, t: api.stamp() }); } catch { delete mine[id]; render(); alert("השליחה נכשלה, נסו שוב."); }
+}
+$("#bSend").onclick = async () => {
+  const id = st.qid, txt = $("#txt").value.trim(); if (!txt || mine[id]) return;
+  mine[id] = { txt }; render();
+  try { await api.set(`games/${G}/answers/${id}/${api.uid}`, { txt, t: api.stamp() }); delete drafts[id]; } catch { delete mine[id]; render(); alert("השליחה נכשלה, נסו שוב."); }
+};
+</script>
+</body>
+</html>
