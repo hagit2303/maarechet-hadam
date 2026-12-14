@@ -231,6 +231,18 @@ export const SLIDES = [
       <em>אין פקטור VI (השם בוטל). פקטורים XII ו-XI יכולים גם הם להפעיל את IX. תרומבין מפעיל גם פקטורים קודמים בשרשרת, ולכן השרשרת מתגברת.</em>
     </div>` },
 
+  { title: "בקרה ברמת החלבון", steps: 4, html: `
+    <h2>🧠 עיקרון חשוב: בקרה ברמת החלבון <small>נחזור אליו בהמשך השנה</small></h2>
+    <div class="zym">
+      <div class="zrow"><span class="pz off">פקטור לא פעיל<small>חלבון שלם</small></span><i>✂️ הפקטור הקודם (אנזים פעיל) חותך ממנו קטע ⟵</i><span class="pz on">פקטור פעיל<small>אנזים</small></span><i data-s="1">✂️ ⟵</i><span class="pz off" data-s="1">הפקטור הבא<small>לא פעיל</small></span></div>
+      <p class="answer" data-s="2">🔑 רוב פקטורי הקרישה הם <b>אנזימים</b> שנמצאים בדם <b>במצב לא פעיל</b>. כל אנזים פעיל חותך את הפקטור הבא, וכך הופך אותו <b>מלא פעיל לפעיל</b>. החלבון כבר קיים, ומשתנה רק <b>הפעילות</b> שלו: זו <b>בקרה ברמת החלבון</b>.</p>
+      <div class="two" data-s="3">
+        <div class="box sm"><i>🧬</i><b>ייצור חלבון חדש</b><p>דנ״א ← רנ״א ← חלבון: שעתוק ותרגום. לוקח זמן רב יחסית</p></div>
+        <div class="box sm" data-s="4"><i>⚡</i><b>הפעלת חלבון קיים</b><p>חיתוך של חלבון שכבר נמצא בדם: תוך שניות</p></div>
+      </div>
+    </div>` },
+  { title: "למה לא לייצר כשצריך?", q: "zymo" },
+
   { title: "סידן וויטמין K", steps: 2, html: `
     <h2>🔑 שני חומרים שבלעדיהם הדומינו לא נופל</h2>
     <div class="two">
@@ -247,22 +259,32 @@ export const SLIDES = [
     <h2>🎥 ועכשיו בגרסה המלאה: כמה זה מורכב! <small>Thrombosis Adviser, באנגלית</small></h2>
     <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/cy3a__OOa2M?rel=0&start=0" title="🎥 כמה זה מורכב?" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <p class="vnote">לא צריך לזכור את כל זה 😅 רק לראות כמה שלבים יש. מה שחשוב לבגרות, בשקף הבא ⬅️</p>` },
-  { title: "רגע WOW: הגברה", steps: 5, html: `
+  { title: "רגע WOW: הגברה", steps: 6, html: `
     <h2>🤯 רגע WOW: למה השרשרת דווקא <span style="color:var(--red)">מהירה</span>?</h2>
-    <div class="amp">
-      <div class="amp-l">
-        <div class="lv" data-s="0"><b>1</b><span>פקטור פעיל אחד</span><div class="dots">${"●"}</div></div>
-        <div class="lv" data-s="1"><b>10</b><span>מולקולות פעילות בשלב הבא</span><div class="dots">${"●".repeat(10)}</div></div>
-        <div class="lv" data-s="2"><b>100</b><span>בשלב שאחריו</span><div class="dots">${"●".repeat(50)}<i>…</i></div></div>
-        <div class="lv" data-s="3"><b>1,000</b><span>מולקולות תרומבין</span><div class="dots big">${"●".repeat(80)}<i>…</i></div></div>
-        <div class="lv fin" data-s="4"><b>🕸️ מיליוני</b><span>סיבי פיברין: קריש תוך דקות</span></div>
-      </div>
-      <div class="amp-r">
-        <div class="box" data-s="1"><i>📱</i><b>כמו הודעה בוואטסאפ</b><p>אדם אחד שולח ל-10 חברים, וכל אחד מהם מעביר ל-10 נוספים. כל סבב לוקח שניות, ואחרי 5 סבבים <b>100,000</b> איש כבר קיבלו את ההודעה.</p></div>
-        <div class="box" data-s="5"><i>🔑</i><b>למה זה קורה?</b><p>פקטור פעיל הוא <b>אנזים</b>. אנזים לא מתכלה בתגובה, ולכן מולקולה אחת שלו מפעילה <b>הרבה</b> מולקולות של הפקטור הבא, בזו אחר זו. כך מכמות קטנה נוצר קריש תוך דקות. וכשאבן אחת חסרה, ההגברה כמעט נעלמת.</p></div>
-      </div>
+    <div class="amp2">
+      <div class="hd"><span>🪖 גיוס מילואים בשרשרת טלפונים</span><span></span><span>🩸 שרשרת הקרישה</span></div>
+      <div class="row" data-s="0"><span>🎖️ מפקד אחד מקבל את הצו</span><b>1</b><span>פקטור פעיל אחד, ליד הפצע</span></div>
+      <div class="row" data-s="1"><span>📞 הוא מתקשר ל-10 מפקדי פלוגות</span><b>10</b><span>הוא מפעיל 10 מולקולות של הפקטור הבא</span></div>
+      <div class="row" data-s="2"><span>📞📞 כל אחד מהם מתקשר ל-10 מפקדי מחלקות</span><b>100</b><span>כל אחת מהן מפעילה 10 נוספות</span></div>
+      <div class="row" data-s="3"><span>🪖🪖🪖 וכל אחד מהם ל-10 חיילים</span><b>1,000</b><span>1,000 מולקולות תרומבין</span></div>
+      <div class="row fin" data-s="4"><span>🚌 כל הגדוד בדרך, תוך שעות</span><b>מיליונים</b><span>🕸️ סיבי פיברין: קריש תוך דקות</span></div>
     </div>
-    <p class="mut" style="font-size:18px;margin-top:6px">המספרים להמחשה</p>` },
+    <div class="two" style="margin-top:14px">
+      <div class="box sm" data-s="5"><i>🔑</i><b>למה זה מהיר?</b><p>פקטור פעיל הוא <b>אנזים</b>. אנזים לא מתכלה בתגובה, ולכן מולקולה אחת שלו מפעילה <b>הרבה</b> מולקולות של הפקטור הבא. כל שלב מכפיל את הכמות.</p></div>
+      <div class="box sm" data-s="6"><i>🚫</i><b>ומה אם מפקד אחד לא עונה?</b><p>כל מי שתחתיו לא מגויס. כך גם בשרשרת: כשפקטור אחד חסר (כמו במשפחת המלוכה 🤫), ההגברה כמעט נעלמת.</p></div>
+    </div>
+    <p class="mut" style="font-size:18px;margin-top:4px">המספרים להמחשה</p>` },
+
+  { title: "⏸️ עצירה: תרומבין", steps: 3, html: `
+    <h2>⏸️ עוצרים רגע: תרומבין, הכוכב של השרשרת ⭐</h2>
+    <div class="thr">
+      <div class="eq big2"><span>פרותרומבין<small>לא פעיל · נוצר בכבד בעזרת ויטמין K</small></span><i>✂️ פקטור X פעיל + <b class="bca">Ca²⁺</b> ⟵</i><span class="on">תרומבין<small>אנזים פעיל</small></span></div>
+      <div class="cards3">
+        <div class="box sm" data-s="1"><i>🕸️</i><b>1. הופך פיברינוגן לפיברין</b><p>תרומבין חותך את הפיברינוגן המסיס, ונוצרים סיבי פיברין שאינם מסיסים</p></div>
+        <div class="box sm" data-s="2"><i>🔁</i><b>2. מפעיל פקטורים קודמים</b><p>תרומבין מפעיל גם פקטורים שקודמים לו בשרשרת (V, VIII, XI) ואת פקטור XIII, ולכן נוצר עוד ועוד תרומבין</p></div>
+        <div class="box sm" data-s="3"><i>💊</i><b>3. מטרה לתרופות</b><p>חלק מהתרופות נוגדות הקרישה מעכבות את תרומבין, ולכן לא נוצר פיברין</p></div>
+      </div>
+    </div>` },
 
   { title: "לא קורה סתם", steps: 4, html: `
     <h2>🔒 אז למה הדם לא נקרש סתם, בתוך כלי דם שלם?</h2>
