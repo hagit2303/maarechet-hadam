@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="deck.css?v=10">
 </head>
 <body>
 <div id="viewport"><div id="stage"></div></div>
@@ -31,6 +31,7 @@
     <input id="tcode" type="password" placeholder="קוד מורה" autocomplete="current-password">
     <button id="bLogin" class="btn red" type="button">פתיחה</button>
     <button id="bResume" class="btn alt hide" type="button">המשך את המשחק הקודם</button>
+    <button id="bView" class="btn alt" type="button">👀 צפייה במצגת בלי קוד (לתלמידים)</button>
     <p id="err" class="err" role="alert"></p>
     <a class="mut" href="../games.html" style="font-size:.9em">🎮 לכל המשחקים שלי</a>
   </div>
@@ -46,6 +47,7 @@ import { SLIDES } from "./deck.js?v=8";
 
 const KQ = window.KQ, LET = ["א", "ב", "ג", "ד"];
 const DEMO = new URLSearchParams(location.search).has("demo");
+let VIEW = false;
 let KEY = null, api = null, G = null, players = {}, answers = {}, reveal = {};
 let cur = 0, step = 0, NAMES = false, focusA = null;
 
@@ -80,6 +82,15 @@ async function login(resume) {
   } catch (e) { console.error(e); $("#err").textContent = "אין חיבור לשרת. בדקי את האינטרנט ונסי שוב."; }
 }
 $("#bLogin").onclick = () => login(false);
+function viewOnly() {
+  VIEW = true;
+  $("#login").classList.add("hide"); $("#bar").classList.remove("hide");
+  ["#bReveal", "#bNames", "#bCsv", "#gpill"].forEach((s) => $(s).classList.add("hide"));
+  document.body.classList.add("viewmode");
+  go(0, 0);
+}
+$("#bView").onclick = viewOnly;
+if (new URLSearchParams(location.search).has("view")) viewOnly();
 $("#bResume").onclick = () => login(true);
 $("#tcode").addEventListener("keydown", (e) => e.key === "Enter" && login(false));
 
@@ -97,7 +108,9 @@ function start() {
 const steps = (i) => SLIDES[i].steps || 0;
 function go(i, s = 0) {
   cur = Math.max(0, Math.min(SLIDES.length - 1, i)); step = s; focusA = null;
-  draw(); publish();
+  draw();
+  if (VIEW) return;
+  publish();
   store.set("krisha-host", { g: G, s: cur });
 }
 function next() { if (step < steps(cur)) { step++; applySteps(); } else go(cur + 1, 0); }
@@ -133,8 +146,8 @@ function draw() {
   stage.replaceChildren(sl);
   applySteps();
   $("#pos").textContent = `${cur + 1} / ${SLIDES.length}`;
-  $("#bReveal").classList.toggle("hide", !S.q || !!reveal[S.q]);
-  if (S.kind === "lobby") lobby();
+  $("#bReveal").classList.toggle("hide", VIEW || !S.q || !!reveal[S.q]);
+  if (S.kind === "lobby" && !VIEW) lobby();
   if (S.kind === "domino") domino(sl);
   live();
 }
@@ -173,6 +186,7 @@ function live() {
     $("#pcount").textContent = ids.length;
     $("#plist").replaceChildren(...ids.map((u) => (NAMES ? el("span", { class: "chip" }, nm(u)) : el("span", { class: "dot done" }))));
   }
+  if (VIEW) return;
   if (S.kind === "end") endStats();
   if (!S.q || !$("#qcount")) return;
   const id = S.q, q = KQ[id], A = answers[id] || {}, R = reveal[id], ids = Object.keys(players);
