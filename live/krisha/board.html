@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=11">
+<link rel="stylesheet" href="deck.css?v=14">
 </head>
 <body>
 <div id="viewport"><div id="stage"></div></div>
@@ -37,13 +37,13 @@
   </div>
 </div>
 
-<script src="q.js?v=2"></script>
-<script src="key.enc.js?v=2"></script>
+<script src="q.js?v=4"></script>
+<script src="key.enc.js?v=4"></script>
 <script src="../qrcode.min.js"></script>
 <script type="module">
 import { connect } from "../fb.js";
 import { $, el, decryptKey, store } from "../common.js";
-import { SLIDES } from "./deck.js?v=10";
+import { SLIDES } from "./deck.js?v=14";
 
 const KQ = window.KQ, LET = ["א", "ב", "ג", "ד"];
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -222,7 +222,7 @@ function live() {
   else {
     const parts = [];
     if (R.model) parts.push(el("div", { class: "model" }, el("b", {}, "✍️ מה כדאי שיופיע בתשובה:"), el("ul", {}, R.model.map((m) => el("li", {}, m)))));
-    if (R.opts) parts.push(el("div", { class: "exp" }, el("b", {}, "בבגרות זו הייתה שאלה אמריקאית:"), el("div", {}, R.opts.map((o, j) => el("div", { style: j === R.c ? "font-weight:800;color:#1E7B4D" : "" }, `${LET[j]}. ${o}${j === R.c ? "  ✅" : ""}`)))));
+    if (R.opts) parts.push(el("div", { class: "exp" }, el("b", {}, "ואותה שאלה כשאלה אמריקאית:"), el("div", {}, R.opts.map((o, j) => el("div", { style: j === R.c ? "font-weight:800;color:#1E7B4D" : "" }, `${LET[j]}. ${o}${j === R.c ? "  ✅" : ""}`)))));
     if (R.e) parts.push(el("div", { class: "exp" }, R.c != null && !R.opts ? el("b", {}, `התשובה הנכונה: ${LET[R.c]}`) : "", R.e));
     box.replaceChildren(...parts);
     if (q.kind !== "mc") $("#wall").style.maxHeight = "260px";
@@ -292,23 +292,29 @@ function domino(sl) {
   const ds = [...sl.querySelectorAll(".dm")], cap = sl.querySelector("#dcap");
   let timers = [], mode = "ok";
   const clear = () => { timers.forEach(clearTimeout); timers = []; };
-  const reset = () => { clear(); ds.forEach((d) => d.classList.remove("fell", "gone", "stuck")); cap.classList.remove("bad"); };
+  const reset = () => { clear(); ds.forEach((d) => d.classList.remove("fell", "gone", "stuck")); sl.querySelectorAll(".hlp em").forEach((e) => e.classList.remove("x")); cap.classList.remove("bad"); };
   const caps = ["פציעה! 💥", "גורם רקמה נחשף", "פקטור VII מופעל", "פקטור IX מופעל (עם VIII)", "פקטור X מופעל (עם V)", "פרותרומבין הופך לתרומבין", "⭐ תרומבין הופך פיברינוגן לפיברין", "סיבי הפיברין נקשרים לרשת", "🩸 נוצר קריש, והדימום נעצר!"];
+  const MSG = {
+    IX: "🚫 אין פקטור IX תקין: השרשרת כמעט נעצרת. נוצר מעט מאוד תרומבין ופיברין, ולכן הדימום נמשך.<br><small>🤫 זוכרים את משפחת המלוכה?</small>",
+    VIII: "🚫 אין פקטור VIII תקין: פקטור IX לא מפעיל מספיק את X. נוצר מעט מאוד פיברין, ולכן הדימום נמשך.",
+    Ca: "🚫 בלי יוני סידן הפקטורים לא נקשרים למשטח הטסיות, ולכן השרשרת נעצרת כבר בהתחלה. לא נוצר פיברין.<br><small>🩸 כך שומרים דם בבנק הדם: מוסיפים לשקית חומר שקושר את יוני הסידן</small>",
+    K: "🚫 בלי ויטמין K הכבד מייצר פקטורים II, VII, IX ו-X שאינם תקינים, ולכן השרשרת נעצרת. לא נוצר פיברין.<br><small>👶 לכן כל תינוק מקבל זריקת ויטמין K אחרי הלידה</small>",
+  };
   function run(missing) {
     reset(); mode = missing || "ok";
-    const stopAt = missing ? 3 : ds.length;
-    if (missing) ds[3].classList.add("gone");
+    sl.querySelectorAll(".hlp em").forEach((e) => e.classList.remove("x"));
+    const stopAt = !missing ? ds.length : (missing === "Ca" || missing === "K") ? 2 : 3;
+    if (missing === "IX" || missing === "VIII") ds[3].classList.add("gone");
+    if (missing === "Ca") sl.querySelectorAll(".bca").forEach((e) => e.closest(".hlp") && e.classList.add("x"));
+    if (missing === "K") { sl.querySelectorAll(".hlp .bk").forEach((e) => e.classList.add("x")); [2, 3, 4, 5].forEach((i) => ds[i].classList.add("gone")); }
     ds.forEach((d, i) => {
       if (i >= stopAt) return;
       timers.push(setTimeout(() => { d.classList.add("fell"); cap.textContent = caps[i]; }, 250 + i * 650));
     });
     if (missing) timers.push(setTimeout(() => {
-      ds[2].classList.remove("fell"); ds[2].classList.add("stuck");
-      cap.classList.add("bad");
-      cap.innerHTML = missing === "IX"
-        ? "🚫 אין פקטור IX תקין: השרשרת כמעט נעצרת. נוצר מעט מאוד תרומבין ופיברין, ולכן הדימום נמשך.<br><small>זו ההמופיליה B, המחלה המלכותית</small>"
-        : "🚫 אין פקטור VIII תקין: פקטור IX לא מפעיל מספיק את X. נוצר מעט מאוד פיברין, ולכן הדימום נמשך.<br><small>זו ההמופיליה A, הסוג הנפוץ יותר</small>";
-    }, 250 + 3 * 650));
+      const st = ds[stopAt - 1]; st.classList.remove("fell"); st.classList.add("stuck");
+      cap.classList.add("bad"); cap.innerHTML = MSG[missing];
+    }, 250 + stopAt * 650));
   }
   sl.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => {
     const d = b.dataset.d;
@@ -316,6 +322,8 @@ function domino(sl) {
     if (d === "reset") { reset(); cap.textContent = "לחצו ▶ ותראו מה קורה כשדופן כלי הדם נפצעת"; }
     if (d === "noIX") run("IX");
     if (d === "noVIII") run("VIII");
+    if (d === "noCa") run("Ca");
+    if (d === "noK") run("K");
     if (d === "all") sl.querySelector("#dfacts").classList.toggle("hide");
   });
 }
