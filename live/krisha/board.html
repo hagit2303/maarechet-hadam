@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=10">
+<link rel="stylesheet" href="deck.css?v=11">
 </head>
 <body>
 <div id="viewport"><div id="stage"></div></div>
@@ -37,13 +37,13 @@
   </div>
 </div>
 
-<script src="q.js"></script>
-<script src="key.enc.js"></script>
+<script src="q.js?v=2"></script>
+<script src="key.enc.js?v=2"></script>
 <script src="../qrcode.min.js"></script>
 <script type="module">
 import { connect } from "../fb.js";
 import { $, el, decryptKey, store } from "../common.js";
-import { SLIDES } from "./deck.js?v=8";
+import { SLIDES } from "./deck.js?v=10";
 
 const KQ = window.KQ, LET = ["א", "ב", "ג", "ד"];
 const DEMO = new URLSearchParams(location.search).has("demo");
@@ -149,6 +149,7 @@ function draw() {
   $("#bReveal").classList.toggle("hide", VIEW || !S.q || !!reveal[S.q]);
   if (S.kind === "lobby" && !VIEW) lobby();
   if (S.kind === "domino") domino(sl);
+  const cb = sl.querySelector(".clipbar"); if (cb) clips(sl, cb);
   live();
 }
 
@@ -265,6 +266,26 @@ $("#bCsv").onclick = () => {
   const a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: `קרישת-הדם-${G}.csv` });
   document.body.append(a); a.click(); a.remove();
 };
+
+/* ---------- קטעי סרטון: פתיחה + הקטע הרלוונטי ---------- */
+function clips(sl, cb) {
+  const id = cb.dataset.yt, K = "krisha-clip-" + id, saved = store.get(K) || {};
+  const from = cb.querySelector(".cl-from"), to = cb.querySelector(".cl-to"), fr = sl.querySelector(".vid iframe");
+  from.value = saved.from || ""; to.value = saved.to || "";
+  if (VIEW) cb.querySelector(".tonly").classList.add("hide");
+  const sec = (v) => { const m = String(v || "").trim().match(/^(\d+)(?::(\d{1,2}))?$/); return m ? (+m[1]) * (m[2] != null ? 60 : 1) + (m[2] != null ? +m[2] : 0) : null; };
+  const save = () => store.set(K, { from: from.value.trim(), to: to.value.trim() });
+  from.onchange = save; to.onchange = save;
+  [from, to].forEach((i) => i.addEventListener("keydown", (e) => e.stopPropagation()));
+  const play = (a, b) => { fr.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1&start=${a || 0}${b ? "&end=" + b : ""}`; };
+  cb.querySelector('[data-clip="intro"]').onclick = () => play(0, 75);
+  cb.querySelector('[data-clip="all"]').onclick = () => play(0);
+  cb.querySelector('[data-clip="main"]').onclick = () => {
+    const a = sec(from.value), b = sec(to.value);
+    if (a == null) { from.focus(); from.classList.add("need"); return; }
+    play(a, b && b > a ? b : null);
+  };
+}
 
 /* ---------- דומינו ---------- */
 function domino(sl) {

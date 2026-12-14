@@ -9,16 +9,16 @@ const STORIES = [
     death: "מת למחרת מדימום במוח", twist: "👶 הבן שלו נולד ארבעה חודשים אחרי מותו", scene: ["🪜", "💥", "🤕"], tag: "החלקה במדרגות" },
   { img: "frittie", name: "פרידריך (״פריטי״) מהסן", yrs: "1870–1873", rel: "נכד, הבן של אליס", age: "2½",
     story: ["שיחק עם אחיו ארנסט בחדר השינה של אמו בארמון", "אמא יצאה לרגע להרחיק את ארנסט מהחלון", "פריטי טיפס על כיסא ליד חלון פתוח, הכיסא התהפך, והוא נפל כ-6 מטרים"],
-    death: "שרד את הנפילה, ומת כעבור שעות מדימום במוח", twist: "🩺 ייתכן שילד בלי המופיליה היה שורד", scene: ["🪟", "🪑", "⬇️"], tag: "נפילה מחלון" },
+    death: "שרד את הנפילה, ומת כעבור שעות מדימום במוח", twist: "🩺 ייתכן שילד בלי המחלה היה שורד", scene: ["🪟", "🪑", "⬇️"], tag: "נפילה מחלון" },
   { img: "heinrich", name: "היינריך מפרוסיה", yrs: "1900–1904", rel: "נין, הבן של אירנה", age: "4",
     story: ["אחיין של הקיסר הגרמני וילהלם השני", "אמו יצאה לרגע מהחדר. הוא טיפס על כיסא ואז על שולחן", "נפל עם הראש לרצפה ואיבד את ההכרה"],
     death: "מת למחרת מדימום במוח", twist: "👦 גם האח הגדול שלו, ולדמר, היה חולה", scene: ["🪑", "🧸", "💫"], tag: "נפילה משולחן" },
   { img: "waldemar", name: "ולדמר מפרוסיה", yrs: "1889–1945", rel: "נין, הבן של אירנה", age: "56",
-    story: ["חי עם המופיליה עד גיל 56, וקיבל עירויי דם", "באביב 1945 ברח עם אשתו מפני הצבא הסובייטי המתקדם", "הגיע למרפאה בבוואריה. הצבא האמריקאי הפנה את כל הציוד הרפואי לניצולי מחנות הריכוז"],
+    story: ["חי עם המחלה עד גיל 56, וקיבל עירויי דם", "באביב 1945 ברח עם אשתו מפני הצבא הסובייטי המתקדם", "הגיע למרפאה בבוואריה. הצבא האמריקאי הפנה את כל הציוד הרפואי לניצולי מחנות הריכוז"],
     death: "בלי עירוי דם, מת ב-2 במאי 1945", twist: "🗓️ ימים ספורים לפני סוף המלחמה באירופה", scene: ["🚂", "💉", "❌"], tag: "אין עירוי דם" },
   { img: "alexei", name: "אלכסיי, יורש העצר של רוסיה", yrs: "1904–1918", rel: "נין, הבן של אלכסנדרה", age: "13",
     story: ["1912: נחבל בסירה, ואחרי נסיעה בכרכרה הדימום בירך חזר. כמעט מת", "כבר פרסמו הודעה על מותו הקרוב. ואז הגיע מברק מרספוטין: ״הקטן לא ימות״", "הוא החלים, והשפעת רספוטין על המשפחה המלכותית גדלה"],
-    death: "לא מת מדימום: הוצא להורג עם כל משפחתו ב-1918", twist: "🧬 ב-2009 בדקו את ה-DNA בעצמות שלו וגילו: המופיליה B", scene: ["👑", "🛶", "✉️"], tag: "המשבר של 1912" },
+    death: "לא מת מדימום: הוצא להורג עם כל משפחתו ב-1918", twist: "🧬 ב-2009 בדקו את ה-DNA בעצמות שלו וגילו בדיוק איזו מחלה הייתה לו 🤫", scene: ["👑", "🛶", "✉️"], tag: "המשבר של 1912" },
   { img: "leopold-b", name: "לאופולד מאונטבאטן", yrs: "1889–1922", rel: "נכד, הבן של ביאטריס", age: "32",
     story: ["אמו, ביאטריס, הייתה המזכירה של המלכה ויקטוריה וגרה איתה", "ב-1922 עבר ניתוח בירך בארמון קנזינגטון", "בהתחלה נראה שהוא מחלים, ואז מצבו הידרדר"],
     death: "מת יום אחרי הניתוח", twist: "🔪 כל ניתוח היה סכנת חיים", scene: ["🏥", "🔪", "🩸"], tag: "ניתוח בירך" },
@@ -84,7 +84,7 @@ export const SLIDES = [
       <div class="tp"><i>🩸</i><b>רקמת הדם</b><span>טסיות (לוחיות) הדם ותפקודן</span></div>
       <div class="tp"><i>🧱</i><b>קרישת הדם</b><span>פיברינוגן ← פיברין, ויצירת קריש</span></div>
       <div class="tp"><i>⚖️</i><b>הומאוסטזיס</b><span>קרישה כתגובה לפציעה ששומרת על נפח הדם</span></div>
-      <div class="tp"><i>🏥</i><b>מחלות קרישה</b><span>המופיליה (דממת) וקרישת יתר</span></div>
+      <div class="tp"><i>🏥</i><b>מחלות קרישה</b><span>מה קורה כשהקרישה לא עובדת, וקרישת יתר</span></div>
     </div>
     <p class="note">⭐ לבגרות: הפיכת פיברינוגן לפיברין, בלי שלבי הביניים. כל שאר הפקטורים הם להעשרה.</p>` },
 
@@ -121,12 +121,13 @@ export const SLIDES = [
   { title: "המחלה המלכותית", steps: 2, html: `
     <div class="split">
       <div>
-        <h2>🩸 המחלה המלכותית = המופיליה (דממת)</h2>
+        <h2>🩸 המחלה המלכותית 🤫</h2>
         <ul class="big">
           <li>מחלה שבה <b>הדם לא נקרש כמו שצריך</b></li>
           <li data-s="1">פציעה קלה, נפילה או ניתוח גורמים לדימום שנמשך זמן רב</li>
           <li data-s="1">דימומים פנימיים, בעיקר במפרקים, בשרירים ובמוח</li>
           <li data-s="2" class="hl">השאלה הגדולה: מה ״מתקלקל״ בדם?</li>
+          <li data-s="2">🤫 ואיך קוראים למחלה? זה סוד. נגלה אותו בסוף</li>
         </ul>
       </div>
       <img class="photo" src="img/rbc-clot.jpg" alt="תאי דם אדומים">
@@ -152,7 +153,7 @@ export const SLIDES = [
         <div class="br">${T("alfonso", "אלפונסו", "sick", 4)}${T("gonzalo", "גונסלו", "sick", 4)}</div>
       </div>
     </div>
-    <p class="legend"><span class="lg sick"></span> חלה בהמופיליה &nbsp; <span class="lg car"></span> לא חלתה, ולה נולד בן חולה &nbsp; <span class="mut">מוצגים רק הענפים שבהם הופיעה המחלה</span></p>` },
+    <p class="legend"><span class="lg sick"></span> חלה במחלה המלכותית &nbsp; <span class="lg car"></span> לא חלתה, ולה נולד בן חולה &nbsp; <span class="mut">מוצגים רק הענפים שבהם הופיעה המחלה</span></p>` },
 
   { title: "מה רואים בשושלת?", q: "tree" },
 
@@ -164,6 +165,12 @@ export const SLIDES = [
 
   { title: "🎬 היה היה... החיים", html: `
     <h2>🎬 היה היה... החיים: טסיות הדם <small>פרק 6</small></h2>
+    <div class="clipbar" data-yt="pRqQSrJKNlk">
+      <button class="btn" data-clip="intro">🎵 שיר הפתיחה</button>
+      <button class="btn red" data-clip="main">🩸 הקטע של הקרישה</button>
+      <button class="btn alt" data-clip="all">▶ כל הפרק</button>
+      <label class="tonly">⏱️ הקטע מתחיל ב: <input class="cl-from" placeholder="דד:שש" size="5"> עד <input class="cl-to" placeholder="דד:שש" size="5"></label>
+    </div>
     <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/pRqQSrJKNlk?rel=0&start=0" title="🎬 היה היה... החיים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <p class="vnote">שימו לב: מה עושות הטסיות כשכלי הדם נקרע? ומה נוצר בסוף?</p>` },
   { title: "קרישה והומאוסטזיס", html: `
@@ -218,8 +225,8 @@ export const SLIDES = [
     <div class="dbtns">
       <button class="btn red" data-d="run">▶ הפעלה</button>
       <button class="btn alt" data-d="reset">↺ מחדש</button>
-      <button class="btn alt" data-d="noIX">🚫 בלי פקטור IX (המופיליה B)</button>
-      <button class="btn alt" data-d="noVIII">🚫 בלי פקטור VIII (המופיליה A)</button>
+      <button class="btn alt" data-d="noIX">🚫 בלי פקטור IX</button>
+      <button class="btn alt" data-d="noVIII">🚫 בלי פקטור VIII</button>
       <button class="btn alt" data-d="all">📋 כל הפקטורים</button>
     </div>
     <div class="facts hide" id="dfacts">
@@ -260,8 +267,10 @@ export const SLIDES = [
   { title: "איזו אבן חסרה?", q: "missing" },
   { title: "השלב האחרון", q: "last" },
 
-  { title: "המופיליה היום", html: `
-    <h2>💉 המופיליה היום</h2>
+  { title: "🤫 הסוד", q: "secret" },
+
+  { title: "🤫 הסוד נחשף", html: `
+    <h2>🤫 הסוד נחשף: המחלה המלכותית היא המופיליה (דממת)</h2>
     <div class="cards3">
       <div class="box"><i>🧬</i><b>שני סוגים עיקריים</b><p>המופיליה A: חסר בפקטור VIII<br>המופיליה B: חסר בפקטור IX (המחלה המלכותית)</p></div>
       <div class="box"><i>💉</i><b>טיפול</b><p>הזרקה קבועה של הפקטור החסר, שמיוצר היום בהנדסה גנטית</p></div>
