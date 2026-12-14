@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&family=Secular+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=15">
+<link rel="stylesheet" href="deck.css?v=16">
 </head>
 <body>
 <div id="viewport"><div id="stage"></div></div>
@@ -37,13 +37,13 @@
   </div>
 </div>
 
-<script src="q.js?v=4"></script>
-<script src="key.enc.js?v=5"></script>
+<script src="q.js?v=5"></script>
+<script src="key.enc.js?v=6"></script>
 <script src="../qrcode.min.js"></script>
 <script type="module">
 import { connect } from "../fb.js";
 import { $, el, decryptKey, store } from "../common.js";
-import { SLIDES } from "./deck.js?v=15";
+import { SLIDES } from "./deck.js?v=16";
 
 const KQ = window.KQ, LET = ["א", "ב", "ג", "ד"];
 const DEMO = new URLSearchParams(location.search).has("demo");
