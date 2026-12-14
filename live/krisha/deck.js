@@ -164,12 +164,6 @@ export const SLIDES = [
 
   { title: "🎬 היה היה... החיים", html: `
     <h2>🎬 היה היה... החיים: טסיות הדם <small>פרק 6</small></h2>
-    <div class="clipbar" data-yt="pRqQSrJKNlk">
-      <button class="btn" data-clip="intro">🎵 שיר הפתיחה</button>
-      <button class="btn red" data-clip="main">🩸 הקטע של הקרישה</button>
-      <button class="btn alt" data-clip="all">▶ כל הפרק</button>
-      <label class="tonly">⏱️ הקטע מתחיל ב: <input class="cl-from" placeholder="דד:שש" size="5"> עד <input class="cl-to" placeholder="דד:שש" size="5"></label>
-    </div>
     <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/pRqQSrJKNlk?rel=0&start=0" title="🎬 היה היה... החיים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <p class="vnote">שימו לב: מה עושות הטסיות כשכלי הדם נקרע? ומה נוצר בסוף?</p>` },
   { title: "קרישה והומאוסטזיס", html: `
@@ -348,13 +342,7 @@ export const SLIDES = [
 
   { title: "🎬 חוזרים לסרטון", html: `
     <h2>🎬 חוזרים ל״היה היה... החיים״ <small>עכשיו אתם המומחים</small></h2>
-    <div class="clipbar" data-yt="pRqQSrJKNlk">
-      <button class="btn" data-clip="intro">🎵 שיר הפתיחה</button>
-      <button class="btn red" data-clip="main">🩸 הקטע של הקרישה</button>
-      <button class="btn alt" data-clip="all">▶ כל הפרק</button>
-      <label class="tonly">⏱️ הקטע מתחיל ב: <input class="cl-from" placeholder="דד:שש" size="5"> עד <input class="cl-to" placeholder="דד:שש" size="5"></label>
-    </div>
-    <div class="vid" style="max-height:430px"><iframe src="https://www.youtube-nocookie.com/embed/pRqQSrJKNlk?rel=0&start=0" title="🎬 היה היה... החיים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/pRqQSrJKNlk?rel=0&start=0" title="🎬 היה היה... החיים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
     <p class="vnote">🔎 צפו שוב, ושימו לב: מי בסרטון מייצג את הטסיות? מה מייצג את הפיברין? איפה רואים את הפצע? ומה הסרטון מפשט?</p>` },
   { title: "מה מייצג מה?", q: "videomap" },
 
