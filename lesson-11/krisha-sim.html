@@ -1,0 +1,437 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סימולציה: קרישת הדם שלב אחרי שלב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7FA;--ink:#13233A;--mut:#5E6E82;--red:#D7263D;--blue:#2457C5;--line:#DCE3EA;
+--pl:#E9A23B;--wall:#C9507A;--plt:#7B4BC4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Assistant,Arial,sans-serif;font-size:18px;line-height:1.5;padding-inline:12px}
+.w{max-width:1320px;margin:auto;padding-block:16px 40px;display:flex;flex-direction:column;gap:12px}
+.back{color:var(--blue);font-weight:700;text-decoration:none}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font-size:clamp(26px,3.6vw,42px);font-weight:800;line-height:1.1}h1 span{color:var(--red)}
+.sub{color:var(--mut)}
+/* progress */
+.prog{display:flex;gap:4px;flex-wrap:wrap}
+.prog button{flex:1 1 0;min-width:28px;border:0;border-radius:8px;padding:6px 0;font:800 15px Assistant;background:#E3E8EE;color:var(--mut);cursor:pointer}
+.prog button.done{background:#F6C9CF;color:#8a1526}.prog button.cur{background:var(--red);color:#fff}
+.main{display:flex;flex-direction:column;gap:12px}
+.below{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr);gap:12px;align-items:start}
+@media(max-width:860px){.below{grid-template-columns:1fr}}
+#sc{width:min(100%,calc(64vh*1000/560));margin:auto;overflow:hidden}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.scene{padding:8px;position:relative}
+svg{display:block;width:100%;height:auto;font-family:Assistant,Arial,sans-serif}
+/* location badges */
+.locs{display:flex;gap:6px;flex-wrap:wrap}
+.loc{border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px;border:2px solid;opacity:.25;transition:opacity .4s,transform .4s}
+.loc.on{opacity:1;transform:scale(1.06)}
+.loc.pl{color:#9a5b00;border-color:var(--pl);background:#FFF4D6}
+.loc.wl{color:#8f1d4a;border-color:var(--wall);background:#FBE3EA}
+.loc.pt{color:#4b2a85;border-color:var(--plt);background:#EFE6FA}
+.side{display:flex;flex-direction:column;gap:10px}
+.stepn{font-weight:800;color:var(--red);font-size:15px}
+.stitle{font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.15}
+.time{display:inline-block;background:#13233A;color:#fff;border-radius:99px;padding:1px 12px;font-size:14px;font-weight:700}
+.txt ul{padding-inline-start:20px;display:flex;flex-direction:column;gap:6px}
+.txt li{font-size:17px}
+.txt b{color:#13233A}
+.key{background:#FFF1D9;border-inline-start:6px solid var(--pl);border-radius:10px;padding:8px 12px;font-size:16px}
+.zoomh{font-weight:800;font-size:15px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.zoomh button{border:0;background:none;color:var(--blue);font:800 14px Assistant;cursor:pointer}
+.nav{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.btn{border:0;border-radius:14px;padding:10px 22px;font:800 18px Assistant;background:var(--ink);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:disabled{opacity:.3;cursor:default}
+.hint{color:var(--mut);font-size:14px}
+/* svg element states */
+.fx{transition:opacity .9s ease,transform 1.4s cubic-bezier(.4,.1,.2,1)}
+.mv{transition:transform 1.6s cubic-bezier(.4,.1,.2,1),opacity .9s}
+.hid{opacity:0!important;pointer-events:none}
+.tb{transform-box:view-box}
+/* flowing cells */
+@keyframes flow{from{transform:translateX(-80px)}to{transform:translateX(1080px)}}
+.flow{animation:flow var(--t,7s) linear infinite;animation-delay:var(--d,0s)}
+.slow .flow{animation-duration:calc(var(--t,7s)*1.7)}
+@keyframes leak{0%{transform:translate(0,0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate(var(--dx,0px),250px);opacity:0}}
+.leak{animation:leak 3.2s linear infinite;animation-delay:var(--d,0s)}
+@keyframes burst{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.burst{animation:burst 2.2s ease-out infinite;animation-delay:var(--d,0s)}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:1}}
+.glow{animation:glow 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+/* zoom sequencing */
+.z{opacity:0;transition:opacity .5s;pointer-events:none}
+.z.on{opacity:1}
+.z .a{opacity:0}
+.z.play .a{animation:zin .7s ease forwards;animation-delay:var(--d,0s)}
+@keyframes zin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.z.play .mvz{animation:zmv 1.4s cubic-bezier(.4,.1,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes zmv{from{transform:translate(var(--fx,0px),var(--fy,-40px));opacity:0}15%{opacity:1}to{transform:none;opacity:1}}
+.z.play .fade{animation:zout .6s ease forwards;animation-delay:var(--d,0s)}
+@keyframes zout{to{opacity:.12}}
+.lbl{font-size:13px;font-weight:700;fill:#13233A}
+.lbs{font-size:11px;fill:#5E6E82;font-weight:600}
+.big{font-size:15px;font-weight:800}
+.foot{color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+</style></head><body><div class="w">
+<a class="back" href="./">→ שיעור 11: רקמת הדם</a>
+<div class="top"><h1>🔬 קרישת הדם <span>שלב אחרי שלב</span></h1><span class="sub">מרגע הפציעה ועד הקריש: מה קורה בפלזמה, בדופן כלי הדם ועל הטסיות</span></div>
+<div class="prog" id="prog"></div>
+<div class="main">
+ <div class="card scene">
+  <svg id="sc" viewBox="0 0 1000 560" aria-label="חתך אורך של כלי דם"></svg>
+  <div class="nav" style="margin-top:8px"><button class="btn alt" id="prev">→ הקודם</button><div class="locs"><span class="loc pl" id="L-pl">🟡 בפלזמה</span><span class="loc wl" id="L-wl">🧱 בדופן כלי הדם</span><span class="loc pt" id="L-pt">🟣 על הטסיות</span></div><button class="btn" id="next">הבא ←</button></div>
+ </div>
+ <div class="below">
+  <div class="card">
+   <div class="stepn" id="stepn"></div>
+   <div class="stitle" id="stitle"></div>
+   <div style="height:6px"></div>
+   <span class="time" id="time"></span>
+   <div style="height:8px"></div>
+   <div class="txt" id="txt"></div>
+  </div>
+  <div class="card">
+   <div class="zoomh"><span>🔍 זום: <span id="zt"></span></span><button id="replay">↺ הפעל שוב</button></div>
+   <svg id="zm" viewBox="0 0 420 300"></svg>
+  </div>
+ </div>
+</div>
+<p class="foot">אפשר לעבור בין השלבים גם עם החיצים במקלדת. הסימולציה היא איור סכמטי: הגדלים והמספרים אינם ביחס אמיתי. מספרי הפקטורים הם ברומיות, והאות a מסמנת פקטור פעיל (למשל IX לא פעיל, IXa פעיל). תרומבין = פקטור IIa.</p>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const S=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const sc=document.getElementById('sc'), zm=document.getElementById('zm');
+
+/* ---------- shapes ---------- */
+function rbc(p,x,y,r=12){const g=S('g',{},p);S('circle',{cx:x,cy:y,r,fill:'#D7263D'},g);S('circle',{cx:x,cy:y,r:r*.42,fill:'#E9707F'},g);return g}
+function spikes(p,x,y,r,col){let d='';for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3,l=r*(1.55+.25*(i%2));d+=`M${x+Math.cos(a)*r*.8},${y+Math.sin(a)*r*.8}L${x+Math.cos(a)*l},${y+Math.sin(a)*l}`}
+ S('path',{d,stroke:col,'stroke-width':r*.32,'stroke-linecap':'round',fill:'none'},p)}
+/* platelet: disc (inactive) + spiky (active) layered, toggled by class */
+function platelet(p,x,y,s=1){const g=S('g',{class:'plt'},p);
+ const d=S('g',{class:'disc fx'},g);S('ellipse',{cx:x,cy:y,rx:15*s,ry:6*s,fill:'#CDB4EE',stroke:'#7B4BC4','stroke-width':1.5},d);
+ S('ellipse',{cx:x-3*s,cy:y-1*s,rx:2*s,ry:1.2*s,fill:'#9C7AD6'},d);S('ellipse',{cx:x+5*s,cy:y+1*s,rx:1.6*s,ry:1*s,fill:'#9C7AD6'},d);
+ const a=S('g',{class:'act fx hid'},g);spikes(a,x,y,10*s,'#7B4BC4');S('circle',{cx:x,cy:y,r:10*s,fill:'#B48BE8',stroke:'#5B2FA4','stroke-width':1.5},a);
+ S('circle',{cx:x,cy:y,r:13.5*s,fill:'none',stroke:'#E0B3FF','stroke-width':3,class:'ps fx hid'},a);
+ return g}
+function chip(p,x,y,t,on,col='#2457C5'){const g=S('g',{},p);
+ S('circle',{cx:x,cy:y,r:t.length>3?17:14,fill:on?col:'#EEF0F3',stroke:on?col:'#9AA3AE','stroke-width':1.6,'stroke-dasharray':on?'':'3 2'},g);
+ S('text',{x,y:y+4.5,'text-anchor':'middle','font-size':t.length>3?10.5:12,'font-weight':800,fill:on?'#fff':'#5E6E82',direction:'ltr'},g).textContent=t;return g}
+function fbg(p,x,y,rot=0,s=1){const g=S('g',{transform:`translate(${x} ${y}) rotate(${rot}) scale(${s})`},p);
+ S('line',{x1:-11,y1:0,x2:11,y2:0,stroke:'#C08A1A','stroke-width':2.4},g);[-11,0,11].forEach(cx=>S('circle',{cx,cy:0,r:cx?3.4:4.2,fill:'#E9A23B'},g));return g}
+function star(p,x,y,r=7,col='#F2C230'){let d='';for(let i=0;i<10;i++){const a=i/10*Math.PI*2-Math.PI/2,rr=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr)+','+(y+Math.sin(a)*rr)}
+ return S('path',{d:d+'Z',fill:col,stroke:'#9a6a00','stroke-width':1},p)}
+function txt(p,x,y,t,cls='lbl',anchor='middle',extra={}){anchor=anchor==='end'?'start':anchor==='start'?'end':anchor;const e=S('text',Object.assign({x,y,class:cls,'text-anchor':anchor},extra),p);e.textContent=t;return e}
+
+/* ---------- MAIN SCENE ---------- */
+/* each element: data-from / data-to (step range shown) ; data-pos "step:x,y;..." */
+const reg=[];function R(el,from=0,to=99,pos=null,extra=null){el.classList.add('fx');reg.push({el,from,to,pos,extra});return el}
+const defs=S('defs',{},sc);
+const cp=S('clipPath',{id:'lum'},defs);S('rect',{x:0,y:0,width:1000,height:300},cp);
+// plasma
+S('rect',{x:0,y:0,width:1000,height:300,fill:'#FFF4D6'},sc);
+txt(sc,985,58,'פלזמה (חלל כלי הדם)','big','end',{fill:'#9a5b00'});
+const flowDir=S('g',{},sc);txt(flowDir,985,80,'⟵ כיוון זרימת הדם','lbs','end');
+// top wall (moves down at vasoconstriction)
+const topW=R(S('g',{class:'mv'},sc),0,99,{0:[0,0],2:[0,26]});
+S('rect',{x:0,y:-30,width:1000,height:44,fill:"#FBE3EA"},topW);
+for(let x=0;x<1000;x+=76){S('rect',{x:x+1,y:6,width:74,height:12,rx:6,fill:'#F7C6D3',stroke:'#C9507A','stroke-width':1},topW)}
+// flowing cells (ambient)
+const fl=S('g',{id:'flowg','clip-path':'url(#lum)'},sc);
+[[60,8,0],[120,9,-3],[175,7.5,-1.5],[95,10,-6],[150,8.5,-4.5],[205,9.5,-2.2],[70,7.8,-5.2]].forEach(([y,t,d],i)=>{
+ const g=S('g',{class:'flow',style:`--t:${t}s;--d:${d}s`},fl);rbc(g,0,y,12)});
+[[110,9,-2],[190,8,-6],[80,10,-4],[230,9,-7.5]].forEach(([y,t,d])=>{const g=S('g',{class:'flow',style:`--t:${t}s;--d:${d}s`},fl);
+ S('ellipse',{cx:0,cy:y,rx:14,ry:5.5,fill:'#CDB4EE',stroke:'#7B4BC4','stroke-width':1.4},g)});
+// fibrinogen + inactive factors scattered (plasma)
+const fibs=[];[[130,150,20],[260,235,-30],[340,140,60],[620,150,15],[720,225,-50],[840,130,35],[410,230,80],[560,190,-20],[660,265,10],[380,180,-60],[600,240,40],[440,170,25]].forEach(([x,y,r])=>{fibs.push(R(fbg(sc,x,y,r),0,(x>395&&x<620)?7:99))});
+const facts=[['II',200,250],['V',300,95],['VII',420,120],['VIII',510,105],['IX',690,110],['X',780,250],['XIII',880,200],['XI',240,190]];
+facts.forEach(([t,x,y])=>R(chip(sc,x,y,t,false),0,5));
+// endothelium bottom
+const endo=S('g',{},sc);
+S('rect',{x:0,y:300,width:1000,height:22,fill:'#FBE3EA'},endo);
+for(let x=0;x<1000;x+=76){const torn=(x+76>450&&x<550);const g=S('g',{},endo);
+ S('rect',{x:x+1,y:301,width:74,height:19,rx:8,fill:'#F7C6D3',stroke:'#C9507A','stroke-width':1.2},g);S('ellipse',{cx:x+38,cy:310.5,rx:12,ry:5,fill:'#C9507A'},g);
+ if(torn)R(g,0,1)}
+// subendothelium
+S('rect',{x:0,y:322,width:1000,height:76,fill:'#FDEFF2'},sc);
+const col=S('g',{},sc);
+for(let k=0;k<4;k++){let d=`M0,${332+k*17}`;for(let x=0;x<=1000;x+=40)d+=` Q${x+20},${332+k*17+(k%2?7:-7)} ${x+40},${332+k*17}`;S('path',{d,stroke:'#D98AA8','stroke-width':3,fill:'none',opacity:.8},col)}
+// fibroblasts with tissue factor
+const fbx=[140,330,470,532,690,830];const tfHot=[];
+fbx.forEach(x=>{const g=S('g',{},sc);S('ellipse',{cx:x,cy:362,rx:26,ry:11,fill:'#F2D7B8',stroke:'#B88A55','stroke-width':1.2},g);S('ellipse',{cx:x,cy:362,rx:8,ry:5,fill:'#B88A55'},g);
+ for(const dx of[-14,0,14]){const y=g;const t=S('path',{d:`M${x+dx},${351}l0,-7m0,0l-4,-5m4,5l4,-5`,stroke:'#1E9E5A','stroke-width':2.4,fill:'none','stroke-linecap':'round'},g);if(x===470||x===532)tfHot.push(t)}});
+// smooth muscle
+const mus=S('g',{class:'mus'},sc);S('rect',{x:0,y:398,width:1000,height:72,fill:'#F6D3D3'},mus);
+for(let r=0;r<3;r++)for(let x=(r%2)*45;x<1000;x+=90){S('ellipse',{cx:x+40,cy:412+r*22,rx:40,ry:8,fill:'#E7A4A4',stroke:'#B5585C','stroke-width':1,class:'mcell'},mus)}
+// outside tissue
+S('rect',{x:0,y:470,width:1000,height:90,fill:'#EFE6DA'},sc);
+txt(sc,985,343,'דופן כלי הדם: אנדותל ⟵','lbs','end');txt(sc,985,388,'רקמת חיבור: קולגן ותאים עם גורם רקמה','lbs','end');
+txt(sc,985,445,'שריר חלק','lbs','end');txt(sc,985,540,'רקמה מחוץ לכלי הדם','lbs','end');
+// layer brackets (left side, legends)
+const leg=S('g',{},sc);
+
+// tear
+const tear=R(S('polygon',{points:'452,298 472,330 458,362 478,400 466,440 484,470 478,560 524,560 518,470 536,440 524,400 544,362 530,330 550,298',fill:'#FFE7AE',stroke:'#C9507A','stroke-width':2}),2);sc.appendChild(tear);
+const edges=R(S('g',{},sc),2);
+S('path',{d:'M472,330 Q462,346 458,362 M530,330 Q540,346 544,362',stroke:'#C2185B','stroke-width':6,fill:'none','stroke-linecap':'round',class:'glow'},edges);
+// tf glow at tear (step 6)
+const tfg=R(S('g',{},sc),6,7);[[470,345],[532,345]].forEach(([x,y])=>S('circle',{cx:x,cy:y,r:16,fill:'none',stroke:'#1E9E5A','stroke-width':3,class:'glow'},tfg));
+// leaking blood
+const lk=R(S('g',{},sc),2,8);
+[[488,0,-6],[505,-.8,4],[497,-1.6,-2],[512,-2.4,6]].forEach(([x,d,dx])=>{const g=S('g',{class:'leak',style:`--d:${d}s;--dx:${dx}px`},lk);rbc(g,x,300,9)});
+// vasoconstriction marks
+const vc=R(S('g',{},sc),2,2);
+[[300,'⇣'],[700,'⇣']].forEach(([x,a])=>txt(vc,x,60,a,'big','middle',{'font-size':34,fill:'#C9507A'}));
+txt(vc,500,62,'שריר חלק בדופן מתכווץ ⟵ קוטר כלי הדם קטן','big','middle',{fill:'#8f1d4a'});
+// clot group (platelets, fibrin, trapped RBC)
+const clot=S('g',{class:'mv tb',style:'transform-origin:500px 300px'},sc);
+// fibrin network
+const mesh=R(S('g',{},clot),8);
+const meshLines=[['M405,250 Q470,230 590,268'],['M410,292 Q500,255 598,300'],['M430,226 Q500,300 560,330'],['M560,222 Q500,290 445,335'],['M420,270 Q510,300 600,245'],['M470,215 Q480,280 470,340'],['M530,215 Q520,280 530,340'],['M440,300 Q500,200 575,290'],['M400,240 Q500,330 600,280']];
+meshLines.forEach(([d],i)=>{const l=S('path',{d,stroke:'#C08A1A','stroke-width':2.6,fill:'none','stroke-linecap':'round',opacity:i<4?1:0},mesh);l.dataset.m=i});
+const mesh2=R(S('g',{},clot),9);
+meshLines.slice(4).forEach(([d])=>S('path',{d,stroke:'#C08A1A','stroke-width':2.6,fill:'none','stroke-linecap':'round'},mesh2));
+[[452,252],[548,256],[500,232],[430,284],[575,286],[495,330],[505,355]].forEach(([x,y])=>{const g=rbc(mesh2,x,y,11)});
+// plasmin cuts (step 11)
+const pln=R(S('g',{},sc),11);[[412,245],[588,262]].forEach(([x,y])=>{txt(pln,x,y,'✂','big','middle',{'font-size':20,fill:'#1E7B4D'})});
+// platelets
+const PL=[];
+function addP(x,y,from,act,arrive){const p=platelet(clot,x,y,1);p.classList.add('mv');PL.push({p,from,act,arrive});return p}
+// adherent (step3) — on exposed collagen at tear edges
+addP(466,318,3,4,[-260,-140]);addP(536,318,3,4,[-320,-170]);addP(462,350,3,4,[-300,-120]);addP(540,350,3,4,[-380,-150]);
+// aggregating (step5)
+[[482,292],[518,292],[500,302],[465,282],[535,282],[448,296],[552,296],[490,270],[512,268],[500,284],[475,262],[528,260]].forEach(([x,y],i)=>addP(x,y,5,5,[-260-i*25,-140+(i%3)*30]));
+// fibrinogen bridges in plug (step 5-7)
+const br=R(S('g',{},clot),5,7);[[473,287,0],[509,297,-30],[491,276,40],[521,276,-40],[457,289,20],[543,289,-20],[500,262,0]].forEach(([x,y,r])=>fbg(br,x,y,r,.7));
+// granule release (step 4)
+const gr=R(S('g',{},sc),4,4);
+[[466,318],[536,318]].forEach(([x,y])=>{for(let i=0;i<8;i++){const a=-Math.PI*(i+.5)/8;const c=S('circle',{cx:x,cy:y,r:3.2,fill:['#2457C5','#E03A4F','#1E9E5A','#F2C230'][i%4],class:'burst',style:`--dx:${Math.cos(a)*70}px;--dy:${Math.sin(a)*70}px;--d:${(i%4)*.25}s`},gr)}});
+const grl=R(S('g',{},sc),4,4);txt(grl,500,190,'הטסיות משחררות ADP, תרומבוקסן A₂, Ca²⁺','big','middle',{fill:'#4b2a85'});
+// small thrombin at step 6 near tf
+const th6=R(S('g',{},sc),6,10);[[478,338],[524,338]].forEach(([x,y])=>star(th6,x,y,7));
+// thrombin burst at step 7 (on platelets)
+const th7=R(S('g',{},sc),7,10);[[452,270],[548,272],[480,250],[520,248],[500,240],[440,300],[560,300],[470,302],[530,304],[500,262],[492,248],[510,286]].forEach(([x,y],i)=>{const s=star(th7,x,y,6.5);});
+// labels per step
+const lab=(t,x,y,from,to,c='#13233A')=>{const g=R(S('g',{},sc),from,to);const tt=txt(g,x,y,t,'big','middle',{fill:c});return g};
+lab('קולגן חשוף',395,382,2,3,'#C2185B');lab('גורם רקמה חשוף',620,382,6,6,'#1E7B4D');
+lab('פקק טסיות',500,215,5,6,'#4b2a85');lab('הטסיות המשופעלות חושפות על הקרום שלהן אתר לפקטורים ⟵ פרץ של תרומבין ⭐',500,205,7,7,'#4b2a85');
+lab('פיברינוגן (מסיס) ⟵ פיברין (סיבים)',500,200,8,8,'#9a5b00');lab('קריש: רשת פיברין + טסיות + תאי דם אדומים',500,195,9,9,'#8a1526');
+lab('הקריש מתכווץ ונסחט ממנו נסיוב',500,195,10,10,'#4b2a85');
+// serum droplets step 10
+const ser=R(S('g',{},sc),10,11);[[410,235],[595,240],[420,300],[585,305]].forEach(([x,y])=>S('path',{d:`M${x},${y-8} q6,8 0,12 q-6,-4 0,-12z`,fill:'#F4D35E',stroke:'#C08A1A'},ser));
+// limits step 11
+const lim=R(S('g',{},sc),11);
+[[200,280],[800,280]].forEach(([x,y])=>{txt(lim,x,y,'⬆ PGI₂ , NO','big','middle',{fill:'#1E7B4D'});txt(lim,x,y-18,'אנדותל תקין','lbs','middle')});
+[[640,230],[360,225]].forEach(([x,y])=>{star(lim,x,y,6.5);S('path',{d:`M${x+9},${y-9} a12,12 0 1,1 0,18`,stroke:'#1E7B4D','stroke-width':4,fill:'none'},lim);txt(lim,x,y+28,'אנטיתרומבין','lbs','middle')});
+// magnifier marker
+const mag=S('g',{class:'mv'},sc);S('circle',{cx:0,cy:0,r:22,fill:'none',stroke:'#13233A','stroke-width':2.5,'stroke-dasharray':'5 4'},mag);S('text',{x:0,y:-28,'text-anchor':'middle','font-size':18},mag).textContent='🔍';
+const MAG={1:[300,150],2:[540,350],3:[466,318],4:[536,318],5:[500,285],6:[470,345],7:[518,292],8:[600,240],9:[500,285],10:[500,300],11:[640,230]};
+
+/* ---------- ZOOM PANELS ---------- */
+const Z=[];function zg(){const g=S('g',{class:'z'},zm);Z.push(g);return g}
+function A(el,d){el.classList.add('a');el.style.setProperty('--d',d+'s');return el}
+function M(el,d,fx,fy){el.classList.add('mvz');el.style.setProperty('--d',d+'s');el.style.setProperty('--fx',fx+'px');el.style.setProperty('--fy',fy+'px');return el}
+function bg(g,col='#FFF4D6'){S('rect',{x:0,y:0,width:420,height:300,rx:12,fill:col},g)}
+function mem(g,y,col='#7B4BC4',neg=false,label=''){
+ for(let x=6;x<420;x+=12){S('circle',{cx:x,cy:y,r:4.5,fill:col},g);S('line',{x1:x,y1:y+4,x2:x,y2:y+16,stroke:col,'stroke-width':1.4},g);S('circle',{cx:x,cy:y+26,r:4.5,fill:col},g);S('line',{x1:x,y1:y+22,x2:x,y2:y+10,stroke:col,'stroke-width':1.4},g)}
+ if(neg)for(let x=20;x<420;x+=34)txt(g,x,y-8,'−','big','middle',{fill:'#C2185B'});
+ if(label)txt(g,410,y+46,label,'lbl','end')}
+const arrow=(g,x1,y1,x2,y2,c='#13233A')=>{S('line',{x1,y1,x2,y2,stroke:c,'stroke-width':2.4},g);const a=Math.atan2(y2-y1,x2-x1);S('path',{d:`M${x2},${y2}l${-10*Math.cos(a-0.45)},${-10*Math.sin(a-0.45)}M${x2},${y2}l${-10*Math.cos(a+0.45)},${-10*Math.sin(a+0.45)}`,stroke:c,'stroke-width':2.4},g)};
+const groupA=(g,d)=>{const h=S('g',{},g);A(h,d);return h};
+const groupM=(g,d,fx,fy)=>{const h=S('g',{},g);M(h,d,fx,fy);return h};
+
+// Z0 placeholder (step 0 none) – Z indexes start at step 1
+// z1 normal
+{const g=zg();bg(g);txt(g,210,24,'פלזמה: פקטורי קרישה במצב לא פעיל','big');
+ [['II',50,70],['V',110,110],['VII',170,64],['VIII',240,105],['IX',300,70],['X',360,110],['XI',70,140],['XIII',350,160]].forEach(([t,x,y],i)=>A(chip(g,x,y,t,false),.15*i));
+ [[150,160,10],[220,150,-20],[280,180,30]].forEach(([x,y,r],i)=>A(fbg(g,x,y,r,1.3),1.2+.15*i));
+ A(txt(g,215,200,'פיברינוגן (פקטור I): חלבון מסיס בפלזמה','lbs'),1.6);
+ S('rect',{x:0,y:218,width:420,height:22,fill:'#F7C6D3',stroke:'#C9507A'},g);txt(g,410,234,'אנדותל שלם','lbl','end');
+ S('rect',{x:0,y:240,width:420,height:60,fill:'#FDEFF2'},g);
+ const t=groupA(g,2);[[80,262],[200,262],[320,262]].forEach(([x,y])=>S('path',{d:`M${x},${y}l0,-9m0,0l-5,-6m5,6l5,-6`,stroke:'#1E9E5A','stroke-width':3,fill:'none'},t));
+ txt(t,210,290,'גורם רקמה (TF): מתחת לאנדותל, ללא מגע עם הדם','lbs')}
+// z2 injury
+{const g=zg();bg(g,'#FDEFF2');S('rect',{x:0,y:0,width:420,height:90,fill:'#FFF4D6'},g);txt(g,210,22,'פלזמה','lbs');
+ S('rect',{x:0,y:90,width:150,height:22,fill:'#F7C6D3',stroke:'#C9507A'},g);S('rect',{x:270,y:90,width:150,height:22,fill:'#F7C6D3',stroke:'#C9507A'},g);
+ txt(g,75,130,'אנדותל','lbl');txt(g,345,130,'אנדותל','lbl');
+ const c=groupA(g,.4);for(let k=0;k<3;k++){let d=`M150,${150+k*30}`;for(let x=150;x<270;x+=30)d+=` q15,${k%2?10:-10} 30,0`;S('path',{d,stroke:'#C2185B','stroke-width':6,fill:'none','stroke-linecap':'round'},c)}
+ txt(c,210,250,'סיבי קולגן חשופים לדם','big','middle',{fill:'#C2185B'});
+ const f=groupA(g,1.2);S('ellipse',{cx:345,cy:200,rx:42,ry:16,fill:'#F2D7B8',stroke:'#B88A55'},f);
+ [325,345,365].forEach(x=>S('path',{d:`M${x},184l0,-10m0,0l-5,-7m5,7l5,-7`,stroke:'#1E9E5A','stroke-width':3,fill:'none'},f));txt(f,345,238,'תא עם גורם רקמה חשוף','lbl');
+ const b=groupA(g,2);rbc(b,210,70,10);arrow(b,210,84,210,140,'#D7263D');txt(b,210,290,'דם יוצא דרך הקרע','lbl')}
+// z3 adhesion
+{const g=zg();bg(g);S('rect',{x:0,y:230,width:420,height:70,fill:'#FDEFF2'},g);
+ let d='M0,250';for(let x=0;x<420;x+=40)d+=` q20,-10 40,0`;S('path',{d,stroke:'#C2185B','stroke-width':9,fill:'none'},g);txt(g,410,285,'קולגן חשוף','lbl','end');
+ const v=groupA(g,.3);let vd='M120,244';for(let i=1;i<=8;i++)vd+=` L${120+(i%2?14:-2)},${244-i*14}`;S('path',{d:vd,stroke:'#2457C5','stroke-width':4,fill:'none'},v);for(let i=1;i<=8;i++)S('circle',{cx:120+(i%2?14:-2),cy:244-i*14,r:3.5,fill:'#2457C5'},v);
+ txt(v,70,150,'vWF','big','middle',{fill:'#2457C5'});txt(v,70,166,'חלבון מהפלזמה','lbs','middle');txt(v,70,180,'נקשר לקולגן','lbs','middle');
+ const p=groupM(g,1.1,-160,-80);S('ellipse',{cx:250,cy:110,rx:110,ry:38,fill:'#CDB4EE',stroke:'#7B4BC4','stroke-width':2},p);txt(p,250,106,'טסית','big');txt(p,250,124,'(קטע תא, ללא גרעין)','lbs');
+ const r1=groupA(g,2.4);S('path',{d:'M150,128 l0,8 l-10,10 M150,136 l10,10',stroke:'#5B2FA4','stroke-width':4,fill:'none'},r1);S('line',{x1:142,y1:148,x2:134,y2:136,stroke:'#13233A','stroke-width':1},r1);txt(r1,235,175,'קולטן GPIb נקשר ל-vWF','lbl');
+ const r2=groupA(g,3.2);S('path',{d:'M300,146 l0,70 M290,216 l10,10 l10,-10',stroke:'#5B2FA4','stroke-width':4,fill:'none'},r2);txt(r2,355,200,'קולטן נוסף','lbl');txt(r2,355,215,'נקשר לקולגן ישירות','lbl')}
+// z4 activation & shape change
+{const g=zg();bg(g);txt(g,210,24,'הפעלת הטסית: שינוי צורה ושחרור חומרים','big');
+ const d=S('g',{},g);S('ellipse',{cx:90,cy:120,rx:55,ry:20,fill:'#CDB4EE',stroke:'#7B4BC4','stroke-width':2},d);txt(d,90,170,'לפני: דסקית שטוחה','lbl');A(d,0);
+ const ar=groupA(g,.6);arrow(ar,160,120,215,120);
+ const a=groupA(g,1.1);spikes(a,300,120,34,'#7B4BC4');S('circle',{cx:300,cy:120,r:34,fill:'#B48BE8',stroke:'#5B2FA4','stroke-width':2},a);txt(a,300,195,'אחרי: כדור עם שלוחות','lbl');
+ const rel=groupA(g,2);[['ADP','#2457C5',230,240],['תרומבוקסן A₂','#E03A4F',320,250],['Ca²⁺','#1E9E5A',390,215],['סרוטונין','#C08A1A',150,250]].forEach(([t,c,x,y])=>{S('circle',{cx:x,cy:y-20,r:6,fill:c},rel);txt(rel,x,y,t,'lbl')});
+ const n=groupA(g,2.8);txt(n,210,288,'החומרים שהשתחררו משפעלים טסיות נוספות שבזרם','lbs')}
+// z5 aggregation
+{const g=zg();bg(g);txt(g,210,24,'הצטברות: פיברינוגן מגשר בין טסיות','big');
+ const P=[[90,140],[230,110],[330,200],[160,240]];
+ P.forEach(([x,y],i)=>{const h=groupM(g,.2+.4*i,-120,-60);spikes(h,x,y,26,'#7B4BC4');S('circle',{cx:x,cy:y,r:26,fill:'#B48BE8',stroke:'#5B2FA4','stroke-width':2},h)});
+ const L=[[0,1],[1,2],[0,3],[2,3]];L.forEach(([i,j],k)=>{const [x1,y1]=P[i],[x2,y2]=P[j];const mx=(x1+x2)/2,my=(y1+y2)/2,ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;const h=groupA(g,2+.3*k);fbg(h,mx,my,ang,1.6)});
+ const n=groupA(g,3.4);txt(n,210,290,'קולטן GPIIb/IIIa בקרום הטסית המשופעלת נקשר לפיברינוגן','lbs')}
+// z6 initiation on TF cell
+{const g=zg();bg(g);mem(g,230,'#B88A55',false,'קרום תא עם גורם רקמה (בדופן הפצועה)');
+ S('rect',{x:60,y:196,width:22,height:62,rx:6,fill:'#1E9E5A'},g);txt(g,71,190,'TF','lbl');
+ M(chip(g,104,206,'VIIa',true,'#1E7B4D'),.3,-60,-120);
+ const x1=groupM(g,1.2,60,-100);chip(x1,170,120,'X',false);const x1a=groupA(g,2);arrow(x1a,180,135,180,170,'#2457C5');chip(x1a,180,190,'Xa',true);chip(x1a,212,190,'Va',true);
+ const i1=groupM(g,1.6,80,-90);chip(i1,250,100,'IX',false);const i1a=groupA(g,2.4);arrow(i1a,260,115,265,150,'#2457C5');chip(i1a,270,170,'IXa',true);txt(i1a,345,175,'(IXa פועל בשלב 7)','lbs');
+ const p=groupA(g,3.2);chip(p,180,60,'II',false);arrow(p,195,64,250,58,'#9a6a00');star(p,270,56,10);star(p,290,72,8);txt(p,350,62,'מעט תרומבין','lbl');
+ const n=groupA(g,3.6);txt(n,210,290,'Xa יחד עם Va הופכים פרותרומבין (II) לתרומבין','lbs')}
+// z7 amplification on platelet membrane
+{const g=zg();bg(g);mem(g,232,'#7B4BC4',true,'קרום של טסית משופעלת');
+ txt(g,410,22,'1. תרומבין משפעל:','lbl','end');const l=groupA(g,0);[['V',320,44],['VIII',280,44],['XI',240,44]].forEach(([t,x,y])=>chip(l,x,y,t+'a',true,'#2457C5'));txt(l,190,48,'+ טסיות','lbl');
+ const ca=groupA(g,.8);[[70,214],[120,214],[250,214],[300,214]].forEach(([x,y])=>{S('circle',{cx:x,cy:y,r:6,fill:'#1E9E5A'},ca)});S('circle',{cx:395,cy:196,r:6,fill:'#1E9E5A'},ca);txt(ca,385,200,'= Ca²⁺','lbl','end');
+ const t1=groupM(g,1.4,0,-80);chip(t1,80,190,'IXa',true,'#2457C5');chip(t1,112,190,'VIIIa',true,'#2457C5');
+ const t2=groupA(g,2.2);chip(t2,90,120,'X',false);arrow(t2,100,135,140,160,'#2457C5');chip(t2,160,150,'Xa',true);chip(t2,150,110,'Xa',true);
+ const p1=groupM(g,2.8,-60,-60);chip(p1,250,190,'Xa',true,'#2457C5');chip(p1,282,190,'Va',true,'#2457C5');
+ const p2=groupA(g,3.6);chip(p2,250,120,'II',false);arrow(p2,265,130,300,150,'#9a6a00');[[320,140],[345,120],[330,170],[360,150],[372,180],[310,100],[385,115]].forEach(([x,y])=>star(p2,x,y,8));
+ txt(p2,350,85,'הרבה תרומבין','lbl');
+ const n=groupA(g,4.2);txt(n,210,292,'2. על קרום הטסית נוצרים Xa ותרומבין בכמות גדולה','lbs')}
+// z8 fibrinogen -> fibrin
+{const g=zg();bg(g);txt(g,210,24,'תרומבין הופך פיברינוגן לפיברין','big');
+ const f=S('g',{},g);fbg(f,90,90,0,3.2);txt(f,90,130,'פיברינוגן (מסיס)','lbl');A(f,0);
+ const t=groupM(g,.6,80,-30);star(t,175,90,14);txt(t,175,64,'תרומבין','lbl');txt(t,175,118,'✂','big','middle',{'font-size':20});
+ const m=groupA(g,1.6);arrow(m,205,90,250,90);fbg(m,320,90,0,3.2);S('circle',{cx:282,cy:78,r:4,fill:'#E03A4F'},m);S('circle',{cx:358,cy:78,r:4,fill:'#E03A4F'},m);txt(m,320,130,'פיברין: נחתכו קטעים קטנים','lbl');
+ const s=groupA(g,2.6);for(let i=0;i<5;i++){fbg(s,60+i*70,200+(i%2)*14,i%2?8:-8,2.6)}txt(s,210,250,'מולקולות פיברין נקשרות זו לזו ⟵ סיבים לא מסיסים','lbl')}
+// z9 mesh & XIII
+{const g=zg();bg(g);txt(g,210,24,'רשת פיברין יציבה: הקריש','big');
+ const l=S('g',{},g);['M10,90 Q200,60 410,110','M10,170 Q220,140 410,190','M60,280 Q140,120 220,40','M210,290 Q260,150 380,40','M20,250 Q200,230 410,260'].forEach(d=>S('path',{d,stroke:'#C08A1A','stroke-width':5,fill:'none'},l));A(l,0);
+ const x=groupA(g,1);[[120,80],[260,155],[185,125],[300,200],[170,238]].forEach(([cx,cy])=>{S('rect',{x:cx-4,y:cy-10,width:8,height:20,rx:2,fill:'#2457C5'},x)});txt(x,330,95,'פקטור XIIIa ויוני סידן:','lbl');txt(x,330,111,'קשרים קוולנטיים בין סיבים','lbs');
+ const r=groupM(g,2,-80,-40);rbc(r,240,110,22);rbc(r,100,200,22);txt(r,330,250,'תאי דם אדומים נלכדים ברשת','lbl');
+ const p=groupM(g,2.6,80,-40);spikes(p,320,170,18,'#7B4BC4');S('circle',{cx:320,cy:170,r:18,fill:'#B48BE8',stroke:'#5B2FA4'},p)}
+// z10 retraction
+{const g=zg();bg(g);txt(g,210,24,'התכווצות הקריש','big');
+ S('circle',{cx:210,cy:150,r:30,fill:'#B48BE8',stroke:'#5B2FA4','stroke-width':2},g);
+ const arms=S('g',{},g);[[0],[72],[144],[216],[288]].forEach(([a])=>{const r=a*Math.PI/180;S('line',{x1:210+Math.cos(r)*30,y1:150+Math.sin(r)*30,x2:210+Math.cos(r)*110,y2:150+Math.sin(r)*110,stroke:'#C08A1A','stroke-width':5},arms)});
+ const ar=groupA(g,.8);[[0],[72],[144],[216],[288]].forEach(([a])=>{const r=a*Math.PI/180;arrow(ar,210+Math.cos(r)*105,150+Math.sin(r)*105,210+Math.cos(r)*55,150+Math.sin(r)*55,'#5B2FA4')});
+ txt(ar,210,154,'אקטין','lbs');txt(ar,210,166,'מיוזין','lbs');
+ const s=groupA(g,1.8);[[60,60],[360,70],[50,250],[370,250]].forEach(([x,y])=>S('path',{d:`M${x},${y-12} q9,12 0,18 q-9,-6 0,-18z`,fill:'#F4D35E',stroke:'#C08A1A'},s));txt(s,210,290,'חלבוני התכווצות בטסית מושכים את סיבי הפיברין; נסחט נסיוב 💧','lbs')}
+// z11 limiting
+{const g=zg();bg(g);txt(g,210,22,'מה מגביל את הקריש לאזור הפציעה','big');
+ const a=groupA(g,.2);S('rect',{x:10,y:36,width:400,height:66,rx:10,fill:'#fff',stroke:'#DCE3EA'},a);star(a,380,68,10);S('path',{d:'M392,56 a14,14 0 1,1 0,24',stroke:'#1E7B4D','stroke-width':5,fill:'none'},a);txt(a,355,62,'פלזמה: אנטיתרומבין נקשר לתרומבין ול-Xa','lbl','end');txt(a,355,82,'ומעכב אותם (הפרין מגביר את פעולתו)','lbs','end');
+ const b=groupA(g,1.2);S('rect',{x:10,y:108,width:400,height:86,rx:10,fill:'#fff',stroke:'#DCE3EA'},b);S('rect',{x:20,y:170,width:120,height:16,rx:6,fill:'#F7C6D3',stroke:'#C9507A'},b);txt(b,80,163,'אנדותל תקין','lbs');
+ txt(b,400,128,'אנדותל תקין משחרר PGI₂ ו-NO, שמעכבים הפעלת טסיות','lbl','end');txt(b,400,148,'תרומבומודולין בקרום מפעיל את חלבון C,','lbl','end');txt(b,400,166,'שמפרק את Va ואת VIIIa','lbl','end');
+ const c=groupA(g,2.2);S('rect',{x:10,y:200,width:400,height:88,rx:10,fill:'#fff',stroke:'#DCE3EA'},c);
+ S('path',{d:'M30,250 Q120,225 200,255',stroke:'#C08A1A','stroke-width':5,fill:'none'},c);txt(c,115,250,'✂','big','middle',{'font-size':22,fill:'#1E7B4D'});
+ txt(c,400,222,'בהמשך (שעות עד ימים): פלסמין','lbl','end');txt(c,400,242,'מפרק את סיבי הפיברין, והקריש מתפרק','lbl','end');txt(c,400,262,'בזמן שהרקמה מתחדשת','lbs','end')}
+
+/* ---------- STEPS ---------- */
+const ST=[
+{t:'כלי דם תקין',loc:['pl'],time:'לפני הפציעה',z:'פלזמה',b:[
+ 'בפלזמה זורמים תאי דם אדומים ו<b>טסיות דם</b> בצורת דסקית. טסית היא קטע של תא (מגה-קריוציט) ואין בה גרעין.',
+ '<b>פקטורי הקרישה</b> הם חלבונים שנוצרים בכבד ומומסים בפלזמה. רובם אנזימים, והם נמצאים בדם <b>במצב לא פעיל</b>.',
+ '<b>פיברינוגן</b> (פקטור I) הוא חלבון מסיס בפלזמה.',
+ '<b>גורם רקמה</b> (TF, פקטור III) נמצא בקרום של תאים ברקמה שמתחת לאנדותל, ולכן אין לו מגע עם הדם.'],
+ key:'בכלי דם תקין כל המרכיבים כבר קיימים, אבל במצב לא פעיל. לכן הדם לא נקרש בתוך כלי הדם.'},
+{t:'הפציעה',loc:['wl'],time:'מיד',z:'הקרע בדופן',b:[
+ 'האנדותל נקרע, ו<b>סיבי קולגן</b> ברקמה שמתחת לאנדותל <b>נחשפים לדם</b>.',
+ 'גם <b>גורם הרקמה</b> שבקרום התאים בדופן נחשף לדם.',
+ 'דם יוצא מכלי הדם דרך הקרע.',
+ '<b>השריר החלק</b> בדופן מתכווץ, קוטר כלי הדם קטן, ולכן זרימת הדם באזור הפציעה פוחתת.']},
+{t:'היצמדות הטסיות',loc:['wl','pt'],time:'שניות',z:'טסית על הקולגן',b:[
+ 'חלבון מהפלזמה בשם <b>vWF</b> (פקטור פון-וילברנד) נקשר לקולגן החשוף.',
+ 'קולטן בקרום הטסית (<b>GPIb</b>) נקשר ל-vWF, וקולטנים אחרים נקשרים לקולגן ישירות.',
+ 'כך טסיות שעוברות בזרם <b>נצמדות לדופן</b> במקום הקרע.']},
+{t:'הפעלת הטסיות ושינוי צורה',loc:['pt'],time:'שניות',z:'טסית לפני ואחרי',b:[
+ 'הקישור לקולגן <b>משפעל</b> את הטסית.',
+ 'הטסית <b>משנה צורה</b>: מדסקית שטוחה לכדור עם <b>שלוחות</b>, ושטח המגע שלה עם הדופן ועם טסיות אחרות גדל.',
+ 'הטסית <b>משחררת לפלזמה</b> חומרים מהגרגירים שבה: <b>ADP</b>, <b>תרומבוקסן A₂</b>, <b>יוני סידן</b> וסרוטונין.']},
+{t:'הצטברות: פקק טסיות',loc:['pl','pt'],time:'שניות עד דקות',z:'גשרי פיברינוגן',b:[
+ 'החומרים שהשתחררו (ADP, תרומבוקסן A₂) <b>משפעלים טסיות נוספות</b> שעוברות במקום, וגם הן משנות צורה.',
+ 'בקרום הטסית המשופעלת קולטן <b>GPIIb/IIIa</b> משנה את מבנהו ונקשר ל<b>פיברינוגן</b> מהפלזמה. מולקולת פיברינוגן אחת נקשרת לשתי טסיות ומגשרת ביניהן.',
+ 'נוצר <b>פקק טסיות</b>. הפקק עדיין רופף ואינו יציב.'],
+ key:'פקק הטסיות לבדו מספיק לפצע זעיר. בפצע גדול יותר נדרשת רשת פיברין (השלבים הבאים).'},
+{t:'התחלת שרשרת הקרישה',loc:['wl','pl'],time:'שניות עד דקות',z:'קרום תא עם גורם רקמה',b:[
+ '<b>גורם הרקמה</b> שנחשף בדופן נקשר ל<b>פקטור VII</b> מהפלזמה, ופקטור VII הופך לפעיל (<b>VIIa</b>).',
+ 'הצמד TF+VIIa מפעיל את <b>פקטור X</b> (Xa) ואת <b>פקטור IX</b> (IXa).',
+ 'Xa יחד עם Va הופכים <b>פרותרומבין</b> (II) ל<b>תרומבין</b>, אבל רק <b>כמות קטנה</b>.',
+ 'כל ההפעלות האלה הן <b>בקרה ברמת החלבון</b>: האנזים הפעיל חותך קשר בפקטור הבא, המבנה המרחבי שלו משתנה ונוצר אתר פעיל.']},
+{t:'הגברה על קרום הטסיות',loc:['pt'],time:'דקות',z:'קרום טסית משופעלת',b:[
+ 'הכמות הקטנה של תרומבין <b>משפעלת עוד טסיות</b> ואת הפקטורים <b>V, VIII, XI</b>.',
+ 'בטסית המשופעלת עוברים לצד החיצוני של הקרום <b>פוספוליפידים בעלי מטען שלילי</b>. <b>יוני סידן (Ca²⁺)</b> קושרים את הפקטורים לקרום הזה.',
+ 'על קרום הטסית: <b>IXa + VIIIa</b> מפעילים כמות גדולה של X, ו-<b>Xa + Va</b> הופכים כמות גדולה של פרותרומבין ל<b>תרומבין</b>: <b>פרץ של תרומבין</b>.',
+ '🔗 <b>המופיליה</b>: חסר <b>פקטור VIII</b> (המופיליה A) או <b>פקטור IX</b> (המופיליה B, "המחלה המלכותית"). בלעדיהם שלב ההגברה חלש, ונוצר מעט תרומבין.'],
+ key:'ויטמין K נדרש בכבד לייצור פקטורים II, VII, IX, X תקינים, שנקשרים לקרום בעזרת יוני סידן.'},
+{t:'פיברינוגן הופך לפיברין',loc:['pl'],time:'דקות',z:'פיברינוגן ופיברין',b:[
+ '<b>תרומבין</b> הוא אנזים. הוא חותך קטעים קטנים מ<b>פיברינוגן</b>, חלבון <b>מסיס</b> בפלזמה.',
+ 'נוצר <b>פיברין</b>. מולקולות הפיברין נקשרות זו לזו ויוצרות <b>סיבים שאינם מסיסים</b>.',
+ 'הסיבים נוצרים סביב פקק הטסיות, במקום שבו נוצר התרומבין.'],
+ key:'⭐ זה השלב שחובה לדעת: תרומבין הופך את החלבון המסיס פיברינוגן לחלבון הלא מסיס פיברין.'},
+{t:'רשת פיברין: הקריש',loc:['pl'],time:'דקות',z:'רשת הפיברין',b:[
+ 'סיבי הפיברין יוצרים <b>רשת</b> סביב פקק הטסיות ובתוך הקרע.',
+ 'תרומבין מפעיל את <b>פקטור XIII</b>. XIIIa (עם יוני סידן) יוצר <b>קשרים קוולנטיים</b> בין הסיבים, והרשת מתייצבת.',
+ '<b>תאי דם אדומים</b> נלכדים ברשת, ונוצר <b>קריש</b>.',
+ 'הקריש סוגר את הקרע, ולכן הדימום נפסק.']},
+{t:'התכווצות הקריש',loc:['pt'],time:'עשרות דקות',z:'טסית מושכת סיבים',b:[
+ 'הטסיות שבקריש קשורות לסיבי הפיברין דרך הקולטנים שבקרום שלהן.',
+ '<b>חלבוני התכווצות</b> בטסית (אקטין ומיוזין) מושכים את הסיבים, ו<b>הקריש מתהדק</b> וקטן.',
+ 'מהקריש נסחט <b>נסיוב</b>: פלזמה ללא פיברינוגן וללא פקטורי הקרישה שנוצלו.',
+ 'שולי הפצע מתקרבים זה לזה.']},
+{t:'הגבלת הקריש',loc:['pl','wl'],time:'כל הזמן, ופירוק אחרי שעות עד ימים',z:'מנגנוני הגבלה',b:[
+ '<b>אנדותל תקין</b> סביב הפציעה משחרר <b>PGI₂</b> (פרוסטציקלין) ו-<b>NO</b>, שמעכבים הפעלת טסיות.',
+ 'בפלזמה <b>אנטיתרומבין</b> נקשר לתרומבין ול-Xa ומעכב אותם. <b>הפרין</b> מגביר את פעולתו.',
+ 'על אנדותל תקין תרומבין נקשר ל<b>תרומבומודולין</b>, והצמד מפעיל את <b>חלבון C</b>, שמפרק את Va ואת VIIIa.',
+ 'בהמשך האנזים <b>פלסמין</b> מפרק את סיבי הפיברין, והקריש מתפרק בזמן שהרקמה מתחדשת.'],
+ key:'לכן הקריש נוצר רק באזור הפציעה, ולא מתפשט לאורך כל כלי הדם.'}
+];
+
+/* pills behind labels */
+function pill(t,op=.85){const b=t.getBBox();const r=S('rect',{x:b.x-6,y:b.y-2,width:b.width+12,height:b.height+4,rx:8,fill:'#fff',opacity:op});t.parentNode.insertBefore(r,t)}
+document.querySelectorAll('#sc text.lbs, #sc text.big').forEach(t=>{if(t.textContent.length>3)pill(t)});
+/* ---------- engine ---------- */
+let step=1;const N=ST.length;
+const prog=document.getElementById('prog');
+ST.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.title=s.t;b.onclick=()=>go(i+1);prog.appendChild(b)});
+function applyPos(el,x,y){el.style.transform=`translate(${x}px,${y}px)`}
+function render(){
+ reg.forEach(({el,from,to,pos})=>{el.classList.toggle('hid',!(step>=from&&step<=to));
+  if(pos){let p=[0,0];for(const k in pos)if(step>=+k)p=pos[k];applyPos(el,p[0],p[1])}});
+ PL.forEach(({p,from,act,arrive})=>{const shown=step>=from;p.classList.toggle('hid',!shown);
+  if(shown)p.style.transform='translate(0,0)';else p.style.transform=`translate(${arrive[0]}px,${arrive[1]}px)`;
+  const on=step>=act;p.querySelector('.disc').classList.toggle('hid',on);p.querySelector('.act').classList.toggle('hid',!on);
+  p.querySelector('.act').style.transitionDelay=(from===act&&step===act)?'1.1s':'0s';p.querySelector('.disc').style.transitionDelay=(from===act&&step===act)?'1.1s':'0s';
+  p.querySelector('.ps').classList.toggle('hid',!(step>=7&&step<=9))});
+ // vasoconstriction slows flow
+ document.getElementById('flowg').parentNode.classList.toggle('slow',step>=2);
+ document.querySelectorAll('.mcell').forEach(c=>{c.setAttribute('fill',step>=2?'#D46A6F':'#E7A4A4');c.setAttribute('ry',step>=2?10:8)});
+ tfHot.forEach(t=>t.setAttribute('stroke-width',step>=6?3.6:2.4));
+ // clot retraction
+ clot.style.transform=step>=10?'scale(.82)':'scale(1)';
+ // first part of mesh at step 8
+ mesh.querySelectorAll('path').forEach(p=>p.setAttribute('opacity',(+p.dataset.m<4||step>=9)?1:0));
+ // magnifier
+ const m=MAG[step];mag.style.transform=`translate(${m[0]}px,${m[1]}px)`;
+ // zoom
+ Z.forEach((g,i)=>{g.classList.toggle('on',i===step-1);g.classList.remove('play')});void zm.getBoundingClientRect();Z[step-1].classList.add('play');
+ // text
+ const s=ST[step-1];
+ document.getElementById('stepn').textContent=`שלב ${step} מתוך ${N}`;
+ document.getElementById('stitle').textContent=s.t;
+ document.getElementById('time').textContent='⏱ '+s.time;
+ document.getElementById('zt').textContent=s.z;
+ document.getElementById('txt').innerHTML='<ul>'+s.b.map(x=>`<li>${x}</li>`).join('')+'</ul>'+(s.key?`<div style="height:8px"></div><div class="key">${s.key}</div>`:'');
+ ['pl','wl','pt'].forEach(k=>document.getElementById('L-'+k).classList.toggle('on',s.loc.includes(k)));
+ [...prog.children].forEach((b,i)=>{b.className=i+1===step?'cur':(i+1<step?'done':'')});
+ document.getElementById('prev').disabled=step===1;document.getElementById('next').disabled=step===N;
+ history.replaceState(null,'','#'+step)}
+function go(n){step=Math.max(1,Math.min(N,n));render()}
+document.getElementById('next').onclick=()=>go(step+1);document.getElementById('prev').onclick=()=>go(step-1);
+document.getElementById('replay').onclick=()=>{const g=Z[step-1];g.classList.remove('play');void zm.getBoundingClientRect();g.classList.add('play')};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key===' ')go(step+1);if(e.key==='ArrowRight')go(step-1)});
+const h=parseInt(location.hash.slice(1));if(h)step=Math.max(1,Math.min(N,h));
+render();
+</script>
+</body></html>

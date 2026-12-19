@@ -262,6 +262,14 @@ export const SLIDES = [
       <p class="mut" style="font-size:19px;margin:0">אין פקטור VI (השם בוטל) · פקטור IV = יוני סידן · <b class="bk">K</b> = נוצר בכבד בעזרת ויטמין K</p>
     </div>` },
 
+  { title: "🔬 סימולציה: שלב אחרי שלב", html: `
+    <h2>🔬 סימולציה: מהפציעה ועד הקריש <small>11 שלבים, עם זום לכל שלב</small></h2>
+    <div class="card" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+      <p>נעבור שלב אחרי שלב ונראה <b>איפה</b> כל דבר קורה:</p>
+      <p>🟡 <b>בפלזמה</b> &nbsp;·&nbsp; 🧱 <b>בדופן כלי הדם</b> &nbsp;·&nbsp; 🟣 <b>על הטסיות</b></p>
+      <a class="btn red" style="font-size:34px;padding:18px 40px;text-decoration:none" href="../../lesson-11/krisha-sim.html" target="_blank" rel="noopener">פתיחת הסימולציה ←</a>
+    </div>` },
+
   { title: "בקרה ברמת החלבון", steps: 4, html: `
     <h2>🧠 עיקרון חשוב: בקרה ברמת החלבון <small>נחזור אליו בהמשך השנה</small></h2>
     <div class="zym">
