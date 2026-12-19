@@ -778,6 +778,31 @@ html,body{background:#dfeaf1}
 .s-sum .cd{font-size:40px;padding:30px 36px;min-height:220px}
 .s-sum .cd h3{font-size:52px}
 
+.s-terms .trow{position:absolute;right:80px;left:80px;top:190px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.s-terms .tm{background:#fff;border:1.5px solid var(--line);border-top:16px solid var(--c);border-radius:28px;padding:26px 30px;box-shadow:0 18px 40px -28px rgba(18,50,77,.5)}
+.s-terms .tm h3{font-size:52px;font-weight:900;color:var(--c);margin-bottom:12px}
+.s-terms .tm p{font-size:40px;line-height:1.35}
+.s-terms .tm p b{color:var(--c)}
+.s-terms .tm small{display:block;margin-top:14px;font-size:30px;color:var(--muted);font-weight:600}
+.s-terms .rule{right:80px;left:80px;bottom:60px;--c:var(--green);font-size:40px}
+.s-press .c1{font-size:50px}
+.s-press svg{top:520px}
+.s-skit .c1{top:190px}.s-skit .c2{top:420px}.s-skit .c3{top:720px}
+.s-rbc .tc p{font-size:33px}
+.s-ton .tc p{font-size:35px}
+
+.s-terms .tm{padding:22px 28px}
+.s-terms .tm svg{display:block;width:100%;height:185px;margin:2px 0 8px}
+.s-terms .tm h3{font-size:50px;margin-bottom:6px}
+.s-terms .tm p{font-size:37px;line-height:1.32}
+.s-terms .tm small{font-size:29px;margin-top:10px}
+.s-terms .rule{font-size:37px;bottom:44px}
+.s-op svg{position:absolute;left:90px;top:185px;width:1740px;height:640px}
+.s-op .foot{right:110px;left:110px;bottom:46px;--c:var(--red);font-size:40px}
+.s-cmp td.h small{display:block;font-size:27px;font-weight:700;color:var(--muted);margin-top:6px}
+.s-osm .def{font-size:45px}
+.s-skit .c2{font-size:39px}
+
 </style>
 <style id="navcss">#navlinks{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:120;display:flex;gap:8px;direction:rtl;font-family:system-ui,-apple-system,sans-serif}#navlinks a{background:rgba(18,18,24,.78);color:#f2f0f5;text-decoration:none;font-size:14px;font-weight:700;padding:7px 13px;border-radius:999px;opacity:.6;transition:opacity .2s}#navlinks a:hover,#navlinks a:focus{opacity:1}:fullscreen #navlinks{display:none}@media print{#navlinks{display:none}}</style></head>
 <body>
@@ -794,9 +819,9 @@ html,body{background:#dfeaf1}
 <section class="slide glow s-topics" data-title="נושאי השיעור" style="--ga:var(--water);--gb:var(--plasma)">
   <h2 class="t">📋 מה נלמד היום</h2>
   <ol>
-    <li class="b" style="--c:var(--plasma)">הרכב הפלסמה, ותפקיד האלבומין</li>
-    <li class="b" style="--c:var(--orange)">דיפוזיה: מעבר חמצן ופחמן דו־חמצני</li>
-    <li class="b" style="--c:var(--water)">אוסמוזה ולחץ אוסמוטי</li>
+    <li class="b" style="--c:var(--plasma)">הרכב הפלסמה, והאלבומינים</li>
+    <li class="b" style="--c:var(--orange)">דיפוזיה: תנועה נטו ללא השקעת אנרגיה (חמצן ו־CO₂)</li>
+    <li class="b" style="--c:var(--water)">אוסמוזה: ריכוז אוסמוטי, פוטנציאל אוסמוטי ולחץ אוסמוטי</li>
     <li class="b" style="--c:var(--purple)">תמיסה היפוטונית, איזוטונית והיפרטונית</li>
     <li class="b" style="--c:var(--red)">תאי דם אדומים ותאי צמח בתמיסות שונות</li>
     <li class="b" style="--c:var(--green)">מעבר נוזל בין הנימים לנוזל הבין־תאי, ובצקת</li>
@@ -822,10 +847,10 @@ html,body{background:#dfeaf1}
   <h2 class="t">🧬 אלבומינים: משפחה של חלבונים</h2>
   <div class="ph"><img src="img/albumin.jpeg" alt="מודל תלת־ממדי של חלבון האלבומין"></div>
   <div class="cd c1 b" style="--c:var(--green)"><h3>החלבון הנפוץ ביותר בפלסמה</h3>כ־4%–5% מהפלסמה. <b>נוצר בכבד</b>.</div>
-  <div class="cd c2 b" style="--c:var(--plasma)">האלבומינים יוצרים את <b>רוב הלחץ האוסמוטי</b> של הפלסמה.</div>
+  <div class="cd c2 b" style="--c:var(--plasma)">מולקולות האלבומין <b>גדולות</b>, ו<b>כמעט אינן עוברות</b> דרך דופן הנימים. לכן הן נשארות בפלסמה.</div>
   <div class="cd c3 b">📌 זכרו את האלבומין. נחזור אליו בסוף!</div>
   <div class="credit">מודל האלבומין: מתוך מצגת "הפלסמה"</div>
-  <div class="notes">"לחץ אוסמוטי" נלמד בהמשך השיעור. כרגע רק מציינים ומבטיחים לחזור.</div>
+  <div class="notes">דיוק: רוב הלחץ האוסמוטי הכולל של הפלסמה נובע מהיונים (בעיקר נתרן וכלור), אבל הם עוברים בחופשיות דרך דופן הנימים, ולכן ריכוזם בפלסמה ובנוזל הבין־תאי כמעט שווה. חלבוני הפלסמה, ובעיקר האלבומינים, כמעט אינם עוברים דרך הדופן, ולכן הם הגורם העיקרי להפרש הלחץ האוסמוטי בין הפלסמה לנוזל הבין־תאי (לחץ אוסמוטי קולואידי, כ־25 מ"מ כספית). "לחץ אוסמוטי" נלמד בהמשך השיעור; כאן רק מציינים שהאלבומין נשאר בפלסמה ומבטיחים לחזור.</div>
 </section>
 
 <section class="slide s-mc" data-title="תרגול: הרכב הפלסמה">
@@ -852,10 +877,10 @@ html,body{background:#dfeaf1}
     <g id="skitColors" class="b" data-g="2"></g>
     <g id="skitCandies"></g>
   </svg>
-  <div class="cd c1 b" data-g="1" style="--c:var(--orange)">שמנו סוכריות בצלחת עם מים.<br>הצבע עבר <b>מאזור מרוכז לאזור מהול</b>.</div>
-  <div class="cd c2 b" data-g="2" style="--c:var(--water)"><h3>דיפוזיה</h3>מעבר חלקיקים מ<b>ריכוז גבוה</b> ל<b>ריכוז נמוך</b>, עד שהריכוז שווה.</div>
-  <div class="cd c3 b" data-g="3">⚡ החלקיקים נעים כל הזמן באקראי. אין להם "רצון" לזוז.</div>
-  <div class="notes">דיפוזיה לא דורשת אנרגיה מהתא. הקצב גדל כשהטמפרטורה עולה, כשהפרש הריכוזים גדול, וכשהמרחק קצר.</div>
+  <div class="cd c1 b" data-g="1" style="--c:var(--orange)">שמנו סוכריות בצלחת עם מים.<br>הצבע התפשט <b>מאזור מרוכז לאזור מהול</b>.</div>
+  <div class="cd c2 b" data-g="2" style="--c:var(--water)"><h3>דיפוזיה</h3><b>תנועה נטו</b> של מולקולות מאזור שבו <b>ריכוזן גבוה</b> לאזור שבו <b>ריכוזן נמוך</b>, כתוצאה מ<b>תנועה אקראית</b> של המולקולות, <b>ללא השקעת אנרגיה</b>.</div>
+  <div class="cd c3 b" data-g="3">🎲 כל מולקולה נעה <b>באקראי</b>, לכל הכיוונים. כשהריכוזים משתווים, המולקולות ממשיכות לנוע, אבל <b>אין תנועה נטו</b>.</div>
+  <div class="notes">הגדרה מלאה: דיפוזיה היא תנועה נטו של מולקולות מאזור שבו ריכוזן גבוה לאזור שבו ריכוזן נמוך, כתוצאה מתנועה אקראית של המולקולות, ללא השקעת אנרגיה. "נטו": מולקולות נעות בשני הכיוונים, אבל יותר מולקולות עוברות מהריכוז הגבוה לנמוך. הקצב גדל כשהטמפרטורה עולה, כשהפרש הריכוזים גדול, וכשהמרחק קצר.</div>
 </section>
 
 <section class="slide glow s-gas" data-title="דיפוזיה של חמצן ו־CO₂" style="--ga:var(--water);--gb:var(--red)">
@@ -892,7 +917,7 @@ html,body{background:#dfeaf1}
         <path d="M1400 410 V305" stroke="#7a3fa8" stroke-width="18" marker-end="url(#ap)"/>
         <text x="1520" y="360" font-size="46" font-weight="900" fill="#7a3fa8">CO₂</text>
       </g>
-      <text class="b" data-g="4" x="880" y="790" font-size="46" font-weight="800" fill="#12324d">תמיד: מריכוז גבוה ← לריכוז נמוך</text>
+      <text class="b" data-g="4" x="880" y="790" font-size="42" font-weight="800" fill="#12324d">דיפוזיה: תנועה נטו מריכוז גבוה לריכוז נמוך, בתנועה אקראית, ללא השקעת אנרגיה</text>
     </g>
     <defs>
       <marker id="ab" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1f7bbf"/></marker>
@@ -911,14 +936,14 @@ html,body{background:#dfeaf1}
     <button><i>ג</i>לא יעבור, כי CO₂ נישא רק בתאי הדם</button>
     <button><i>ד</i>מהדם לנאדית, כי הנאדית צריכה אותו</button>
   </div>
-  <p class="why b"><b>ב.</b> דיפוזיה: מריכוז גבוה (בדם שמגיע מהגוף) לריכוז נמוך (באוויר שבנאדית). תשובה ד היא האנשה: לנאדית אין "צורך".</p>
+  <p class="why b"><b>ב.</b> דיפוזיה: תנועה נטו של מולקולות CO₂ מריכוז גבוה (בדם שמגיע מהגוף) לריכוז נמוך (באוויר שבנאדית), כתוצאה מתנועה אקראית וללא השקעת אנרגיה. תשובה ד היא האנשה: לנאדית אין "צורך".</p>
 </section>
 
 <section class="slide glow s-back" data-title="חוזרים לתעלומה" style="--ga:var(--red);--gb:var(--water)">
   <h2 class="t">🔍 אז למה הבטן נפוחה?</h2>
   <div class="ph"><img src="img/open.jpg" alt="הילדה עם הבטן הנפוחה"></div>
   <div class="cd c1 b" style="--c:var(--red)">הבטן <b>לא</b> מלאה באוכל.<br>היא מלאה ב<b>נוזל</b>.</div>
-  <div class="cd c2 b" style="--c:var(--water)">הנוזל הגיע <b>מהדם</b>.<br>מים יצאו מהנימים ולא חזרו.</div>
+  <div class="cd c2 b" style="--c:var(--water)">הנוזל הגיע <b>מהדם</b>.<br>הייתה תנועה נטו של נוזל מהנימים אל הרקמות.</div>
   <div class="cd c3 b">💡 לפני שפותרים, צריך להכיר מושג חדש: <b>אוסמוזה</b></div>
   <div class="credit">צילום: ד"ר לייל קונרד, CDC, נחלת הכלל</div>
 </section>
@@ -928,7 +953,7 @@ html,body{background:#dfeaf1}
   <div class="defs">
     <div class="cd b" style="--c:var(--purple)"><b>מומס:</b> החומר שמתמוסס<br>(סוכר, מלח, חלבון)</div>
     <div class="cd b" style="--c:var(--water)"><b>ממיס:</b> החומר שבו הוא מתמוסס. בגוף: <b>מים</b></div>
-    <div class="cd b" style="--c:var(--dark)"><b>ריכוז:</b> כמה מומס יש בכל יחידת נפח</div>
+    <div class="cd b" style="--c:var(--dark)"><b>ריכוז:</b> כמות המומס ביחידת נפח של התמיסה</div>
   </div>
   <svg viewBox="0 0 960 800" aria-label="שלוש כוסות: מהולה, רגילה ומרוכזת">
     <g font-family="Rubik" text-anchor="middle">
@@ -949,7 +974,7 @@ html,body{background:#dfeaf1}
 
 <section class="slide glow s-osm" data-title="מה זו אוסמוזה" style="--ga:var(--water);--gb:var(--purple)">
   <h2 class="t">💧 מה זו אוסמוזה?</h2>
-  <div class="cd def">אוסמוזה היא <b>דיפוזיה של מים</b> דרך <b>קרום בררני</b>,<br>מהתמיסה ה<b>מהולה</b> אל התמיסה ה<b>מרוכזת</b>.</div>
+  <div class="cd def">אוסמוזה היא <b>דיפוזיה של מים</b> דרך <b>קרום בררני</b>: <b>תנועה נטו של מים</b><br>מהתמיסה ה<b>מהולה</b> אל התמיסה ה<b>מרוכזת</b>, ללא השקעת אנרגיה.</div>
   <svg viewBox="0 0 1420 640" aria-label="כלי עם קרום בררני: מים עוברים מתמיסה 10% לתמיסה 20%">
     <g font-family="Rubik" text-anchor="middle">
       <rect x="196" y="60" width="1028" height="508" rx="18" fill="#fff" stroke="#8aa0b3" stroke-width="8"/>
@@ -963,29 +988,55 @@ html,body{background:#dfeaf1}
       <text x="1320" y="372" font-size="34" font-weight="800" fill="#12324d">בררני</text>
       <path d="M1260 345 H1240" stroke="#12324d" stroke-width="0"/>
       <g class="b" data-g="1">
-        <path d="M600 300 H800" stroke="#1f7bbf" stroke-width="22" marker-end="url(#aw)"/>
-        <text x="700" y="250" font-size="42" font-weight="900" fill="#1f7bbf">מים</text>
+        <path d="M590 285 H810" stroke="#1f7bbf" stroke-width="24" marker-end="url(#aw)"/>
+        <path d="M830 372 H610" stroke="#1f7bbf" stroke-width="8" marker-end="url(#aw)"/>
+        <text x="710" y="240" font-size="40" font-weight="900" fill="#1f7bbf">מים עוברים בשני הכיוונים</text>
       </g>
-      <text class="b" data-g="2" x="710" y="625" font-size="36" font-weight="800" fill="#12324d">המים עברו, הסוכר נשאר. גובה הנוזל בצד המרוכז עלה.</text>
+      <text class="b" data-g="2" x="710" y="625" font-size="36" font-weight="800" fill="#12324d">יותר מים עוברים אל הצד המרוכז: תנועה נטו של מים אל התמיסה המרוכזת. הסוכר לא עובר.</text>
     </g>
     <defs><marker id="aw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.6" markerHeight="2.6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1f7bbf"/></marker></defs>
   </svg>
-  <div class="notes">תיקון למצגת המקורית: מים עוברים מהתמיסה המהולה אל המרוכזת. קרום בררני מעביר מים ולא מעביר את המומס (כאן: סוכר). ב"מהולה" יש ריכוז מים גבוה יותר, ולכן זו דיפוזיה רגילה של מים.</div>
+  <div class="notes">אוסמוזה היא מקרה פרטי של דיפוזיה: דיפוזיה של מים. תיקון למצגת המקורית: התנועה נטו של המים היא מהתמיסה המהולה אל המרוכזת. מולקולות המים נעות באקראי ועוברות את הקרום בשני הכיוונים; גובה הנוזל בצד המרוכז עולה כי יותר מולקולות עוברות אליו. קרום בררני מעביר מים ולא מעביר את המומס (כאן: סוכר). ב"מהולה" יש ריכוז מים גבוה יותר, ולכן זו דיפוזיה רגילה של מים.</div>
 </section>
 
-<section class="slide glow s-press" data-title="לחץ אוסמוטי" style="--ga:var(--purple);--gb:var(--water)">
-  <h2 class="t">🧲 לחץ אוסמוטי</h2>
-  <div class="cd c1 b"><b>ככל שהתמיסה מרוכזת יותר</b>, הלחץ האוסמוטי שלה <b>גבוה יותר</b>,<br>ויותר מים עוברים אליה באוסמוזה.</div>
-  <div class="terms b"><span>לחץ אוסמוטי</span><em>=</em><span>פוטנציאל אוסמוטי</span><em>=</em><span>ריכוז אוסמוטי</span></div>
-  <svg viewBox="0 0 1700 400" aria-label="ככל שהתמיסה מרוכזת יותר עוברים אליה יותר מים">
+<section class="slide glow s-terms" data-title="שלושה מושגים" style="--ga:var(--purple);--gb:var(--water)">
+  <h2 class="t">🧲 שלושה מושגים שקשורים זה בזה</h2>
+  <div class="trow">
+    <div class="tm b" style="--c:var(--purple)"><h3>① ריכוז אוסמוטי</h3>
+      <svg viewBox="0 0 500 190" aria-label="שתי כוסות: מעט חלקיקי מומס מול הרבה חלקיקי מומס"><g font-family="Rubik" text-anchor="middle" data-mini="conc"></g></svg>
+      <p><b>הריכוז הכולל</b> של חלקיקי המומסים בתמיסה.</p><small>סופרים את כל החלקיקים המומסים יחד: יונים, סוכרים, חלבונים.</small></div>
+    <div class="tm b" style="--c:var(--water)"><h3>② פוטנציאל אוסמוטי</h3>
+      <svg viewBox="0 0 500 190" aria-label="מים ותמיסה משני צידי קרום בררני, חץ עבה אל התמיסה וחץ דק בחזרה"><g font-family="Rubik" text-anchor="middle" data-mini="pot"></g></svg>
+      <p><b>היכולת</b> של תמיסה לגרום ל<b>תנועה נטו של מים</b> אליה, דרך קרום בררני.</p><small>ריכוז אוסמוטי גבוה יותר ← פוטנציאל אוסמוטי גבוה יותר.</small></div>
+    <div class="tm b" style="--c:var(--red)"><h3>③ לחץ אוסמוטי</h3>
+      <svg viewBox="0 0 500 190" aria-label="בוכנה לוחצת על התמיסה, ושני חצים שווים דרך הקרום"><g font-family="Rubik" text-anchor="middle" data-mini="press"></g></svg>
+      <p><b>הלחץ</b> שיש להפעיל על תמיסה, כך ש<b>לא תהיה תנועה נטו</b> של מים אליה.</p><small>כך מודדים את הפוטנציאל האוסמוטי, ביחידות של לחץ.</small></div>
+  </div>
+  <div class="cd rule b">📈 <b>שלושתם עולים יחד:</b> יותר חלקיקי מומס ביחידת נפח ← ריכוז אוסמוטי גבוה ← פוטנציאל אוסמוטי גבוה ← לחץ אוסמוטי גבוה.</div>
+  <div class="notes">ריכוז אוסמוטי: הריכוז הכולל של כל חלקיקי המומסים בתמיסה (מספר החלקיקים ביחידת נפח). חשוב מספר החלקיקים ולא סוגם או גודלם; למשל מלח בישול מתפרק במים לשני יונים, וכל יון נספר כחלקיק. פוטנציאל אוסמוטי: היכולת של תמיסה לגרום לתנועה נטו של מים אליה באוסמוזה, כשהיא מופרדת בקרום בררני מתמיסה מהולה ממנה או ממים. לחץ אוסמוטי: הלחץ שיש להפעיל על התמיסה, שבו אין תנועה נטו של מים אליה דרך קרום בררני שמפריד בינה לבין מים מזוקקים. הערה למורה: בספרות האקדמית של פיזיולוגיית הצמח "פוטנציאל אוסמוטי" (פוטנציאל המומסים) מוגדר כערך שלילי, שיורד כשהריכוז עולה. כאן הוא מוצג כמקובל בהוראה בתיכון וכמו במצגת המקורית: יכולת שגדלה עם הריכוז.</div>
+</section>
+
+<section class="slide glow s-op" data-title="לחץ אוסמוטי: איך מודדים" style="--ga:var(--red);--gb:var(--water)">
+  <h2 class="t">🔧 לחץ אוסמוטי: איך מודדים אותו?</h2>
+  <svg viewBox="0 0 1740 640" aria-label="שלושה שלבים: מים ותמיסה באותו גובה, אחר כך מפלס התמיסה עולה, ולבסוף לחץ על התמיסה שבו אין תנועה נטו של מים">
+    <g font-family="Rubik" text-anchor="middle" id="opRow"></g>
+  </svg>
+  <div class="cd foot b" data-g="4">💡 ככל שהריכוז האוסמוטי של התמיסה גבוה יותר, דרוש <b>לחץ גדול יותר</b>: הלחץ האוסמוטי שלה גבוה יותר.</div>
+  <div class="notes">שלב 1: מים מזוקקים ותמיסה מופרדים בקרום בררני. מים עוברים בשני הכיוונים, אבל יותר מים עוברים אל התמיסה. שלב 2: בגלל התנועה נטו של מים אל התמיסה, המפלס בצד התמיסה עולה. שלב 3: מפעילים לחץ על התמיסה. בלחץ מסוים קצב מעבר המים בשני הכיוונים שווה, ואין תנועה נטו. הלחץ הזה הוא הלחץ האוסמוטי של התמיסה. זה הקשר לשאלת המשפכים בשקף הבא: עמוד הנוזל שעולה בצינור מפעיל לחץ, והעלייה נעצרת כשהלחץ שלו משתווה ללחץ האוסמוטי.</div>
+</section>
+
+<section class="slide glow s-press" data-title="ככל שמרוכזת יותר" style="--ga:var(--purple);--gb:var(--water)">
+  <h2 class="t">📈 מה קובע את גודל התנועה נטו?</h2>
+  <div class="cd c1 b">ככל ש<b>הפרש הריכוזים</b> בין שני צידי הקרום <b>גדול יותר</b>,<br>ה<b>תנועה נטו של מים</b> אל התמיסה המרוכזת <b>גדולה יותר</b>.</div>
+  <svg viewBox="0 0 1700 400" aria-label="ככל שהתמיסה מרוכזת יותר התנועה נטו של מים אליה גדולה יותר">
     <g id="pressRow" font-family="Rubik" text-anchor="middle"></g>
   </svg>
-  <div class="notes">שלושת המונחים מופיעים בספרים ובבחינות, ובשיעור שלנו הם מתארים את אותו הדבר: היכולת של תמיסה "למשוך" מים באוסמוזה. (לשים לב: "למשוך" במירכאות. המים עוברים בגלל הפרש הריכוזים.) עובי החץ מראה את כמות המים שעוברת.</div>
+  <div class="notes">בכל כלי מים עוברים בשני הכיוונים. החץ מראה רק את התנועה נטו, ועוביו מראה את גודלה. הגורם הוא הפרש הריכוזים האוסמוטיים בין שני צידי הקרום. כשאין הפרש, אין תנועה נטו.</div>
 </section>
 
 <section class="slide s-mc s-fun" data-title="תרגול: המשפכים">
   <span class="tag">✏️ תרגול</span>
-  <p class="stem" style="left:900px">לאיזה משפך יעלו יותר מים, ולמה?</p>
+  <p class="stem" style="left:900px">באיזה משפך התמיסה תעלה יותר, ולמה?</p>
   <svg viewBox="0 0 1000 840" aria-label="שני משפכים הפוכים בכוסות מים מזוקקים: א עם 10% סוכר, ב עם 20% סוכר">
     <g font-family="Rubik" text-anchor="middle" id="funnels"></g>
   </svg>
@@ -994,30 +1045,30 @@ html,body{background:#dfeaf1}
     <button><i>ב</i>למשפך ב (20%)</button>
     <button><i>ג</i>לשניהם אותה כמות</button>
   </div>
-  <p class="why b" data-g="1"><b>משפך ב.</b> בו התמיסה מרוכזת יותר, ולכן הלחץ האוסמוטי שלה גבוה יותר. הפרש הריכוזים בינה לבין המים המזוקקים גדול יותר, ולכן נכנסים אליה יותר מים.</p>
-  <div class="notes">מתוך שקפים 12–13 במצגת "הפלסמה". הקרום על פי המשפך בררני: מעביר מים ולא סוכר. גובה עליית התמיסה בצינור מראה כמה מים נכנסו.</div>
+  <p class="why b" data-g="1"><b>משפך ב.</b> בו התמיסה מרוכזת יותר, ולכן הלחץ האוסמוטי שלה גבוה יותר. הפרש הריכוזים בינה לבין המים המזוקקים גדול יותר, ולכן התנועה נטו של מים אליה גדולה יותר.</p>
+  <div class="notes">מתוך שקפים 12–13 במצגת "הפלסמה". הקרום על פי המשפך בררני: מעביר מים ולא סוכר. גובה עליית התמיסה בצינור מראה את התנועה נטו של מים אל המשפך.</div>
 </section>
 
 <section class="slide glow s-ton" data-title="סוגי תמיסות" style="--ga:var(--purple);--gb:var(--red)">
   <h2 class="t">⚖️ שלושה סוגי תמיסות<small>משווים את ריכוז התמיסה שמחוץ לתא לריכוז שבתוך התא</small></h2>
   <div class="row">
-    <div class="tc b" style="--c:var(--water)"><div class="pre">היפו = מתחת</div><h3>היפוטונית</h3><svg viewBox="0 0 300 250" data-cell="in"></svg><p>ריכוז המומסים בחוץ <b>נמוך</b> מבתוך התא.<br>מים <b>נכנסים</b> לתא.</p></div>
-    <div class="tc b" style="--c:var(--green)"><div class="pre">איזו = שווה</div><h3>איזוטונית</h3><svg viewBox="0 0 300 250" data-cell="eq"></svg><p>הריכוז בחוץ <b>שווה</b> לריכוז בתא.<br>אין מעבר נטו של מים.</p></div>
-    <div class="tc b" style="--c:var(--red)"><div class="pre">היפר = מעל</div><h3>היפרטונית</h3><svg viewBox="0 0 300 250" data-cell="out"></svg><p>ריכוז המומסים בחוץ <b>גבוה</b> מבתוך התא.<br>מים <b>יוצאים</b> מהתא.</p></div>
+    <div class="tc b" style="--c:var(--water)"><div class="pre">היפו = מתחת</div><h3>היפוטונית</h3><svg viewBox="0 0 300 250" data-cell="in"></svg><p>ריכוז המומסים בחוץ <b>נמוך</b> מבתוך התא.<br><b>תנועה נטו</b> של מים <b>אל תוך התא</b>.</p></div>
+    <div class="tc b" style="--c:var(--green)"><div class="pre">איזו = שווה</div><h3>איזוטונית</h3><svg viewBox="0 0 300 250" data-cell="eq"></svg><p>ריכוז המומסים בחוץ <b>שווה</b> לריכוז בתא.<br>כניסה ויציאה של מים <b>במידה שווה</b>: <b>אין תנועה נטו</b>.</p></div>
+    <div class="tc b" style="--c:var(--red)"><div class="pre">היפר = מעל</div><h3>היפרטונית</h3><svg viewBox="0 0 300 250" data-cell="out"></svg><p>ריכוז המומסים בחוץ <b>גבוה</b> מבתוך התא.<br><b>תנועה נטו</b> של מים <b>אל מחוץ לתא</b>.</p></div>
   </div>
-  <p class="foot b">💡 המים עוברים תמיד אל הצד שבו ריכוז המומסים גבוה יותר.</p>
-  <div class="notes">באיזוטונית מים עוברים בשני הכיוונים באותו קצב, ולכן אין שינוי בנפח התא.</div>
+  <p class="foot b">💡 מים עוברים דרך הקרום <b>תמיד בשני הכיוונים</b>. חץ עבה: בכיוון הזה עוברים יותר מים.</p>
+  <div class="notes">בכל שלושת המצבים מולקולות מים עוברות דרך הקרום בשני הכיוונים. בתמיסה איזוטונית קצב הכניסה שווה לקצב היציאה, ולכן אין תנועה נטו ואין שינוי בנפח התא. התנועה נטו היא תמיד אל הצד שבו ריכוז המומסים (הריכוז האוסמוטי) גבוה יותר.</div>
 </section>
 
 <section class="slide glow s-rbc" data-title="תא דם אדום בתמיסות" style="--ga:var(--red);--gb:var(--water)">
   <h2 class="t">🔴 תא דם אדום בשלוש תמיסות</h2>
   <div class="row">
-    <div class="tc b" style="--c:var(--water)"><h3>היפוטונית<br><small style="font-size:32px">מים מזוקקים</small></h3><svg viewBox="0 0 420 300" data-rbc="burst"></svg><p>מים נכנסים, התא מתנפח<br>ו<b>מתפוצץ: המוליזה</b></p></div>
-    <div class="tc b" style="--c:var(--green)"><h3>איזוטונית<br><small style="font-size:32px">0.9% מלח</small></h3><svg viewBox="0 0 420 300" data-rbc="ok"></svg><p>אין שינוי.<br>צורת <b>דיסקית</b> רגילה</p></div>
-    <div class="tc b" style="--c:var(--red)"><h3>היפרטונית<br><small style="font-size:32px">מי מלח מרוכזים</small></h3><svg viewBox="0 0 420 300" data-rbc="shrink"></svg><p>מים יוצאים,<br>התא <b>מתכווץ ומתקמט</b></p></div>
+    <div class="tc b" style="--c:var(--water)"><h3>היפוטונית<br><small style="font-size:32px">מים מזוקקים</small></h3><svg viewBox="0 0 420 300" data-rbc="burst"></svg><p><b>תנועה נטו</b> של מים <b>אל תוך התא</b>.<br>התא מתנפח ומתפוצץ: <b>המוליזה</b></p></div>
+    <div class="tc b" style="--c:var(--green)"><h3>איזוטונית<br><small style="font-size:32px">0.9% מלח</small></h3><svg viewBox="0 0 420 300" data-rbc="ok"></svg><p>כניסה ויציאה של מים <b>במידה שווה</b>.<br><b>אין תנועה נטו</b>. צורת דיסקית</p></div>
+    <div class="tc b" style="--c:var(--red)"><h3>היפרטונית<br><small style="font-size:32px">מי מלח מרוכזים</small></h3><svg viewBox="0 0 420 300" data-rbc="shrink"></svg><p><b>תנועה נטו</b> של מים <b>אל מחוץ לתא</b>.<br>התא <b>מתכווץ ומתקמט</b></p></div>
   </div>
   <div class="cd foot b">💉 לכן עירוי לווריד מכיל <b>0.9% מלח</b> (מי מלח פיזיולוגיים): תמיסה איזוטונית לתאי הדם.</div>
-  <div class="notes">לתא בעל חיים אין דופן תא, ולכן בתמיסה היפוטונית הוא עלול להתפוצץ. המוליזה = התפרקות תאי הדם האדומים והמוגלובין משתחרר לנוזל.</div>
+  <div class="notes">בכל שלוש התמיסות מים עוברים דרך קרום התא בשני הכיוונים (שני החצים). בתמיסה איזוטונית (0.9% מלח) הכניסה והיציאה שוות, ולכן אין תנועה נטו. לתא בעל חיים אין דופן תא, ולכן בתמיסה היפוטונית הוא עלול להתפוצץ. המוליזה = התפרקות תאי הדם האדומים והמוגלובין משתחרר לנוזל.</div>
 </section>
 
 <section class="slide glow s-ren" data-title="צילום: תאי דם מכווצים" style="--ga:var(--red);--gb:var(--plasma)">
@@ -1028,7 +1079,7 @@ html,body{background:#dfeaf1}
   <p class="cap k2">תאים <b style="color:var(--green)">רגילים</b>: דיסקיות חלקות</p>
   <div class="cd foot b">איזו תמיסה גרמה לתאים בצד ימין להתכווץ? 🤔</div>
   <div class="credit">ימין: Osaretin, CC BY-SA 4.0. שמאל: מיקרוסקופ אלקטרונים סורק, NCI, נחלת הכלל. ויקישיתוף.</div>
-  <div class="notes">תשובה: תמיסה היפרטונית. מים יצאו מהתאים באוסמוזה.</div>
+  <div class="notes">תשובה: תמיסה היפרטונית. הייתה תנועה נטו של מים מהתאים אל התמיסה, באוסמוזה.</div>
 </section>
 
 <section class="slide glow s-pl" data-title="תא צמח: פלזמוליזה" style="--ga:var(--green);--gb:var(--water)">
@@ -1039,18 +1090,18 @@ html,body{background:#dfeaf1}
   <p class="cap k1"><b>עלה ריאו במי מלח:</b> פלזמוליזה</p>
   <p class="cap k2 b" data-g="1"><b>קליפת בצל במי מלח:</b> פלזמוליזה</p>
   <p class="cap k3 b" data-g="2"><b>אותם תאים בחזרה במים:</b> דה־פלזמוליזה</p>
-  <div class="cd foot b" data-g="3"><b>פלזמוליזה:</b> מים יוצאים מהחלולית, וקרום התא מתרחק מדופן התא.<br>בתמיסה היפוטונית התא <b>לא מתפוצץ</b>, כי דופן התא קשיחה.</div>
+  <div class="cd foot b" data-g="3"><b>פלזמוליזה:</b> תנועה נטו של מים מהחלולית אל מחוץ לתא, וקרום התא מתרחק מדופן התא.<br>בתמיסה היפוטונית התא <b>לא מתפוצץ</b>, כי דופן התא קשיחה.</div>
   <div class="credit">ריאו: Mnolf, CC BY-SA 3.0. בצל: Kristina Tsimlyakova, CC BY 4.0. ויקישיתוף.</div>
-  <div class="notes">דה־פלזמוליזה: כשמחזירים את התא למים, מים נכנסים לחלולית והתא חוזר למצבו. בתמיסה היפוטונית התא מתמלא ונוקשה (טורגור), הדופן מתנגדת להתרחבות ולכן אין התפוצצות.</div>
+  <div class="notes">דה־פלזמוליזה: כשמחזירים את התא למים, יש תנועה נטו של מים אל החלולית והתא חוזר למצבו. בתמיסה היפוטונית התא מתמלא ונוקשה (טורגור), הדופן מתנגדת להתרחבות ולכן אין התפוצצות.</div>
 </section>
 
 <section class="slide glow s-cmp" data-title="השוואה: תא בעל חיים ותא צמח" style="--ga:var(--green);--gb:var(--red)">
   <h2 class="t">📊 משווים</h2>
   <table>
     <tr><th style="background:#12324d">התמיסה</th><th style="--c:var(--red)">🔴 תא דם אדום</th><th style="--c:var(--green)">🌿 תא צמח</th></tr>
-    <tr class="b"><td class="h">היפוטונית</td><td><b>מתפוצץ</b>המוליזה</td><td><b>מתמלא ונוקשה</b>דופן התא קשיחה, ולכן אין התפוצצות</td></tr>
-    <tr class="b"><td class="h">איזוטונית</td><td><b>ללא שינוי</b></td><td><b>ללא שינוי נטו</b></td></tr>
-    <tr class="b"><td class="h">היפרטונית</td><td><b>מתכווץ</b>מתקמט</td><td><b>פלזמוליזה</b>הקרום מתרחק מהדופן</td></tr>
+    <tr class="b"><td class="h">היפוטונית<small>תנועה נטו של מים אל התא</small></td><td><b>מתפוצץ</b>המוליזה</td><td><b>מתמלא ונוקשה</b>דופן התא קשיחה, ולכן אין התפוצצות</td></tr>
+    <tr class="b"><td class="h">איזוטונית<small>כניסה ויציאה שוות: אין תנועה נטו</small></td><td><b>ללא שינוי</b>צורת דיסקית</td><td><b>ללא שינוי</b>בנפח התא</td></tr>
+    <tr class="b"><td class="h">היפרטונית<small>תנועה נטו של מים מהתא</small></td><td><b>מתכווץ</b>מתקמט</td><td><b>פלזמוליזה</b>הקרום מתרחק מהדופן</td></tr>
   </table>
   <div class="notes">ההבדל נובע מדופן התא: יש לתא צמח, אין לתא בעל חיים. הדופן הקשיחה מתנגדת להתרחבות, ולכן התא לא מתפוצץ.</div>
 </section>
@@ -1062,7 +1113,7 @@ html,body{background:#dfeaf1}
     <button><i>א</i>היפוטונית</button><button><i>ב</i>איזוטונית</button>
     <button><i>ג</i>היפרטונית</button><button><i>ד</i>אי אפשר לדעת</button>
   </div>
-  <p class="why b"><b>היפוטונית.</b> ריכוז המומסים בתמיסה נמוך מבתוך התאים, ולכן מים נכנסו לתאים באוסמוזה. לתאי דם אין דופן תא, ולכן הם התפוצצו.</p>
+  <p class="why b"><b>היפוטונית.</b> ריכוז המומסים בתמיסה נמוך מבתוך התאים, ולכן הייתה תנועה נטו של מים אל תוך התאים, באוסמוזה. לתאי דם אין דופן תא, ולכן הם התפוצצו.</p>
 </section>
 
 <section class="slide s-mc" data-title="תרגול: תא צמח">
@@ -1072,7 +1123,7 @@ html,body{background:#dfeaf1}
     <button><i>א</i>התאים התפוצצו</button><button><i>ב</i>התאים התנפחו</button>
     <button><i>ג</i>פלזמוליזה</button><button><i>ד</i>אין שינוי</button>
   </div>
-  <p class="why b"><b>פלזמוליזה.</b> התמיסה היפרטונית, מים יצאו מהתאים, וקרום התא התרחק מדופן התא.</p>
+  <p class="why b"><b>פלזמוליזה.</b> התמיסה היפרטונית, ולכן הייתה תנועה נטו של מים מהתאים החוצה, וקרום התא התרחק מדופן התא.</p>
 </section>
 
 <section class="slide glow s-flu" data-title="נוזלי הגוף" style="--ga:var(--water);--gb:var(--green)">
@@ -1098,7 +1149,7 @@ html,body{background:#dfeaf1}
 
 <section class="slide glow s-cap" data-title="נימה: שני כוחות" style="--ga:var(--red);--gb:var(--water)">
   <h2 class="t">⚔️ בנימת הדם פועלים שני כוחות מנוגדים</h2>
-  <svg viewBox="0 0 1800 870" aria-label="נימה: בצד העורקיק נוזל יוצא, בצד הוורידון נוזל נכנס">
+  <svg viewBox="0 0 1800 870" aria-label="נימה: בצד העורקיק תנועה נטו של נוזל החוצה, בצד הוורידון תנועה נטו של נוזל פנימה">
     <defs>
       <linearGradient id="capg" x1="0" x2="1"><stop offset="0" stop-color="#e0313f"/><stop offset="1" stop-color="#6a3fa0"/></linearGradient>
       <marker id="mo" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="2.4" markerHeight="2.4" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#d0631f"/></marker>
@@ -1114,12 +1165,12 @@ html,body{background:#dfeaf1}
       <g class="b" data-g="1">
         <rect x="230" y="40" width="660" height="150" rx="24" fill="#fff" stroke="#d0631f" stroke-width="4"/>
         <text x="560" y="100" font-size="40" font-weight="900" fill="#d0631f">לחץ הדם (לחץ הידרוסטטי)</text>
-        <text x="560" y="155" font-size="34" font-weight="700" fill="#12324d">דוחף נוזל החוצה מהנימה</text>
+        <text x="560" y="155" font-size="34" font-weight="700" fill="#12324d">דוחף נוזל אל מחוץ לנימה</text>
       </g>
       <g class="b" data-g="2">
         <rect x="910" y="40" width="660" height="150" rx="24" fill="#fff" stroke="#1f8a5b" stroke-width="4"/>
-        <text x="1240" y="100" font-size="40" font-weight="900" fill="#1f8a5b">לחץ אוסמוטי (אלבומין)</text>
-        <text x="1240" y="155" font-size="34" font-weight="700" fill="#12324d">גורם לנוזל להיכנס לנימה</text>
+        <text x="1240" y="100" font-size="40" font-weight="900" fill="#1f8a5b">לחץ אוסמוטי (חלבוני הפלסמה)</text>
+        <text x="1240" y="155" font-size="34" font-weight="700" fill="#12324d">גורם לתנועת מים אל תוך הנימה</text>
       </g>
       <!-- arterial end -->
       <g class="b" data-g="3">
@@ -1127,7 +1178,7 @@ html,body{background:#dfeaf1}
         <text x="380" y="720" font-size="44" font-weight="900" fill="#d0631f">40</text>
         <path d="M560 660 V530" stroke="#1f8a5b" stroke-width="14" marker-end="url(#mi)"/>
         <text x="560" y="720" font-size="44" font-weight="900" fill="#1f8a5b">25</text>
-        <text x="470" y="790" font-size="40" font-weight="900" fill="#12324d">נוזל יוצא ↓</text>
+        <text x="470" y="790" font-size="40" font-weight="900" fill="#12324d">תנועה נטו החוצה ↓</text>
       </g>
       <!-- venous end -->
       <g class="b" data-g="4">
@@ -1135,12 +1186,12 @@ html,body{background:#dfeaf1}
         <text x="1240" y="720" font-size="44" font-weight="900" fill="#d0631f">15</text>
         <path d="M1420 660 V530" stroke="#1f8a5b" stroke-width="14" marker-end="url(#mi)"/>
         <text x="1420" y="720" font-size="44" font-weight="900" fill="#1f8a5b">25</text>
-        <text x="1330" y="790" font-size="40" font-weight="900" fill="#12324d">נוזל נכנס ↑</text>
+        <text x="1330" y="790" font-size="40" font-weight="900" fill="#12324d">תנועה נטו פנימה ↑</text>
       </g>
       <text class="b" data-g="5" x="900" y="855" font-size="34" font-weight="700" fill="#566a7c">הערכים במ"מ כספית. רוב הנוזל חוזר לנימים, והשאר חוזר לדם דרך כלי הלימפה.</text>
     </g>
   </svg>
-  <div class="notes">מתוך שקפים 15–17 במצגת "הפלסמה". לחץ הדם יורד לאורך הנימה (40 ← 15), והלחץ האוסמוטי של הפלסמה כמעט קבוע (כ־25), כי האלבומין לא יוצא מהנימה. בצד העורקיק לחץ הדם גבוה יותר ולכן נוזל יוצא; בצד הוורידון הלחץ האוסמוטי גבוה יותר ולכן נוזל נכנס.</div>
+  <div class="notes">מתוך שקפים 15–17 במצגת "הפלסמה". לחץ הדם יורד לאורך הנימה (40 ← 15), והלחץ האוסמוטי של הפלסמה כמעט קבוע (כ־25), כי האלבומין כמעט אינו עובר דרך דופן הנימה. בצד העורקיק לחץ הדם גבוה יותר ולכן התנועה נטו של הנוזל היא החוצה; בצד הוורידון הלחץ האוסמוטי גבוה יותר ולכן התנועה נטו היא פנימה.</div>
 </section>
 
 <section class="slide glow s-sol2" data-title="פותרים את התעלומה" style="--ga:var(--red);--gb:var(--plasma)">
@@ -1151,9 +1202,9 @@ html,body{background:#dfeaf1}
     <div class="dn b w">▼</div>
     <div class="st b" style="--c:var(--green)">📉 ריכוז האלבומין בפלסמה יורד</div>
     <div class="dn b w">▼</div>
-    <div class="st b" style="--c:var(--purple)">🧲 הלחץ האוסמוטי של הפלסמה יורד</div>
+    <div class="st b" style="--c:var(--purple)">🧲 הלחץ האוסמוטי של הפלסמה יורד<small>הפרש הלחץ האוסמוטי בין הפלסמה לנוזל הבין־תאי קטן יותר</small></div>
     <div class="dn b w">▼</div>
-    <div class="st b" style="--c:var(--water)">💧 פחות נוזל חוזר לנימים בצד הוורידון</div>
+    <div class="st b" style="--c:var(--water)">💧 בצד הוורידון: תנועה נטו קטנה יותר של נוזל חזרה אל הנימים</div>
     <div class="dn b w">▼</div>
     <div class="st end b">🎈 נוזל מצטבר בנוזל הבין־תאי ובחלל הבטן: <b>בצקת</b></div>
   </div>
@@ -1171,12 +1222,12 @@ html,body{background:#dfeaf1}
 <section class="slide glow s-sum" data-title="סיכום" style="--ga:var(--water);--gb:var(--red)">
   <h2 class="t">⭐ מה למדנו?</h2>
   <div class="grid">
-    <div class="cd b" style="--c:var(--plasma)"><h3>פלסמה</h3>כ־90% מים. האלבומין יוצר את רוב הלחץ האוסמוטי שלה.</div>
-    <div class="cd b" style="--c:var(--orange)"><h3>דיפוזיה</h3>מריכוז גבוה לנמוך. כך עוברים O₂ ו־CO₂.</div>
-    <div class="cd b" style="--c:var(--water)"><h3>אוסמוזה</h3>מים עוברים דרך קרום בררני מהמהולה אל המרוכזת.</div>
-    <div class="cd b" style="--c:var(--purple)"><h3>סוגי תמיסות</h3>היפוטונית: מים נכנסים. היפרטונית: מים יוצאים.</div>
+    <div class="cd b" style="--c:var(--plasma)"><h3>פלסמה</h3>כ־90% מים. האלבומינים כמעט אינם עוברים דרך דופן הנימים.</div>
+    <div class="cd b" style="--c:var(--orange)"><h3>דיפוזיה</h3>תנועה נטו מריכוז גבוה לנמוך, כתוצאה מתנועה אקראית, ללא השקעת אנרגיה.</div>
+    <div class="cd b" style="--c:var(--water)"><h3>אוסמוזה</h3>דיפוזיה של מים דרך קרום בררני: תנועה נטו מהתמיסה המהולה אל המרוכזת.</div>
+    <div class="cd b" style="--c:var(--purple)"><h3>סוגי תמיסות</h3>היפוטונית: תנועה נטו של מים אל התא. היפרטונית: אל מחוץ לתא. איזוטונית: כניסה ויציאה שוות.</div>
     <div class="cd b" style="--c:var(--red)"><h3>תאים בתמיסות</h3>תא דם: המוליזה או התכווצות. תא צמח: פלזמוליזה.</div>
-    <div class="cd b" style="--c:var(--green)"><h3>בצקת</h3>פחות אלבומין ← פחות נוזל חוזר לנימים ← נוזל מצטבר.</div>
+    <div class="cd b" style="--c:var(--green)"><h3>בצקת</h3>פחות אלבומין ← לחץ אוסמוטי נמוך בפלסמה ← פחות נוזל חוזר לנימים.</div>
   </div>
 </section>
 
@@ -1238,7 +1289,7 @@ if(pr){var dd=el('defs',{},pr),mk=el('marker',{id:'ap2',viewBox:'0 0 10 10',refX
   el('text',{x:x0+405,y:240,'font-size':48,'font-weight':900,fill:'#7a3fa8'},g,v+'%');
   var w=10+k*10;
   el('path',{d:'M'+(x0+170)+' 60 H'+(x0+360),stroke:'#1f7bbf','stroke-width':w,'marker-end':'url(#ap2)'},g);
-  el('text',{x:x0+270,y:390,'font-size':34,'font-weight':800,fill:'#12324d'},g,['מעט מים','יותר מים','הכי הרבה מים'][k]);
+  el('text',{x:x0+270,y:390,'font-size':34,'font-weight':800,fill:'#12324d'},g,['תנועה נטו קטנה','גדולה יותר','הגדולה ביותר'][k]);
 });}
 
 /* משפכים */
@@ -1254,42 +1305,103 @@ if(fu){[[260,'א','10%',90],[740,'ב','20%',230]].forEach(function(p){
   var col=el('rect',{x:x-20,y:470-p[3],width:40,height:p[3],fill:'#d99a2b',class:'b','data-g':'1'},g);
 });}
 
-/* כרטיסי סוגי תמיסות: תא עם חצים */
+/* חץ מים: עובי החץ = כמה מים עוברים בכיוון הזה */
+var mkN=0;
+function mkr(svg,col){var id='mk'+(mkN++),d=el('defs',{},svg),m=el('marker',{id:id,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:2.6,markerHeight:2.6,orient:'auto'},d);el('path',{d:'M0 0 L10 5 L0 10z',fill:col},m);return id;}
+function arw(par,id,x1,y1,x2,y2,w,col){el('path',{d:'M'+x1+' '+y1+' L'+x2+' '+y2,stroke:col,'stroke-width':w,'stroke-linecap':'butt','marker-end':'url(#'+id+')'},par);}
+var WCOL='#1f7bbf';
+
+/* כרטיסי סוגי תמיסות: תא עם חצים בשני הכיוונים */
 document.querySelectorAll('svg[data-cell]').forEach(function(s){
-  var t=s.dataset.cell;
+  var t=s.dataset.cell,id=mkr(s,WCOL);
   el('rect',{x:10,y:10,width:280,height:230,rx:24,fill:t==='in'?'#e3f2fc':t==='eq'?'#e6f5ec':'#fbe4e6'},s);
-  var r=t==='in'?78:t==='eq'?66:52;
+  var r=t==='in'?62:t==='eq'?55:47;
   el('circle',{cx:150,cy:125,r:r,fill:'#fff',stroke:'#12324d','stroke-width':5},s);
-  var col=t==='in'?'#1f7bbf':t==='eq'?'#1f8a5b':'#b3202f';
-  var arr=[[150,22,150,40],[150,228,150,210],[28,125,46,125],[272,125,254,125]];
-  arr.forEach(function(a,i){
-    var inward=t==='in'||(t==='eq'&&i%2===0);
-    var x1=a[0],y1=a[1],x2=a[2],y2=a[3];
-    var dx=x2-x1,dy=y2-y1;
-    if(!inward){x1=a[2]+dx*0;y1=a[3];x2=a[0];y2=a[1];var tmp;}
-    el('path',{d:'M'+x1+' '+y1+' L'+(x1+(x2-x1)*1)+' '+(y1+(y2-y1)*1),stroke:col,'stroke-width':10,'stroke-linecap':'round','marker-end':'url(#m_'+t+')'},s);
+  var wi=t==='in'?12:t==='eq'?7:4, wo=t==='in'?4:t==='eq'?7:12;
+  [[150,14,150,44,0],[150,236,150,206,0],[16,125,62,125,1],[284,125,238,125,1]].forEach(function(a){
+    var ox=a[4]?0:16, oy=a[4]?16:0;
+    arw(s,id,a[0]-ox,a[1]-oy,a[2]-ox,a[3]-oy,wi,WCOL);
+    arw(s,id,a[2]+ox,a[3]+oy,a[0]+ox,a[1]+oy,wo,WCOL);
   });
-  var d=el('defs',{},s),m=el('marker',{id:'m_'+t,viewBox:'0 0 10 10',refX:5,refY:5,markerWidth:3,markerHeight:3,orient:'auto'},d);
-  el('path',{d:'M0 0 L10 5 L0 10z',fill:col},m);
   el('text',{x:150,y:138,'text-anchor':'middle','font-family':'Rubik','font-size':34,'font-weight':800,fill:'#12324d'},s,'תא');
 });
 
-/* תא דם אדום: מתפוצץ / רגיל / מתכווץ */
+/* תא דם אדום: מתפוצץ / רגיל / מתכווץ, עם חצי מים בשני הכיוונים */
 document.querySelectorAll('svg[data-rbc]').forEach(function(s){
-  var t=s.dataset.rbc,cx=210,cy=150;
+  var t=s.dataset.rbc,cx=210,cy=150,id=mkr(s,WCOL);
   if(t==='ok'){
-    el('ellipse',{cx:cx,cy:cy,rx:150,ry:95,fill:'#c7303f'},s);
-    el('ellipse',{cx:cx,cy:cy,rx:80,ry:45,fill:'#e0646f'},s);
+    el('ellipse',{cx:cx,cy:cy,rx:138,ry:92,fill:'#c7303f'},s);
+    el('ellipse',{cx:cx,cy:cy,rx:74,ry:42,fill:'#e0646f'},s);
   }else if(t==='burst'){
-    var p='';for(var i=0;i<=24;i++){var a=i/24*Math.PI*2,rr=125+(i%2?0:0);p+=(i?'L':'M')+(cx+rr*Math.cos(a))+' '+(cy+rr*Math.sin(a))+' ';}
+    var p='';for(var i=0;i<=24;i++){var a=i/24*Math.PI*2,rr=120;p+=(i?'L':'M')+(cx+rr*Math.cos(a))+' '+(cy+rr*Math.sin(a))+' ';}
     el('path',{d:p,fill:'#f0b3b9',stroke:'#c7303f','stroke-width':6,'stroke-dasharray':'60 22'},s);
-    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){el('path',{d:'M'+(cx+q[0]*110)+' '+(cy+q[1]*100)+' l'+(q[0]*45)+' '+(q[1]*35),stroke:'#c7303f','stroke-width':8,'stroke-linecap':'round'},s);});
-    for(var i=0;i<6;i++){var a=i/6*Math.PI*2+.3;el('circle',{cx:cx+165*Math.cos(a),cy:cy+128*Math.sin(a),r:9,fill:'#c7303f'},s);}
+    [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(q){el('path',{d:'M'+(cx+q[0]*96)+' '+(cy+q[1]*96)+' l'+(q[0]*34)+' '+(q[1]*30),stroke:'#c7303f','stroke-width':8,'stroke-linecap':'round'},s);});
+    [1.2,1.9,4.3,5.0].forEach(function(a){el('circle',{cx:cx+150*Math.cos(a),cy:cy+138*Math.sin(a),r:9,fill:'#c7303f'},s);});
   }else{
-    var p='';for(var i=0;i<=28;i++){var a=i/28*Math.PI*2,rr=i%2?72:95;p+=(i?'L':'M')+(cx+rr*1.25*Math.cos(a))+' '+(cy+rr*.95*Math.sin(a))+' ';}
+    var p='';for(var i=0;i<=28;i++){var a=i/28*Math.PI*2,rr=i%2?72:95;p+=(i?'L':'M')+(cx+rr*1.2*Math.cos(a))+' '+(cy+rr*.95*Math.sin(a))+' ';}
     el('path',{d:p+'Z',fill:'#a5222f','stroke-linejoin':'round'},s);
   }
+  var wi=t==='burst'?13:t==='ok'?7:4, wo=t==='burst'?4:t==='ok'?7:13;
+  arw(s,id,6,128,40,128,wi,WCOL); arw(s,id,40,172,6,172,wo,WCOL);
+  arw(s,id,414,128,380,128,wi,WCOL); arw(s,id,380,172,414,172,wo,WCOL);
 });
+
+/* שלושה מושגים: ציורים קטנים */
+function dots(par,n,x,y,w,h,seed,rad){var r=rnd(seed);for(var i=0;i<n;i++)el('circle',{cx:x+rad+r()*(w-2*rad),cy:y+rad+r()*(h-2*rad),r:rad,fill:'#7a3fa8'},par);}
+function twoCh(g){ /* כלי עם קרום בררני באמצע: מים משמאל, תמיסה מימין */
+  el('rect',{x:60,y:24,width:380,height:124,rx:12,fill:'#dbeefa',stroke:'#8aa0b3','stroke-width':5},g);
+  el('line',{x1:250,y1:20,x2:250,y2:152,stroke:'#12324d','stroke-width':5,'stroke-dasharray':'12 8'},g);
+  dots(g,10,262,34,170,104,7,8);
+}
+document.querySelectorAll('g[data-mini]').forEach(function(g){
+  var t=g.dataset.mini,svg=g.ownerSVGElement,id=mkr(svg,WCOL);
+  if(t==='conc'){
+    [[40,4,'נמוך'],[290,14,'גבוה']].forEach(function(q,k){
+      el('path',{d:'M'+q[0]+' 14 V140 Q'+q[0]+' 150 '+(q[0]+10)+' 150 H'+(q[0]+160)+' Q'+(q[0]+170)+' 150 '+(q[0]+170)+' 140 V14',fill:'none',stroke:'#8aa0b3','stroke-width':5},g);
+      el('rect',{x:q[0]+3,y:40,width:164,height:107,fill:'#dbeefa'},g);
+      dots(g,q[1],q[0]+6,44,158,100,k?11:5,9);
+      el('text',{x:q[0]+85,y:184,'font-size':28,'font-weight':800,fill:'#7a3fa8'},g,q[2]);
+    });
+  }else if(t==='pot'){
+    twoCh(g);
+    arw(g,id,170,68,300,68,13,WCOL); arw(g,id,310,116,190,116,4,WCOL);
+    el('text',{x:155,y:184,'font-size':28,'font-weight':800,fill:'#1f7bbf'},g,'מים');
+    el('text',{x:345,y:184,'font-size':28,'font-weight':800,fill:'#7a3fa8'},g,'תמיסה');
+  }else{
+    twoCh(g);
+    el('rect',{x:256,y:14,width:180,height:16,rx:4,fill:'#b3202f'},g);
+    el('rect',{x:338,y:0,width:16,height:16,fill:'#b3202f'},g);
+    arw(g,id,180,72,300,72,7,WCOL); arw(g,id,320,116,200,116,7,WCOL);
+    el('text',{x:155,y:184,'font-size':28,'font-weight':800,fill:'#b3202f'},g,'אין תנועה נטו');
+    el('text',{x:372,y:184,'font-size':28,'font-weight':800,fill:'#b3202f'},g,'⬇ לחץ');
+  }
+});
+
+/* לחץ אוסמוטי: שלושה שלבים */
+var op=document.getElementById('opRow');
+if(op){var oid=mkr(op.ownerSVGElement,WCOL),rid=mkr(op.ownerSVGElement,'#b3202f');
+[['① בהתחלה',300,300,'מים עוברים בשני הכיוונים,','ויותר מים עוברים אל התמיסה'],
+ ['② אחרי זמן',350,235,'תנועה נטו של מים אל התמיסה:','המפלס בצד התמיסה עולה'],
+ ['③ מפעילים לחץ על התמיסה',300,300,'בלחץ הזה אין תנועה נטו של מים.','זה הלחץ האוסמוטי של התמיסה']
+].forEach(function(q,k){
+  var x0=1200-k*600,g=el('g',{class:'b','data-g':String(k+1)},op),L=x0+80,M=x0+270,R=x0+460,B=500;
+  el('text',{x:M,y:44,'font-size':42,'font-weight':900,fill:k===2?'#b3202f':'#12324d'},g,q[0]);
+  el('rect',{x:L,y:q[1],width:M-L,height:B-q[1],fill:'#dbeefa'},g);
+  el('rect',{x:M,y:q[2],width:R-M,height:B-q[2],fill:'#cfe2f3'},g);
+  dots(g,14,M+8,Math.max(q[2],300)+10,R-M-16,B-Math.max(q[2],300)-70,k+21,10);
+  el('path',{d:'M'+L+' 130 V'+B+' H'+R+' V130',fill:'none',stroke:'#8aa0b3','stroke-width':8,'stroke-linejoin':'round'},g);
+  el('line',{x1:M,y1:130,x2:M,y2:B,stroke:'#12324d','stroke-width':6,'stroke-dasharray':'16 10'},g);
+  el('text',{x:(L+M)/2,y:B-18,'font-size':34,'font-weight':800,fill:'#1f7bbf'},g,'מים');
+  el('text',{x:(M+R)/2,y:B-18,'font-size':34,'font-weight':800,fill:'#7a3fa8'},g,'תמיסה');
+  if(k<2){arw(g,oid,M-70,385,M+60,385,16,WCOL);arw(g,oid,M+70,430,M-50,430,5,WCOL);}
+  else{arw(g,oid,M-60,385,M+50,385,8,WCOL);arw(g,oid,M+60,430,M-50,430,8,WCOL);
+    el('rect',{x:M+6,y:278,width:R-M-12,height:22,rx:5,fill:'#b3202f'},g);
+    el('rect',{x:(M+R)/2-9,y:150,width:18,height:130,fill:'#b3202f'},g);
+    arw(g,rid,(M+R)/2+60,120,(M+R)/2+60,235,12,'#b3202f');
+    el('text',{x:(M+R)/2+60,y:100,'font-size':38,'font-weight':900,fill:'#b3202f'},g,'לחץ');}
+  el('text',{x:M,y:560,'font-size':33,'font-weight':800,fill:'#12324d'},g,q[3]);
+  el('text',{x:M,y:606,'font-size':33,'font-weight':800,fill:k===2?'#b3202f':'#12324d'},g,q[4]);
+});}
 })();
 
 </script>

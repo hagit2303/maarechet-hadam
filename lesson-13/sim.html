@@ -44,6 +44,7 @@ canvas{width:100%;height:auto;display:block;border-radius:12px;background:#f7fbf
 .stats div{background:#f7fbfe;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
 .stats b{display:block;font-size:26px;font-weight:900;color:var(--water);direction:ltr}
 .stats span{font-size:15px;color:var(--mut);font-weight:700}
+.stats b.txt{direction:rtl;font-size:21px;line-height:1.55}
 .think{background:#fff8e6;border-radius:12px;padding:10px 14px;font-size:16px}
 .think b{color:var(--plasma)}
 footer{padding:10px 18px 30px;color:var(--mut);font-size:14px}
@@ -64,9 +65,9 @@ footer{padding:10px 18px 30px;color:var(--mut);font-size:14px}
     <canvas id="c1" width="1000" height="560" aria-label="כלי עם קרום בררני באמצע. חלקיקי מים כחולים וחלקיקי סוכר סגולים"></canvas>
     <div class="stats">
       <div><b id="s1t">0</b><span>זמן (שניות)</span></div>
-      <div><b id="s1r">0</b><span>מים עברו לצד ימין</span></div>
-      <div><b id="s1l">0</b><span>מים עברו לצד שמאל</span></div>
-      <div><b id="s1n">0</b><span>מעבר נטו</span></div>
+      <div><b id="s1r">0</b><span>מולקולות מים שעברו לצד ימין</span></div>
+      <div><b id="s1l">0</b><span>מולקולות מים שעברו לצד שמאל</span></div>
+      <div><b id="s1n">0</b><span>תנועה נטו של מים</span></div>
     </div>
     <p class="msg" id="m1">לחצו "התחלה" וצפו בחלקיקים.</p>
   </div>
@@ -74,19 +75,25 @@ footer{padding:10px 18px 30px;color:var(--mut);font-size:14px}
     <h2>משנים ובודקים</h2>
     <div class="ctl"><label>ריכוז הסוכר בצד ימין <output id="o1a">20%</output></label><input type="range" id="cA" min="0" max="30" step="5" value="20"></div>
     <div class="ctl"><label>ריכוז הסוכר בצד שמאל <output id="o1b">10%</output></label><input type="range" id="cB" min="0" max="30" step="5" value="10"></div>
-    <div class="ctl"><label>טמפרטורה <output id="o1t">25°C</output></label><input type="range" id="tmp" min="5" max="60" step="5" value="25"><small>טמפרטורה גבוהה = החלקיקים נעים מהר יותר</small></div>
-    <div class="ctl"><label>מרחק הדיפוזיה <output id="o1d">בינוני</output></label><input type="range" id="dist" min="1" max="3" step="1" value="2"><small>כמה רחוק החלקיקים צריכים לנוע עד הקרום</small></div>
+    <div class="ctl"><label>טמפרטורה <output id="o1t">25°C</output></label><input type="range" id="tmp" min="5" max="60" step="5" value="25"><small>טמפרטורה גבוהה = התנועה האקראית של החלקיקים מהירה יותר</small></div>
+    <div class="ctl"><label>מרחק הדיפוזיה <output id="o1d">בינוני</output></label><input type="range" id="dist" min="1" max="3" step="1" value="2"><small>המרחק שהחלקיקים עוברים עד הקרום</small></div>
     <div class="ctl"><label>סוג הקרום</label>
       <div class="seg" id="mem"><button aria-pressed="true" data-v="semi">בררני: רק מים עוברים</button><button aria-pressed="false" data-v="all">חדיר: גם סוכר עובר</button></div></div>
     <div class="row"><button class="btn" id="go1">▶ התחלה</button><button class="btn ghost" id="rs1">↺ איפוס</button></div>
-    <p class="think"><b>נסו:</b> 1) שני הצדדים באותו ריכוז. 2) טמפרטורה 5° מול 60°. 3) מרחק קצר מול ארוך. 4) קרום חדיר: האם גובה הנוזל משתנה?</p>
+    <p class="think"><b>נסו:</b> 1) שני הצדדים באותו ריכוז: האם מולקולות מים עוברות? האם יש תנועה נטו? 2) טמפרטורה 5° מול 60°. 3) מרחק קצר מול ארוך. 4) קרום חדיר: האם גובה הנוזל משתנה?</p>
   </aside>
 </section>
 
 <!-- 2. תא דם אדום -->
 <section class="pane" id="p2">
   <div class="stage">
-    <canvas id="c2" width="1000" height="560" aria-label="תא דם אדום בתוך תמיסה"></canvas>
+    <canvas id="c2" width="1000" height="560" aria-label="תא דם אדום בתוך תמיסה. מולקולות מים חוצות את קרום התא בשני הכיוונים"></canvas>
+    <div class="stats">
+      <div><b id="s2i">0</b><span>מולקולות מים שנכנסו לתא</span></div>
+      <div><b id="s2o">0</b><span>מולקולות מים שיצאו מהתא</span></div>
+      <div><b id="s2n" class="txt">אין</b><span>תנועה נטו של מים עכשיו</span></div>
+      <div><b id="s2v">100%</b><span>נפח התא</span></div>
+    </div>
     <p class="msg" id="m2"></p>
   </div>
   <aside class="panel">
@@ -99,16 +106,22 @@ footer{padding:10px 18px 30px;color:var(--mut);font-size:14px}
         <button data-v="0.9" aria-pressed="true">0.9%</button>
         <button data-v="1.5" aria-pressed="false">1.5%</button>
         <button data-v="3" aria-pressed="false">3%</button>
-      </div><small>בתוך תא הדם האדום ריכוז המומסים שווה לכ־0.9% מלח</small></div>
+      </div><small>הריכוז האוסמוטי בתוך תא הדם האדום שווה לזה של תמיסת מלח 0.9%</small></div>
     <div class="row"><button class="btn ghost" id="rs2">↺ תא חדש</button></div>
-    <p class="think"><b>שאלה:</b> מאיזה ריכוז התא מתפוצץ? ולמה עירוי לווריד הוא 0.9% מלח?</p>
+    <p class="think"><b>שאלות:</b> 1) בתמיסה של 0.9%: האם מולקולות מים עוברות דרך קרום התא? עקבו אחרי המונים. 2) באיזה ריכוז התא מתפוצץ? 3) למה עירוי לווריד הוא 0.9% מלח?</p>
   </aside>
 </section>
 
 <!-- 3. תא צמח -->
 <section class="pane" id="p3">
   <div class="stage">
-    <canvas id="c3" width="1000" height="560" aria-label="תא צמח עם דופן, קרום וחלולית"></canvas>
+    <canvas id="c3" width="1000" height="560" aria-label="תא צמח עם דופן, קרום וחלולית. מולקולות מים חוצות את קרום התא בשני הכיוונים"></canvas>
+    <div class="stats">
+      <div><b id="s3i">0</b><span>מולקולות מים שנכנסו לתא</span></div>
+      <div><b id="s3o">0</b><span>מולקולות מים שיצאו מהתא</span></div>
+      <div><b id="s3n" class="txt">אין</b><span>תנועה נטו של מים עכשיו</span></div>
+      <div><b id="s3v">100%</b><span>נפח תוכן התא</span></div>
+    </div>
     <p class="msg" id="m3"></p>
   </div>
   <aside class="panel">
@@ -120,18 +133,19 @@ footer{padding:10px 18px 30px;color:var(--mut);font-size:14px}
         <button data-v="2" aria-pressed="false">מי מלח 5%</button>
         <button data-v="3" aria-pressed="false">מי מלח 10%</button>
       </div></div>
-    <p class="think"><b>נסו:</b> העבירו את התא למי מלח 10%, ואחר כך החזירו אותו למים מזוקקים. מה ראיתם? איך קוראים לכל שלב?</p>
+    <p class="think"><b>נסו:</b> 1) בתמיסה איזוטונית: האם מולקולות מים עוברות דרך הקרום? 2) העבירו את התא למי מלח 10%, ואחר כך החזירו אותו למים מזוקקים. מה ראיתם? איך קוראים לכל שלב?</p>
   </aside>
 </section>
 
 <!-- 4. נימה ובצקת -->
 <section class="pane" id="p4">
   <div class="stage">
-    <canvas id="c4" width="1000" height="560" aria-label="נימת דם: חיצים של נוזל יוצא ונכנס לאורך הנימה"></canvas>
+    <canvas id="c4" width="1000" height="560" aria-label="נימת דם: חיצים של תנועה נטו של נוזל אל מחוץ לנימה ואל תוך הנימה"></canvas>
     <div class="stats">
-      <div><b id="s4o">0</b><span>נוזל יוצא מהנימה</span></div>
-      <div><b id="s4i">0</b><span>נוזל חוזר לנימה</span></div>
-      <div><b id="s4x">0</b><span>נשאר בנוזל הבין־תאי</span></div>
+      <div><b id="s4o">0</b><span>תנועה נטו של נוזל אל מחוץ לנימה</span></div>
+      <div><b id="s4i">0</b><span>תנועה נטו של נוזל אל תוך הנימה</span></div>
+      <div><b id="s4x">0</b><span>חוזר לדם דרך כלי הלימפה</span></div>
+      <div><b id="s4e">0</b><span>מצטבר בנוזל הבין־תאי</span></div>
     </div>
     <p class="msg" id="m4"></p>
   </div>
@@ -140,11 +154,11 @@ footer{padding:10px 18px 30px;color:var(--mut);font-size:14px}
     <div class="ctl"><label>ריכוז האלבומין בפלסמה <output id="o4a">4 גרם ל־100 מ"ל</output></label><input type="range" id="alb" min="1" max="5" step="0.5" value="4"><small>תקין: כ־3.5 עד 5. ברעב ממושך ובמחסור בחלבונים הריכוז יורד</small></div>
     <div class="ctl"><label>לחץ הדם בצד העורקיק <output id="o4p">40 מ"מ כספית</output></label><input type="range" id="bp" min="30" max="55" step="5" value="40"></div>
     <div class="row"><button class="btn ghost" id="rs4">↺ ערכים תקינים</button></div>
-    <p class="think"><b>נסו:</b> הורידו את האלבומין ל־2. מה קורה לנוזל הבין־תאי? מה קורה כשלחץ הדם עולה?</p>
+    <p class="think"><b>נסו:</b> הורידו את האלבומין ל־2. מה קורה לתנועה נטו של נוזל בצד הוורידון? מה קורה לנוזל הבין־תאי? ומה קורה כשלחץ הדם עולה?</p>
   </aside>
 </section>
 
-<footer>מודל פשוט להמחשה: המספרים והמהירויות מוגזמים, כדי שיהיה אפשר לראות את התהליך. ביולוגיה · כיתה י' · שיעור 13. נבנה על ידי חגית ברגמן.</footer>
+<footer>מודל פשוט להמחשה. המספרים והמהירויות מוגזמים, וכך אפשר לראות את התהליך. כל הנקודות הכחולות והירקרקות הן מולקולות מים; הצבע מראה רק את כיוון התנועה. ביולוגיה · כיתה י' · שיעור 13. נבנה על ידי חגית ברגמן.</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -227,9 +241,9 @@ function upd1(){
   $('s1t').textContent=t1.toFixed(1);$('s1r').textContent=crossR;$('s1l').textContent=crossL;
   const n=crossR-crossL;$('s1n').textContent=Math.abs(n)+(n>0?' לימין':n<0?' לשמאל':'');
   const a=+$('cA').value,b=+$('cB').value,m=$('m1');
-  if(memType==='all'){m.className='msg';m.textContent='הקרום חדיר גם לסוכר: גם הסוכר עובר בדיפוזיה, עד שהריכוזים משתווים. גובה הנוזל כמעט לא משתנה.';}
-  else if(a===b){m.className='msg ok';m.textContent='הריכוזים שווים: מים עוברים בשני הכיוונים באותו קצב, ואין מעבר נטו.';}
-  else{const hi=a>b?'ימין':'שמאל',lo=a>b?'שמאל':'ימין';m.className='msg';m.textContent='מים עוברים נטו מצד '+lo+' (מהול) לצד '+hi+' (מרוכז). הסוכר לא עובר, ולכן גובה הנוזל בצד '+hi+' עולה.';}
+  if(memType==='all'){m.className='msg';m.textContent=a===b?'הקרום חדיר גם לסוכר, והריכוזים שווים: מים וסוכר עוברים בשני הכיוונים במידה שווה (בממוצע). אין תנועה נטו.':'הקרום חדיר גם לסוכר: יש תנועה נטו של סוכר מהצד המרוכז אל הצד המהול, בדיפוזיה, עד שהריכוזים משתווים. גובה הנוזל כמעט לא משתנה.';}
+  else if(a===b){m.className='msg ok';m.textContent='הריכוזים שווים: מולקולות מים עוברות דרך הקרום בשני הכיוונים במידה שווה (בממוצע, כי התנועה אקראית). אין תנועה נטו של מים.';}
+  else{const hi=a>b?'ימין':'שמאל',lo=a>b?'שמאל':'ימין';m.className='msg';m.textContent='מולקולות מים עוברות בשני הכיוונים, אבל יותר עוברות אל הצד המרוכז: יש תנועה נטו של מים מצד '+lo+' (התמיסה המהולה) אל צד '+hi+' (התמיסה המרוכזת). הסוכר לא עובר דרך הקרום, ולכן גובה הנוזל בצד '+hi+' עולה.';}
 }
 ['cA','cB','dist'].forEach(id=>$(id).oninput=()=>reset1());
 $('tmp').oninput=upd1;
@@ -237,83 +251,151 @@ seg('mem',v=>{memType=v;reset1();});
 $('go1').onclick=()=>{run=!run;$('go1').textContent=run?'⏸ השהיה':'▶ המשך';};
 $('rs1').onclick=reset1;
 
+/* ===== כלי עזר: מולקולות מים שחוצות קרום בשני הכיוונים ===== */
+const CIN='#1f7bbf',COUT='#0f9a8a';
+function arrow(ctx,ax,ay,bx,by,w,col){
+  const an=Math.atan2(by-ay,bx-ax),hl=Math.max(12,w*2.1);
+  ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;ctx.lineCap='butt';
+  ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx-hl*.8*Math.cos(an),by-hl*.8*Math.sin(an));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-hl*Math.cos(an-.5),by-hl*Math.sin(an-.5));ctx.lineTo(bx-hl*Math.cos(an+.5),by-hl*Math.sin(an+.5));ctx.closePath();ctx.fill();
+}
+function Flux(){this.reset();}
+Flux.prototype.reset=function(){this.d=[];this.ai=0;this.ao=0;this.nIn=0;this.nOut=0;};
+Flux.prototype.step=function(dt,rin,rout,spawn){
+  this.ai+=rin*dt;this.ao+=rout*dt;
+  while(this.ai>=1){this.ai-=1;this.nIn++;const q=spawn();q.dir=1;q.t=0;this.d.push(q);}
+  while(this.ao>=1){this.ao-=1;this.nOut++;const q=spawn();q.dir=-1;q.t=0;this.d.push(q);}
+  for(const q of this.d)q.t+=dt/1.15;
+  this.d=this.d.filter(q=>q.t<1);
+};
+Flux.prototype.draw=function(ctx){
+  for(const q of this.d){
+    const off=q.dir>0?58-110*q.t:-52+110*q.t,x=q.x+q.nx*off,y=q.y+q.ny*off,tl=q.dir>0?18:-18,col=q.dir>0?CIN:COUT;
+    ctx.globalAlpha=Math.max(0,Math.min(1,q.t*6,(1-q.t)*6));
+    ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+q.nx*tl,y+q.ny*tl);ctx.lineTo(x,y);ctx.stroke();
+    ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+};
+/* זוגות חיצים: כניסה ויציאה. עובי החץ = קצב */
+function ratePairs(ctx,xl,xr,cy,rin,rout){
+  const wi=2.5+rin*.7,wo=2.5+rout*.7;
+  arrow(ctx,xl-120,cy-26,xl,cy-26,wi,CIN);arrow(ctx,xl,cy+26,xl-120,cy+26,wo,COUT);
+  arrow(ctx,xr+120,cy-26,xr,cy-26,wi,CIN);arrow(ctx,xr,cy+26,xr+120,cy+26,wo,COUT);
+  ctx.font='800 19px Rubik';ctx.textAlign='center';
+  ctx.fillStyle=CIN;ctx.fillText('כניסה',xl-60,cy-48);ctx.fillText('כניסה',xr+60,cy-48);
+  ctx.fillStyle=COUT;ctx.fillText('יציאה',xl-60,cy+62);ctx.fillText('יציאה',xr+60,cy+62);
+}
+function netHead(ctx,net,y){
+  ctx.font='900 27px Rubik';ctx.textAlign='center';
+  if(Math.abs(net)<EQ){ctx.fillStyle='#1f8a5b';ctx.fillText('כניסה ויציאה של מים במידה שווה: אין תנועה נטו',W/2,y);}
+  else if(net>0){ctx.fillStyle=CIN;ctx.fillText('תנועה נטו של מים: אל תוך התא',W/2,y);}
+  else{ctx.fillStyle='#b3202f';ctx.fillText('תנועה נטו של מים: אל מחוץ לתא',W/2,y);}
+}
+function legend(ctx){
+  ctx.font='700 17px Rubik';ctx.textAlign='right';ctx.fillStyle='#566a7c';
+  ctx.fillText('מולקולת מים שנכנסת לתא',W-40,H-14);ctx.fillText('מולקולת מים שיוצאת מהתא',W-330,H-14);ctx.fillText('עובי החץ = קצב המעבר',W-630,H-14);
+  ctx.fillStyle=CIN;ctx.beginPath();ctx.arc(W-26,H-20,7,0,7);ctx.fill();
+  ctx.fillStyle=COUT;ctx.beginPath();ctx.arc(W-316,H-20,7,0,7);ctx.fill();
+}
+function netTxt(net){return Math.abs(net)<EQ?'אין':net>0?'אל תוך התא':'אל מחוץ לתא';}
+const EQ=0.15;
+
 /* ===== 2. תא דם אדום ===== */
 const c2=$('c2'),x2=c2.getContext('2d');
-let rbcC=0.9,rbcS=1,burst=0,frag=[];const DOTS=Array.from({length:130},()=>[Math.random()*W,Math.random()*H]);
-function target2(){return Math.min(2.2,0.9/Math.max(rbcC,0.05));}
+/* b = חלק מנפח התא שאינו מים; k = כמה ריכוז המומסים מקטין את קצב מעבר המים (מוגזם להמחשה) */
+const RB={b:0.4,k:0.3,R0:20,al:0.04};
+let rbcC=0.9,rbcS=1,burst=0,frag=[];const F2=new Flux();
+const DOTS=Array.from({length:130},()=>[Math.random()*W,Math.random()*(H-40)]);
+function cin2(){return 0.9*(1-RB.b)/(rbcS-RB.b);}
 function draw2(dt){
-  const tgt=target2();
-  if(!burst){rbcS+=(tgt-rbcS)*Math.min(1,dt*0.9);if(rbcS>1.62){burst=1;frag=Array.from({length:26},(_,i)=>({a:i/26*7,r:150,v:60+Math.random()*90}));}}
+  let rin=0,rout=0;
+  if(!burst){
+    rin=RB.R0*(1-RB.k*rbcC);rout=RB.R0*(1-RB.k*cin2());
+    rbcS+=RB.al*(rin-rout)*dt;
+    if(rbcS>1.62){burst=1;F2.d=[];frag=Array.from({length:26},(_,i)=>({a:i/26*7,r:150,v:60+Math.random()*90}));}
+  }
+  const net=rin-rout;
   x2.clearRect(0,0,W,H);
-  // תמיסה
   const sat=Math.min(1,rbcC/3);x2.fillStyle=`rgb(${235-60*sat},${244-40*sat},${250-20*sat})`;x2.fillRect(0,0,W,H);
-  // חלקיקי מלח בתמיסה
-  x2.fillStyle='#7a3fa8';const n=Math.round(rbcC*40);for(let i=0;i<n;i++){const xx=DOTS[i][0],yy=DOTS[i][1];x2.globalAlpha=.55;x2.beginPath();x2.arc(xx,yy,5,0,7);x2.fill();}x2.globalAlpha=1;
-  const cx=W/2,cy=H/2;
+  x2.fillStyle='#7a3fa8';const n=Math.round(rbcC*40);for(let i=0;i<n;i++){x2.globalAlpha=.5;x2.beginPath();x2.arc(DOTS[i][0],DOTS[i][1],5,0,7);x2.fill();}x2.globalAlpha=1;
+  const cx=W/2,cy=H/2;let rx=150,ry=95;
   if(burst){
     frag.forEach(f=>{f.r+=f.v*dt;});
     x2.fillStyle='rgba(199,48,63,.14)';x2.beginPath();x2.arc(cx,cy,Math.min(240,frag[0].r+30),0,7);x2.fill();x2.font='900 30px Rubik';x2.textAlign='center';x2.fillStyle='#b3202f';x2.fillText('המוגלובין משתחרר לתמיסה',cx,cy+8);
     x2.strokeStyle='#c7303f';x2.lineWidth=7;frag.forEach(f=>{x2.beginPath();x2.arc(cx,cy,f.r,f.a,f.a+.12);x2.stroke();});
   }else if(rbcS>=1){
-    const k=Math.min(1,(rbcS-1)/0.6); // 0 דיסקית, 1 כדור
-    const rx=150*Math.sqrt(rbcS)*(1-.12*k),ry=95*Math.sqrt(rbcS)*(1+.45*k);
+    const k=Math.min(1,(rbcS-1)/0.6);
+    rx=150*Math.sqrt(rbcS)*(1-.12*k);ry=95*Math.sqrt(rbcS)*(1+.45*k);
     x2.fillStyle='#c7303f';x2.beginPath();x2.ellipse(cx,cy,rx,ry,0,0,7);x2.fill();
     x2.fillStyle=`rgba(232,110,120,${1-k})`;x2.beginPath();x2.ellipse(cx,cy,rx*.5,ry*.45,0,0,7);x2.fill();
   }else{
-    const k=Math.min(1,(1-rbcS)/0.55);
+    const k=Math.min(1,(1-rbcS)/0.4),R=Math.sqrt(rbcS);rx=150*R;ry=95*R;
     x2.fillStyle='#a5222f';x2.beginPath();
-    for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,rr=1-k*.18*(i%2?1:-0.2);const R=Math.sqrt(rbcS);x2.lineTo(cx+150*R*rr*Math.cos(a),cy+95*R*rr*Math.sin(a));}
+    for(let i=0;i<=40;i++){const a=i/40*Math.PI*2,rr=1-k*.18*(i%2?1:-0.2);x2.lineTo(cx+rx*rr*Math.cos(a),cy+ry*rr*Math.sin(a));}
     x2.closePath();x2.fill();
   }
-  // חיצי מים
-  if(!burst&&Math.abs(tgt-rbcS)>0.02){
-    const inw=tgt>rbcS;x2.strokeStyle='#1f7bbf';x2.fillStyle='#1f7bbf';x2.lineWidth=8;
-    for(let i=0;i<8;i++){const a=i/8*Math.PI*2+.2,r1=inw?300:200,r2=inw?220:290;
-      const ax=cx+r1*Math.cos(a)*1.2,ay=cy+r1*Math.sin(a)*.8,bx=cx+r2*Math.cos(a)*1.2,by=cy+r2*Math.sin(a)*.8;
-      x2.beginPath();x2.moveTo(ax,ay);x2.lineTo(bx,by);x2.stroke();
-      const an=Math.atan2(by-ay,bx-ax);x2.beginPath();x2.moveTo(bx,by);x2.lineTo(bx-18*Math.cos(an-.5),by-18*Math.sin(an-.5));x2.lineTo(bx-18*Math.cos(an+.5),by-18*Math.sin(an+.5));x2.fill();}
-    x2.font='900 26px Rubik';x2.textAlign='center';x2.fillText(inw?'מים נכנסים לתא':'מים יוצאים מהתא',cx,40);
+  if(!burst){
+    F2.step(dt,rin,rout,()=>{const a=Math.random()*Math.PI*2,px=rx*Math.cos(a),py=ry*Math.sin(a),ux=ry*Math.cos(a),uy=rx*Math.sin(a),l=Math.hypot(ux,uy);return{x:cx+px,y:cy+py,nx:ux/l,ny:uy/l};});
+    F2.draw(x2);
+    ratePairs(x2,cx-rx-70,cx+rx+70,cy,rin,rout);
+    netHead(x2,net,36);
+    x2.font='800 19px Rubik';x2.fillStyle='#12324d';x2.textAlign='right';x2.fillText('בתמיסה: '+rbcC+'% מלח',W-24,70);
+    x2.textAlign='left';x2.fillText('בתוך התא: כמו '+cin2().toFixed(2)+'% מלח',24,70);
   }
-  const m=$('m2');
-  if(burst){m.className='msg warn';m.textContent='💥 המוליזה: התמיסה היפוטונית. מים נכנסו לתא באוסמוזה, התא התנפח והתפוצץ, כי אין לו דופן תא.';}
-  else if(rbcC===0.9){m.className='msg ok';m.textContent='✔ תמיסה איזוטונית: מים נכנסים ויוצאים באותו קצב. התא שומר על צורת הדיסקית.';}
-  else if(rbcC<0.9){m.className='msg';m.textContent='תמיסה היפוטונית: מים נכנסים לתא, והתא מתנפח והופך עגול. אם ההפרש קטן, הוא לא מתפוצץ.';}
-  else{m.className='msg';m.textContent='תמיסה היפרטונית: מים יוצאים מהתא באוסמוזה, והתא מתכווץ ומתקמט.';}
+  legend(x2);
+  $('s2i').textContent=F2.nIn;$('s2o').textContent=F2.nOut;$('s2n').textContent=burst?'—':netTxt(net);$('s2v').textContent=burst?'—':Math.round(rbcS*100)+'%';
+  const m=$('m2'),eq=Math.abs(net)<EQ;
+  if(burst){m.className='msg warn';m.textContent='💥 המוליזה. התמיסה היפוטונית: הייתה תנועה נטו של מים אל תוך התא, באוסמוזה. נפח התא גדל עד שקרום התא נקרע, כי לתא דם אדום אין דופן תא.';}
+  else if(rbcC===0.9&&eq){m.className='msg ok';m.textContent='✔ תמיסה איזוטונית. גם עכשיו מולקולות מים עוברות דרך קרום התא: הן נכנסות לתא ויוצאות ממנו במידה שווה. לכן אין תנועה נטו של מים, ונפח התא לא משתנה.';}
+  else if(eq){m.className='msg ok';m.textContent=(rbcS>1?'שיווי משקל חדש: התא התנפח, וריכוז המומסים בתוכו ירד':'שיווי משקל חדש: התא התכווץ, וריכוז המומסים בתוכו עלה')+' עד שהשתווה לריכוז בתמיסה. עכשיו מולקולות מים נכנסות ויוצאות במידה שווה, ואין תנועה נטו של מים.';}
+  else if(net>0){m.className='msg';m.textContent=(rbcC<0.9?'תמיסה היפוטונית: ':'')+'יותר מולקולות מים נכנסות לתא מאשר יוצאות ממנו. יש תנועה נטו של מים אל תוך התא, והתא מתנפח.';}
+  else{m.className='msg';m.textContent=(rbcC>0.9?'תמיסה היפרטונית: ':'')+'יותר מולקולות מים יוצאות מהתא מאשר נכנסות אליו. יש תנועה נטו של מים אל מחוץ לתא, והתא מתכווץ'+(rbcS<1?' ומתקמט.':'.');}
 }
-seg('sol2',v=>{rbcC=+v;$('o2').textContent=v+'%';if(burst){burst=0;rbcS=1;}});
-$('rs2').onclick=()=>{burst=0;rbcS=1;};
+seg('sol2',v=>{rbcC=+v;$('o2').textContent=v+'%';F2.reset();if(burst){burst=0;rbcS=1;}});
+$('rs2').onclick=()=>{burst=0;rbcS=1;F2.reset();};
 
 /* ===== 3. תא צמח ===== */
 const c3=$('c3'),x3=c3.getContext('2d');
-let pl=1,plT=1,lastState=1,deplas=false;
-const PT={0:1.06,1:1,2:0.62,3:0.4};
+/* PLc = ריכוז התמיסה ביחידות יחסיות (1 = כמו מוהל התא); K = לחץ הדופן כשהתא מלא */
+const PLc=[0,1,1.905,4],PL={b:0.2,k:0.2,R0:20,al:0.03,K:15.5};
+let pl=1,sv3=1,deplas=false;const F3=new Flux();
 function draw3(dt){
-  pl+=(plT-pl)*Math.min(1,dt*0.8);
+  const cout=PLc[sv3],cin=0.8/(pl-PL.b),pw=PL.K*Math.max(0,pl-1);
+  const rin=PL.R0*(1-PL.k*cout),rout=PL.R0*(1-PL.k*(cin-pw)),net=rin-rout;
+  pl+=PL.al*net*dt;
   x3.clearRect(0,0,W,H);
-  const sv=+document.querySelector('#sol3 [aria-pressed=true]').dataset.v;
-  x3.fillStyle=['#eaf5fd','#eef6f0','#f3ecf7','#ecdff3'][sv];x3.fillRect(0,0,W,H);
-  const cx=W/2,cy=H/2+10,wW=560,wH=340;
-  // דופן
+  x3.fillStyle=['#eaf5fd','#eef6f0','#f3ecf7','#ecdff3'][sv3];x3.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2+14,wW=520,wH=310;
   x3.fillStyle='#cfe7b5';x3.strokeStyle='#4f7a2a';x3.lineWidth=18;
   x3.beginPath();x3.roundRect(cx-wW/2,cy-wH/2,wW,wH,30);x3.fill();x3.stroke();
-  // פרוטופלסט
   const s=Math.min(1,pl),iw=(wW-30)*Math.sqrt(s)*(s<1?0.95:1),ih=(wH-30)*Math.sqrt(s)*(s<1?0.95:1),rad=s<1?Math.min(iw,ih)/2*(1-s)*1.4+20:22;
   x3.fillStyle='#e9f7df';x3.strokeStyle='#2f6b1f';x3.lineWidth=5;
   x3.beginPath();x3.roundRect(cx-iw/2,cy-ih/2,iw,ih,Math.min(rad,ih/2));x3.fill();x3.stroke();
-  // חלולית
   const vw=iw*.78,vh=ih*.72;x3.fillStyle='rgba(122,63,168,'+(0.35+0.4*(1-s))+')';x3.beginPath();x3.roundRect(cx-vw/2,cy-vh/2,vw,vh,Math.min(rad,vh/2));x3.fill();
-  // גרעין וכלורופלסטים
   x3.fillStyle='#8a6b3f';x3.beginPath();x3.arc(cx-iw/2+40,cy-ih/2+40,16*Math.sqrt(s),0,7);x3.fill();
   x3.fillStyle='#2f8a3f';for(let i=0;i<10;i++){const a=i/10*7;x3.beginPath();x3.ellipse(cx+(iw/2-18)*Math.cos(a)*.98,cy+(ih/2-16)*Math.sin(a)*.95,9,5,a,0,7);x3.fill();}
-  x3.font='800 22px Rubik';x3.fillStyle='#12324d';x3.textAlign='center';
-  x3.fillText('דופן התא',cx,cy-wH/2-18);x3.fillText('חלולית',cx,cy+6);
-  if(s<0.97){x3.fillStyle='#b3202f';x3.fillText('רווח: התמיסה מבחוץ נכנסה בין הדופן לקרום',cx,cy+wH/2+42);}
-  const m=$('m3');
-  if(sv>=2){m.className='msg warn';m.textContent='פלזמוליזה: התמיסה היפרטונית. מים יוצאים מהחלולית באוסמוזה, הפרוטופלסט מתכווץ וקרום התא מתרחק מדופן התא.';}
-  else if(sv===0){m.className='msg ok';m.textContent=(deplas?'דה־פלזמוליזה: מים נכנסו בחזרה לחלולית והתא חזר למלא את הדופן. ':'')+'בתמיסה היפוטונית התא מלא ונוקשה. הדופן קשיחה, ולכן התא לא מתפוצץ.';}
-  else{m.className='msg';m.textContent=(deplas?'דה־פלזמוליזה: מים נכנסו בחזרה לחלולית. ':'')+'תמיסה איזוטונית: אין מעבר נטו של מים.';}
+  x3.font='800 21px Rubik';x3.fillStyle='#12324d';x3.textAlign='center';
+  x3.fillText('דופן התא',cx,cy-wH/2-16);x3.fillText('חלולית',cx,cy+6);
+  if(s<0.97){x3.fillStyle='#b3202f';x3.fillText('הרווח בין הדופן לקרום מלא בתמיסה שמבחוץ',cx,cy+wH/2+36);}
+  if(pw>0.3){x3.fillStyle='#2f6b1f';x3.fillText('התא מלא ונוקשה: הדופן לוחצת על תוכן התא',cx,cy+wH/2+36);
+    [[-1,0],[1,0]].forEach(q=>arrow(x3,cx+q[0]*(wW/2-22),cy+70,cx+q[0]*(wW/2-70),cy+70,7,'#2f6b1f'));}
+  F3.step(dt,rin,rout,()=>{const u=Math.random()*2*(iw+ih),f=(Math.random()-.5)*.72;
+    if(u<iw)return{x:cx+f*iw,y:cy-ih/2,nx:0,ny:-1};if(u<iw+ih)return{x:cx+iw/2,y:cy+f*ih,nx:1,ny:0};
+    if(u<2*iw+ih)return{x:cx+f*iw,y:cy+ih/2,nx:0,ny:1};return{x:cx-iw/2,y:cy+f*ih,nx:-1,ny:0};});
+  F3.draw(x3);
+  ratePairs(x3,cx-wW/2-28,cx+wW/2+28,cy-40,rin,rout);
+  netHead(x3,net,36);legend(x3);
+  $('s3i').textContent=F3.nIn;$('s3o').textContent=F3.nOut;$('s3n').textContent=netTxt(net);$('s3v').textContent=Math.round(pl*100)+'%';
+  const m=$('m3'),eq=Math.abs(net)<EQ,dp=deplas?'דה־פלזמוליזה: ':'',dpe=deplas?'דה־פלזמוליזה הושלמה. ':'';
+  if(sv3>=2){m.className='msg warn';m.textContent=eq?'פלזמוליזה, ושיווי משקל חדש: ריכוז המומסים בתא עלה עד שהשתווה לריכוז בתמיסה. עכשיו מולקולות מים נכנסות ויוצאות במידה שווה, ואין תנועה נטו של מים.'
+    :(net<0?'תמיסה היפרטונית: יותר מולקולות מים יוצאות מהתא מאשר נכנסות אליו. יש תנועה נטו של מים מהחלולית אל מחוץ לתא. תוכן התא מתכווץ, וקרום התא מתרחק מדופן התא: פלזמוליזה.':'יש תנועה נטו של מים אל תוך התא, עד שהכניסה והיציאה ישתוו.');}
+  else if(sv3===0){m.className='msg ok';m.textContent=eq?dpe+'התא מלא ונוקשה. דופן התא הקשיחה לוחצת על תוכן התא, ולכן הכניסה והיציאה של מים השתוו: אין תנועה נטו של מים, והתא לא מתפוצץ.'
+    :(deplas?dp:'תמיסה היפוטונית: ')+'יותר מולקולות מים נכנסות לתא מאשר יוצאות ממנו. יש תנועה נטו של מים אל תוך התא, אל החלולית.';}
+  else{m.className=eq?'msg ok':'msg';m.textContent=eq?dpe+'תמיסה איזוטונית. גם עכשיו מולקולות מים עוברות דרך קרום התא: הן נכנסות לתא ויוצאות ממנו במידה שווה. לכן אין תנועה נטו של מים.'
+    :(net>0?dp+'יש תנועה נטו של מים אל תוך התא, עד שהכניסה והיציאה ישתוו.':'יש תנועה נטו של מים אל מחוץ לתא, עד שהכניסה והיציאה ישתוו.');}
 }
-seg('sol3',v=>{v=+v;deplas=(lastState>=2&&v<2);lastState=v;plT=PT[v];});
+seg('sol3',v=>{v=+v;deplas=(sv3>=2&&v<2)||(deplas&&v<2&&pl<0.97);sv3=v;F3.reset();});
 
 /* ===== 4. נימה ובצקת ===== */
 const c4=$('c4'),x4=c4.getContext('2d');
@@ -324,10 +406,10 @@ function draw4(dt){
   $('o4a').textContent=alb+' גרם ל־100 מ"ל';$('o4p').textContent=Pa+' מ"מ כספית';
   let out=0,inn=0;const N=10;
   for(let i=0;i<N;i++){const P=Pa-(Pa-Pv)*(i+.5)/N,net=P-pi;if(net>0)out+=net;else inn+=-net;}
-  const lymph=6,left=Math.max(0,out-inn);
+  const lymph=60,left=Math.max(0,out-inn);
   const excess=Math.max(0,left-lymph);
-  edema+=((excess)*6-edema)*Math.min(1,dt*0.6);
-  $('s4o').textContent=out.toFixed(0);$('s4i').textContent=inn.toFixed(0);$('s4x').textContent=left.toFixed(0);
+  edema+=((excess)*2.2-edema)*Math.min(1,dt*0.6);
+  $('s4o').textContent=out.toFixed(0);$('s4i').textContent=inn.toFixed(0);$('s4x').textContent=Math.min(left,lymph).toFixed(0);$('s4e').textContent=excess.toFixed(0);
   x4.clearRect(0,0,W,H);
   // רקמה
   const sw=Math.min(120,edema);
@@ -352,12 +434,12 @@ function draw4(dt){
   // גרף לחצים
   x4.font='800 20px Rubik';x4.textAlign='center';
   x4.fillStyle='#d0631f';x4.fillText('לחץ דם '+Pa,140,120);x4.fillText('לחץ דם '+Pv,860,120);
-  x4.fillStyle='#1f8a5b';x4.fillText('לחץ אוסמוטי '+pi.toFixed(0)+' לאורך כל הנימה',500,120);
-  x4.fillStyle='#12324d';x4.font='800 22px Rubik';x4.fillText('נוזל בין־תאי',500,540);
+  x4.fillStyle='#1f8a5b';x4.fillText('לחץ אוסמוטי של חלבוני הפלסמה: '+pi.toFixed(0)+' לאורך כל הנימה',500,120);
+  x4.fillStyle='#12324d';x4.font='800 22px Rubik';x4.fillText('נוזל בין־תאי',500,540);x4.font='700 18px Rubik';x4.fillStyle='#d0631f';x4.fillText('חץ כתום: תנועה נטו של נוזל אל מחוץ לנימה',240,92);x4.fillStyle='#1f8a5b';x4.fillText('חץ ירוק: תנועה נטו של נוזל אל תוך הנימה',760,92);
   if(edema>8){x4.fillStyle='#b3202f';x4.font='900 34px Rubik';x4.fillText('⚠ בצקת: נוזל מצטבר ברקמה',500,60);}
   const m=$('m4');
-  if(excess>0.5){m.className='msg warn';m.textContent='יותר נוזל יוצא מהנימים ממה שחוזר אליהם וממה שכלי הלימפה מחזירים. הנוזל מצטבר בנוזל הבין־תאי: בצקת.';}
-  else{m.className='msg ok';m.textContent='בצד העורקיק נוזל יוצא, ובצד הוורידון רוב הנוזל חוזר. מה שנשאר חוזר לדם דרך כלי הלימפה.';}
+  if(excess>0.5){m.className='msg warn';m.textContent='התנועה נטו של נוזל אל מחוץ לנימים גדולה מהתנועה נטו חזרה אליהם ומהכמות שכלי הלימפה מחזירים לדם. הנוזל מצטבר בנוזל הבין־תאי: בצקת.';}
+  else{m.className='msg ok';m.textContent='בצד העורקיק לחץ הדם גבוה מהלחץ האוסמוטי: תנועה נטו של נוזל אל מחוץ לנימה. בצד הוורידון הלחץ האוסמוטי גבוה מלחץ הדם: תנועה נטו של נוזל אל תוך הנימה. מה שנשאר חוזר לדם דרך כלי הלימפה.';}
 }
 $('rs4').onclick=()=>{$('alb').value=4;$('bp').value=40;};
 
