@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הנחיות לבניית הסימולציה · קרום התא</title>
+<style>
+:root{--d:#12324d;--w:#1769a5;--p:#6f369b;--g:#187348;--o:#b9500f;--r:#b3202f;--y:#8a5f00;--l:#cfdde7}
+*{box-sizing:border-box}body{margin:0;background:#eef5f9;color:#13283b;font:500 20px/1.55 Rubik,Assistant,Arial,sans-serif}
+main{max-width:920px;margin:auto;padding:22px 18px 60px}
+header{background:linear-gradient(135deg,#12324d,#1769a5);color:#fff;border-radius:26px;padding:30px 30px 26px;margin-bottom:20px}
+h1{font-size:40px;line-height:1.15;margin:0 0 8px;font-weight:900}header p{margin:6px 0;font-size:21px}
+.road{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:18px 0 0}.road li{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 16px;font-weight:800;font-size:18px}
+section{background:#fff;border:1.5px solid var(--l);border-top:12px solid var(--c);border-radius:22px;padding:22px 26px;margin:20px 0}
+h2{margin:0 0 6px;font-size:30px;color:var(--c);font-weight:900;line-height:1.2}h3{font-size:22px;margin:20px 0 6px;color:var(--d)}
+label{display:block;font-weight:800;margin-top:16px}small{display:block;font-weight:500;color:#4d6172;font-size:17px}
+textarea,input[type=text]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--l);border-radius:14px;background:#fbfdfe;color:inherit;margin-top:6px}
+textarea{min-height:84px;resize:vertical}textarea:focus,input:focus{outline:3px solid var(--w);border-color:var(--w)}
+table{width:100%;border-collapse:separate;border-spacing:6px}th{background:var(--c);color:#fff;border-radius:12px;padding:8px;font-size:18px}
+td{vertical-align:top}td.h{background:#eef5f9;border-radius:12px;padding:10px 12px;font-weight:800;width:36%}td.h small{font-weight:500}td textarea{margin:0;min-height:74px}
+.nv{margin:0 0 12px;font-weight:800}.nv a{color:var(--w)}
+.stop{background:var(--r);color:#fff;border-radius:18px;padding:16px 22px;font-weight:800;font-size:22px;margin:20px 0}
+.tip{background:#fff6da;border-radius:14px;padding:12px 18px;margin:14px 0}.chk{list-style:none;padding:0;margin:10px 0}.chk label{font-weight:600;margin:0;display:flex;gap:12px;padding:8px 0;align-items:flex-start}.chk input{width:26px;height:26px;flex:none;margin-top:3px}
+.draw{height:330px;border:3px dashed var(--c);border-radius:16px;display:flex;align-items:center;justify-content:center;color:#4d6172;text-align:center;padding:10px;overflow:hidden}.draw img{max-width:100%;max-height:100%}
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}button,.file{font:inherit;font-weight:900;border:0;border-radius:16px;padding:14px 24px;background:var(--g);color:#fff;cursor:pointer;display:inline-block}button.s{background:var(--d)}.file{background:var(--y);margin-top:12px}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within,button:focus-visible{outline:4px solid #1769a5;outline-offset:2px}
+#msg{font-weight:800;color:var(--g);min-height:1.5em}
+@media(max-width:600px){body{font-size:18px}h1{font-size:32px}section{padding:18px 14px}td.h{width:auto}table,tbody,tr,td,td.h{display:block}tr.hd{display:none}td{margin-bottom:6px}}
+@media print{body{background:#fff;font-size:12pt}.bar,.file,#msg,.nv{display:none}section{break-inside:auto}tr,.stop,.draw{break-inside:avoid}}
+</style></head><body><main><p class="nv"><a href="./">→ לדף השיעור</a> · <a href="../">🏠 דף הבית</a></p>
+<header><h1>🎮 בונים סימולציה: מה עובר דרך קרום התא?</h1>
+<p>עובדים בזוגות או בשלשות. המוצר: סימולציה שמדגימה <b>מעבר סביל (פסיבי)</b> וגם <b>העברה פעילה (אקטיבית)</b>.</p>
+<p><b>הכלל החשוב ביותר: קודם חושבים, אחר כך בונים.</b></p>
+<ol class="road"><li>1. רעיון</li><li>2. מיפוי צרכים</li><li>3. שרטוט</li><li>🚦 אישור</li><li>4. בנייה</li><li>5. בדיקה והגשה</li></ol></header>
+
+<section style="--c:var(--d)"><h2>👥 מי אנחנו</h2><label>שמות חברי הקבוצה<input type="text" data-k="names"></label><label>שם הסימולציה<input type="text" data-k="title"></label></section>
+
+<section style="--c:var(--r)"><h2>שלב 1: מה אנחנו רוצים להדגים? 💡</h2>
+<p>עדיין לא נוגעים במחשב. מדברים, מתווכחים ומחליטים.</p>
+<label>השלימו: "מי שישתמש בסימולציה שלנו יגלה ש..."<small>משפט אחד. אם יצאו שלושה משפטים, בחרו את החשוב ביותר.</small><textarea data-k="goal"></textarea></label>
+<label>איזה חומר עובר במעבר סביל בסימולציה? באיזו דרך?<textarea data-k="pas"></textarea></label>
+<label>איזה חומר עובר בהעברה פעילה בסימולציה? באיזו דרך?<textarea data-k="act"></textarea></label>
+<label>איך יראו את ההבדל בין שני סוגי המעבר?<small>חשבו על מישהו שלא למד את הנושא ומסתכל על המסך בלי הסבר.</small><textarea data-k="diff"></textarea></label></section>
+
+<section style="--c:var(--o)"><h2>שלב 2: מיפוי צרכים 🗺️</h2>
+<p>עוברים שורה אחרי שורה ומחליטים. שורה ריקה עכשיו היא בעיה אחר כך, באמצע הבנייה.</p>
+<table><tr class="hd"><th>השאלה</th><th>מה החלטנו</th></tr>
+<tr><td class="h">🧱 חלקי הקרום<small>אילו חלקים יופיעו? איך ייראה כל אחד?</small></td><td><textarea data-k="n1" aria-label="חלקי הקרום"></textarea></td></tr>
+<tr><td class="h">⚪ החומרים<small>אילו חומרים? איזה צבע או צורה לכל חומר?</small></td><td><textarea data-k="n2" aria-label="החומרים"></textarea></td></tr>
+<tr><td class="h">📊 ריכוזים בהתחלה<small>כמה חלקיקים מכל חומר יש מחוץ לתא? כמה בתוך התא?</small></td><td><textarea data-k="n3" aria-label="ריכוזים בהתחלה"></textarea></td></tr>
+<tr><td class="h">🎲 תנועה<small>איך נעים החלקיקים לפני שהם מגיעים לקרום?</small></td><td><textarea data-k="n4" aria-label="תנועה"></textarea></td></tr>
+<tr><td class="h">⚡ אנרגיה<small>איך יראו שמושקעת אנרגיה? באיזה מעבר?</small></td><td><textarea data-k="n5" aria-label="אנרגיה"></textarea></td></tr>
+<tr><td class="h">🎛️ מה אפשר לשנות?<small>לפחות שני דברים. למשל כפתור או סרגל.</small></td><td><textarea data-k="n6" aria-label="מה אפשר לשנות"></textarea></td></tr>
+<tr><td class="h">👀 מה רואים אחרי כל שינוי?<small>כתבו: "אם משנים את..., אז רואים ש..."</small></td><td><textarea data-k="n7" aria-label="מה רואים אחרי כל שינוי"></textarea></td></tr>
+<tr><td class="h">🔋 מה קורה כשאין ATP?<small>מה קורה לכל אחד משני סוגי המעבר?</small></td><td><textarea data-k="n8" aria-label="מה קורה כשאין ATP"></textarea></td></tr>
+<tr><td class="h">🏷️ מילים על המסך<small>אילו כותרות, תוויות והסבר קצר יופיעו?</small></td><td><textarea data-k="n9" aria-label="מילים על המסך"></textarea></td></tr></table>
+<h3>ממיינים: מה חייב להיות, ומה רק נחמד?</h3>
+<label>✅ חייב להיות. בלי זה הסימולציה לא מדגימה את הרעיון משלב 1<textarea data-k="must"></textarea></label>
+<label>✨ נחמד שיהיה. מוסיפים רק אם נשאר זמן<textarea data-k="nice"></textarea></label></section>
+
+<section style="--c:var(--y)"><h2>שלב 3: שרטוט ✏️</h2>
+<p>ציירו על דף את המסך הראשי: היכן הקרום, היכן החומרים, היכן הכפתורים. צלמו והוסיפו לכאן.</p>
+<div class="draw" id="draw">כאן יופיע צילום השרטוט</div>
+<label class="file">📷 הוספת צילום<input type="file" accept="image/*" id="pic"></label>
+<label>מה קורה צעד אחר צעד, מרגע שהסימולציה נפתחת?<textarea data-k="steps"></textarea></label></section>
+
+<div class="stop">🚦 עצירה! מציגים למורה את שלבים 1 עד 3. ממשיכים לבנייה רק אחרי שהתכנון אושר.</div>
+
+<section style="--c:var(--g)"><h2>שלב 4: בונים 🛠️</h2>
+<label>באיזה כלי נבנה?<small>כלי שאושר בכיתה. למשל: סקראץ', מצגת עם הנפשה, כלי בינה מלאכותית, או מודל פיזי שמצלמים אותו.</small><input type="text" data-k="tool"></label>
+<h3>סדר העבודה</h3><ol><li>בונים קודם רק את הקרום ואת החומרים.</li><li>מוסיפים את המעבר הסביל. בודקים.</li><li>מוסיפים את ההעברה הפעילה. בודקים.</li><li>מוסיפים את מה שאפשר לשנות.</li><li>רק בסוף: עיצוב, צבעים ותוספות.</li></ol>
+<div class="tip">🤖 <b>בונים בעזרת בינה מלאכותית?</b> כתבו לה את ההחלטות משלב 2, ולא רק "תבני סימולציה". בקשו חלק אחד בכל פעם. היא טועה לפעמים בביולוגיה, ולכן אתם בודקים כל פרט מול המצגת. לא מכניסים שמות או פרטים אישיים.</div>
+<label>מה ביקשנו מן הכלי, ומה תיקנו?<small>לפחות תיקון אחד, עם הסבר ביולוגי.</small><textarea data-k="fix"></textarea></label></section>
+
+<section style="--c:var(--w)"><h2>שלב 5: בודקים, משפרים ומגישים 🔍</h2>
+<h3>עוברים על הסימולציה ומסמנים מה בדקנו</h3>
+<ul class="chk">
+<li><label><input type="checkbox" data-k="c1">מבנה הקרום בסימולציה מתאים למה שלמדנו.</label></li>
+<li><label><input type="checkbox" data-k="c2">הכיוון של כל מעבר מתאים לריכוזים שעל המסך.</label></li>
+<li><label><input type="checkbox" data-k="c3">רואים היכן מושקעת אנרגיה והיכן לא.</label></li>
+<li><label><input type="checkbox" data-k="c4">כל חומר עובר בדרך שמתאימה לו.</label></li>
+<li><label><input type="checkbox" data-k="c5">אפשר לשנות לפחות שני דברים, ורואים תוצאה.</label></li>
+<li><label><input type="checkbox" data-k="c6">בטקסט יש הסברים של סיבה ותוצאה: "X, ולכן Y".</label></li>
+<li><label><input type="checkbox" data-k="c7">קבוצה אחרת ניסתה את הסימולציה בלי הסבר מאיתנו.</label></li></ul>
+<label>מה הקבוצה האחרת הבינה? מה לא היה ברור?<textarea data-k="peer"></textarea></label>
+<label>מה שיפרנו בעקבות זאת?<textarea data-k="impr"></textarea></label>
+<label>במה הסימולציה שלנו שונה מתא אמיתי? ציינו שני הבדלים<small>כל מודל מפשט את המציאות.</small><textarea data-k="limit"></textarea></label>
+<label>קישור לסימולציה או שם הקובץ<input type="text" data-k="link"></label></section>
+
+<section style="--c:var(--p)"><h2>📤 הגשה</h2><p>מגישים שני דברים: את הסימולציה, ואת הדף הזה כשהוא מלא.</p>
+<div class="bar"><button id="dl">⬇️ הורדת הדף המלא</button><button class="s" id="pr">🖨️ הדפסה</button></div><p id="msg" role="status"></p>
+<small>מה שכתבתם נשמר בדפדפן הזה בלבד. הורידו את הדף גם באמצע העבודה, ליתר ביטחון.</small></section>
+</main>
+<script>
+(function(){var K='krum-sim-plan',done=document.documentElement.dataset.saved,D={};
+if(!done)try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var F=[].slice.call(document.querySelectorAll('[data-k]')),draw=document.getElementById('draw'),msg=document.getElementById('msg');
+function grow(e){if(e.tagName==='TEXTAREA'){e.style.height='auto';e.style.height=(e.scrollHeight+6)+'px'}}
+function save(){if(done)return;try{localStorage.setItem(K,JSON.stringify(D))}catch(e){msg.textContent='השמירה האוטומטית לא הצליחה. הורידו את הדף עכשיו.'}}
+function pic(u){draw.textContent='';var i=new Image();i.alt='צילום השרטוט';i.src=u;draw.appendChild(i)}
+F.forEach(function(e){var k=e.dataset.k;if(k in D){if(e.type==='checkbox')e.checked=D[k];else e.value=D[k]}grow(e);
+ e.addEventListener('input',function(){D[k]=e.type==='checkbox'?e.checked:e.value;grow(e);save()})});
+if(D.pic)pic(D.pic);
+document.getElementById('pic').addEventListener('change',function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),i=new Image();
+ i.onload=function(){var z=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*z;c.height=i.height*z;c.getContext('2d').drawImage(i,0,0,c.width,c.height);D.pic=c.toDataURL('image/jpeg',.8);pic(D.pic);save();URL.revokeObjectURL(u)};
+ i.onerror=function(){msg.textContent='אי אפשר לפתוח את התמונה הזאת. נסו צילום אחר.'};i.src=u});
+document.getElementById('pr').onclick=function(){print()};
+document.getElementById('dl').onclick=function(){var c=document.documentElement.cloneNode(true),G=c.querySelectorAll('[data-k]');
+ F.forEach(function(e,i){var g=G[i];if(e.type==='checkbox'){e.checked?g.setAttribute('checked',''):g.removeAttribute('checked')}else if(e.tagName==='TEXTAREA')g.textContent=e.value;else g.setAttribute('value',e.value)});
+ c.dataset.saved='1';c.querySelector('.nv').remove();c.querySelector('#msg').textContent='';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+c.outerHTML],{type:'text/html'}));
+ a.download='תכנון-סימולציה-קרום-התא.html';a.click();msg.textContent='הדף ירד. בדקו בתיקיית ההורדות.'};
+})();
+</script></body></html>
